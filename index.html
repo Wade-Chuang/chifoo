@@ -19,6 +19,7 @@
 <meta property="og:description" content="一到六年級國語、數學、英語、社會、自然，免費線上練習，收集星星和 3D 動物貼紙。">
 <meta property="og:image" content="https://wade-chuang.github.io/chifoo/og.jpg"><meta property="og:url" content="https://wade-chuang.github.io/chifoo/">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"啟賦小學堂","url":"https://wade-chuang.github.io/chifoo/","inLanguage":"zh-Hant-TW","description":"免費國小線上練習：一到六年級國語、數學、英語、社會、自然，作答馬上批改、看解析。不用註冊、不蒐集個資、沒有廣告。"},{"@type":"LearningResource","name":"啟賦小學堂 國小線上練習","url":"https://wade-chuang.github.io/chifoo/","isAccessibleForFree":true,"educationalLevel":"國小一到六年級","learningResourceType":"練習題","inLanguage":"zh-Hant-TW","about":["國語","數學","英語","社會","自然","生活"],"audience":{"@type":"EducationalAudience","educationalRole":"student"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 字型不擋首屏；中文改用裝置內建字型（Chromebook 內建 Noto Sans CJK、Windows 微軟正黑體），不再下載約 1.2MB 的 Noto Sans TC 網路字型，只下載很小的英文數字字型 Fredoka -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -153,7 +154,7 @@ h3.sub{font-size:var(--fs-l);font-weight:900;margin:22px 0 10px;display:flex;ali
 .big b{display:block;font-size:var(--fs-l);font-weight:900}.big span.d{display:block;font-size:13px;color:var(--muted);font-weight:500;line-height:1.45}
 .big .go{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:900;flex:none;color:var(--muted);transition:transform .2s var(--ease)}
 .big:hover .go{transform:translateX(3px)}
-.big .tag{position:absolute;top:10px;right:12px;font-size:11px;font-weight:900;padding:1px 8px;border-radius:99px;background:var(--coral);color:#fff}
+.big .tag{position:absolute;top:10px;right:12px;font-size:12px;font-weight:900;padding:1px 8px;border-radius:99px;background:var(--coral);color:#fff}
 .big.daily{background:linear-gradient(135deg,#FFE29A,#FFB703);color:#16324A;box-shadow:0 4px 0 #D99A00,var(--shadow)}.big.daily span.d{color:#3E4F5C}.big.daily .ic{background:#fff}.big.daily .go{background:rgba(255,255,255,.6);color:#16324A}
 /* 英文小學堂、分享 */
 .en-card{background:linear-gradient(135deg,var(--t-en),color-mix(in srgb,var(--t-en) 40%,var(--paper)));border-radius:var(--r-l);padding:14px 16px;display:flex;gap:14px;align-items:center;text-decoration:none;box-shadow:var(--shadow)}
@@ -536,7 +537,7 @@ h2.h2s small{margin-left:auto}
 /* 闖關：選科目 */
 .advpick{display:grid;gap:12px;grid-template-columns:1fr}
 @media (min-width:640px){.advpick{grid-template-columns:1fr 1fr}}
-.advgo .lt{position:absolute;top:8px;right:12px;font-size:11px;font-weight:900;padding:1px 8px;border-radius:99px;background:#fff;color:#F25C4B;z-index:1}
+.advgo .lt{position:absolute;top:8px;right:12px;font-size:12px;font-weight:900;padding:1px 8px;border-radius:99px;background:#fff;color:#F25C4B;z-index:1}
 /* 底部固定導覽列 */
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
@@ -567,7 +568,7 @@ body:not(.inplay) .tgobar{bottom:calc(var(--navh) + env(safe-area-inset-bottom,0
 .kid .av{width:76px;height:76px;border-radius:50%;object-fit:cover;background:radial-gradient(circle at 50% 35%,#FFF6D6,#FFE29A);box-shadow:var(--sh-1)}
 .kid b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
 .kid.cur{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 20%,var(--paper))}
-.kid.cur::after{content:"練習中";position:absolute;top:4px;left:6px;font-size:11px;background:var(--sun);color:#16324A;border-radius:99px;padding:0 7px}
+.kid.cur::after{content:"練習中";position:absolute;top:4px;left:6px;font-size:12px;background:var(--sun);color:#16324A;border-radius:99px;padding:0 7px}
 .kid .plus{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:38px;border:3px dashed var(--line);color:var(--muted)}
 .kid .ed{position:absolute;top:4px;right:6px;width:30px;height:30px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:15px;box-shadow:var(--sh-1)}
 .avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
@@ -609,7 +610,7 @@ body:not(.inplay) .tgobar{bottom:calc(var(--navh) + env(safe-area-inset-bottom,0
 .tcard .ic{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:30px;flex:none;background:var(--tint,var(--t-ma))}
 .tcard>div{flex:1;min-width:0}.tcard b{display:block;font-size:var(--fs-l);font-weight:900;line-height:1.3}
 .tcard .d{display:block;font-size:13px;color:var(--muted);font-weight:500;line-height:1.45}
-.tcard .sj{display:inline-block;font-size:11px;font-weight:900;color:var(--col,var(--sea));background:var(--tint,var(--t-ma));border-radius:99px;padding:0 8px;margin-right:4px}
+.tcard .sj{display:inline-block;font-size:12px;font-weight:900;color:var(--col,var(--sea));background:var(--tint,var(--t-ma));border-radius:99px;padding:0 8px;margin-right:4px}
 .tcard .go{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:900;flex:none;color:var(--muted)}
 .tcard.other{opacity:.72}
 .toolbox{margin-top:8px;min-height:200px}
@@ -646,7 +647,7 @@ body.ev-halloween .logo{background:linear-gradient(135deg,#FFB35C,#F2711C);box-s
 .estk.lock span{filter:grayscale(1);opacity:.35}
 .evstk{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:8px}
 .evstk .it{background:var(--paper);border-radius:18px;box-shadow:var(--shadow);padding:10px 6px;display:grid;justify-items:center;gap:6px;text-align:center}
-.evstk .it b{font-size:13px;line-height:1.3}.evstk .it small{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.3}
+.evstk .it b{font-size:13px;line-height:1.3}.evstk .it small{font-size:12px;font-weight:700;color:var(--muted);line-height:1.3}
 .evstk .it.lock b{color:var(--muted)}
 .evhead{display:flex;align-items:center;gap:8px;margin:18px 0 4px;font-size:16px;font-weight:900}
 .evhead small{font-size:12px;color:var(--muted);font-weight:700}
@@ -681,7 +682,7 @@ body.ev-halloween .logo{background:linear-gradient(135deg,#FFB35C,#F2711C);box-s
 .ulist button::before{content:"";width:20px;height:20px;border-radius:6px;border:2px solid var(--line);flex:none;background:var(--paper)}
 .ulist button[aria-pressed="true"]{border-color:var(--sea);background:color-mix(in srgb,var(--sea) 12%,var(--paper))}
 .ulist button[aria-pressed="true"]::before{background:var(--sea);border-color:var(--sea);box-shadow:inset 0 0 0 3px var(--paper)}
-.ulist button small{color:var(--muted);font-size:11.5px;margin-left:auto;white-space:nowrap}
+.ulist button small{color:var(--muted);font-size:12px;margin-left:auto;white-space:nowrap}
 .trow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .trow input,.trow select,.tsec textarea,.tsec input.in{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
 .tsec textarea{width:100%;min-height:96px;font-family:var(--f-en);letter-spacing:.04em}
@@ -693,6 +694,34 @@ body.ev-halloween .logo{background:linear-gradient(135deg,#FFB35C,#F2711C);box-s
 footer a.tch{font-weight:700;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .qtext.tapread{cursor:pointer}.qtext.tapread:active{opacity:.75}
+
+/* 精熟度標籤、錯題複習、家長學習報告 */
+.ml{display:inline-block;font-style:normal;font-size:12px;font-weight:900;padding:1px 8px;border-radius:99px;background:var(--paper2);color:var(--muted);border:1px solid var(--line);margin:2px 6px 2px 0;line-height:1.5}
+.ml.l1{background:#EEF7E8;color:#2F6B2A;border-color:#CBE5BE}.ml.l2{background:#E3F1FB;color:#11607E;border-color:#BCDDF0}.ml.l3{background:#FFF1C7;color:#7A4E00;border-color:#F3D27A}
+.unit .ml{margin:3px 0 0;display:table}
+.mstat{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0 2px}
+.mstat details{font-size:13px;color:var(--muted);flex-basis:100%}.mstat summary{cursor:pointer;font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.gradtag{display:inline-block;margin-left:8px;font-size:13px;font-weight:900;padding:1px 9px;border-radius:99px;background:#FFF1C7;color:#7A4E00}
+.mlup{display:inline-block;font-weight:900;color:#7A4E00;background:#FFF1C7;border-radius:99px;padding:3px 12px}
+.wbox{letter-spacing:1px;color:var(--good);font-size:12px;margin-left:4px}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.rk{background:var(--paper);border-radius:16px;box-shadow:var(--sh-1);padding:10px 6px;text-align:center;display:grid;gap:2px}
+.rk b{font:700 26px/1.1 var(--f-en);color:var(--ink)}.rk b small{font-size:13px;color:var(--muted)}.rk span{font-size:12.5px;color:var(--muted);font-weight:700}
+.rsec{margin:10px 0;text-align:left}.rsec h3{margin:0 0 10px;font-size:17px}
+.wkbar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:150px;align-items:end}
+.wd{display:grid;grid-template-rows:18px 1fr 20px;height:100%;text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.wd em{font-style:normal;color:var(--ink)}.wd i{align-self:end;display:flex;flex-direction:column;justify-content:flex-end;background:#F6B3AA;border-radius:8px 8px 3px 3px;min-height:3px;overflow:hidden}
+.wd i s{display:block;background:var(--good);text-decoration:none}.wd.now span{color:var(--ink);font-weight:900}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:3px}.lg.a{background:var(--good)}.lg.b{background:#F6B3AA}
+.lg.m3,.mbar .m3{background:#F2B705}.lg.m2,.mbar .m2{background:#3AA0D0}.lg.m1,.mbar .m1{background:#9DD58E}
+.rtab{display:grid;gap:10px}.rrow{display:grid;gap:4px}.rrow b{font-size:15px;color:var(--col)}.rrow small{color:var(--muted);font-size:12.5px}
+.mbar{display:flex;height:14px;border-radius:99px;background:var(--bg2);overflow:hidden}.mbar i{display:block;height:100%}
+.weak{display:grid;gap:8px}.weak a{display:grid;gap:2px;padding:10px 14px;border-radius:14px;background:var(--tint);text-decoration:none;color:var(--ink);min-height:48px}.weak a small{color:var(--muted);font-size:12.5px}
+.tips{margin:0;padding-left:20px;display:grid;gap:6px;line-height:1.7}
+.printonly{display:none}
+@media (max-width:420px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{body{background:#fff!important}header.top,.bnav,footer,.noprint,#confetti,.sheet{display:none!important}.printonly{display:block}
+  .card,.rk{box-shadow:none!important;border:1px solid #ddd;break-inside:avoid}.phead{color:#16324A!important;background:none!important;border:1px solid #ddd}.wrap{max-width:none;padding:0}}
 </style>
 </head>
 <body>
@@ -716,7 +745,8 @@ footer a.tch{font-weight:700;color:var(--muted)}
     <span>國中以上數學：<a href="https://wade-chuang.github.io/jenfoo/" target="_blank" rel="noopener">正賦文理</a></span>
     <span id="visits" hidden>累計使用 <b id="busuanzi_value_page_pv"></b> 人次</span>
     <span id="brandTotal" hidden>啟賦全站累計 <b></b> 人次</span><script src="total.js" defer></script>
-    <span>學習紀錄只存在這台裝置的瀏覽器裡，不需要註冊。</span>
+    <span>不用註冊・不蒐集個資・沒有廣告，學習紀錄只存在這台裝置的瀏覽器裡。</span>
+    <span class="flinks"><a href="about.html">關於啟賦小學堂</a>・<a href="about.html#privacy">隱私說明</a>・<a href="about.html#parents">家長指南</a>・<a href="about.html#teachers">老師指南</a>・<a href="#/report">學習報告</a></span>
     <span><a class="tch" href="#/teacher">👩‍🏫 老師出作業</a></span>
   </footer>
 </div>
@@ -730,7 +760,7 @@ footer a.tch{font-weight:700;color:var(--muted)}
 
 <!-- 首屏只載入小型索引（單元清單、題數）＋英文單字表；題庫、數學出題程式、注音表都在要用時才下載（loadJS） -->
 <script>var BANK=[];</script>
-<script src="data/index.js?v=0b7dff5c"></script>
+<script src="data/index.js?v=2e15797b"></script>
 <script src="data/english_vocab.js?v=e0a3e917"></script>
 <script>
 /* ================= 基本設定 ================= */
@@ -778,6 +808,20 @@ const save=()=>{lsSet(pkeyOf(PR.current),JSON.stringify(S))};
 function streak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);
   for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
 const level=()=>Math.min(LEVELS.length,Math.floor(S.xp/300)+1);
+/* ---------- 每日作答紀錄、錯題間隔複習、單元精熟度（都只存在這台裝置） ----------
+   S.log＝{'2026-11-22':{n:作答,r:答對,s:{國語:[n,r],…}}}，只留最近 60 天（給家長學習報告用）
+   S.wrong 每題多兩個欄位：box＝已經在複習時答對幾次（0～2），due＝下次該複習的日子（日數）；答對 3 次（隔天以上）就「畢業」，S.grad 記畢業題數
+   S.mp＝{單元id:{n:練習次數,d:[拿到 2 星以上的日子]}}；精熟＝曾經全對、而且在兩個不同的日子都拿到 2 星以上 */
+const dayNo=(t=Date.now())=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5);
+const REVIEW_GAP=[0,2,5];          // 答錯當天就能複習；第 1 次答對後隔 2 天、第 2 次答對後隔 5 天再考，第 3 次答對就畢業
+const wDue=w=>!w.due||w.due<=dayNo();
+const dueList=()=>S.wrong.filter(wDue);
+function logAns(it,ok){const d=today(),L=S.log=S.log||{},e=L[d]=L[d]||{n:0,r:0,s:{}};e.n++;if(ok)e.r++;
+  const u=unitById(it.src||(Q&&Q.meta.unit)||''),sj=u&&SUBJ[u.s]?u.s:null;if(sj){const a=e.s[sj]=e.s[sj]||[0,0];a[0]++;if(ok)a[1]++}
+  const ks=Object.keys(L);if(ks.length>60)ks.sort((a,b)=>dayKeyNo(a)-dayKeyNo(b)).slice(0,ks.length-60).forEach(k=>delete L[k])}
+const dayKeyNo=k=>{const [y,m,dd]=k.split('-').map(Number);return dayNo(new Date(y,m-1,dd,12).getTime())};
+const MLV=[{n:'還沒練',c:''},{n:'練習中',ic:'🌱',c:'l1'},{n:'熟練',ic:'👍',c:'l2'},{n:'精熟',ic:'🏆',c:'l3'}];
+function mastery(id){const b=S.best[id]||0,m=(S.mp||{})[id];if(b===3&&m&&m.d&&m.d.length>=2)return 3;if(b>=2)return 2;return b||(m&&m.n)?1:0}
 
 /* ================= 貼紙（英文單字的 3D 角色） ================= */
 const STICKERS=[];
@@ -1091,9 +1135,14 @@ function viewHome(){
     <a class="big tap" href="#/adv/${encodeURIComponent(advS)}" style="--g:linear-gradient(135deg,#9BE38A,#3E8B3A)"><span class="ic" aria-hidden="true">🗺️</span><div><b>闖關冒險</b><span class="d">${advTot?`已過 ${advAll} / ${advTot} 關・打魔王拿徽章`:'一關一關打倒魔王'}</span></div><span class="go" aria-hidden="true">▶</span></a>
     <button class="big tap" id="goTop" style="--g:var(--g-cool)"><span class="ic" aria-hidden="true">🌀</span><div><b>陀螺大對戰</b><span class="d">答題幫陀螺充能${topW?`・已贏 ${topW} 場`:'，挑戰電腦對手'}</span></div><span class="go" aria-hidden="true">▶</span></button>
     ${toolList().length?`<a class="big tap" href="#/tools" style="--g:linear-gradient(135deg,#FFD873,#F2994A)"><span class="ic" aria-hidden="true">🧰</span><div><b>小工具・遊戲</b><span class="d">${toolList().filter(t=>(t.grades||[]).includes(g)).slice(0,6).map(t=>esc(t.icon||'')).join('')} ${nT?nT+' 個適合'+GZH[g]+'年級':'邊玩邊學'}</span></div><span class="go" aria-hidden="true">▶</span></a>`:''}
-    <button class="big tap" id="goWrong" style="--g:linear-gradient(135deg,#FF9F8F,#D9483B)"><span class="ic" aria-hidden="true">📒</span><div><b>錯題本</b><span class="d">${S.wrong.length?S.wrong.length+' 題等你再挑戰':'目前沒有錯題，太厲害了！'}</span></div><span class="go" aria-hidden="true">▶</span></button>
+    <button class="big tap" id="goWrong" style="--g:linear-gradient(135deg,#FF9F8F,#D9483B)"><span class="ic" aria-hidden="true">📒</span><div><b>錯題本</b><span class="d">${(n=>n?`今天要複習 ${n} 題・答對 3 次就畢業`:S.wrong.length?S.wrong.length+' 題在複習中，時間到會提醒你':'目前沒有錯題，太厲害了！')(dueList().length)}</span></div><span class="go" aria-hidden="true">▶</span></button>
     <button class="big tap" id="goStk" style="--g:linear-gradient(135deg,#FFB5D5,#CF3F86)"><span class="ic" aria-hidden="true">🎁</span><div><b>貼紙收集冊</b><span class="d">已收集 ${S.stickers.length} / ${STICKERS.length} 張 3D 動物貼紙</span></div><span class="go" aria-hidden="true">▶</span></button>
     <a class="big tap" href="english/" style="--g:var(--g-en)"><span class="ic" aria-hidden="true">🔤</span><div><b>英文小學堂</b><span class="d">點圖聽發音・慢速故事・聽音找圖</span></div><span class="go" aria-hidden="true">▶</span></a>
+  </div>
+  <h2><span class="hi" aria-hidden="true">👨‍👩‍👧</span>家長專區</h2>
+  <div class="row">
+    <a class="big tap" href="#/report" style="--g:linear-gradient(135deg,#7FD1C3,#1A86A8)"><span class="ic" aria-hidden="true">📊</span><div><b>學習報告</b><span class="d">這週練了幾天、各科精熟度、陪讀建議・可列印</span></div><span class="go" aria-hidden="true">▶</span></a>
+    <a class="big tap" href="about.html#parents" style="--g:linear-gradient(135deg,#C6B6FF,#7A5CF0)"><span class="ic" aria-hidden="true">📘</span><div><b>家長使用指南</b><span class="d">每天 10 分鐘怎麼用、換裝置怎麼備份、隱私說明</span></div><span class="go" aria-hidden="true">▶</span></a>
   </div>
   <h2><span class="hi" aria-hidden="true">💌</span>覺得好用嗎？</h2>
   <div class="share"><button class="sh1" id="shareBtn">分享給其他爸爸媽媽</button><a class="sh2" href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent('https://wade-chuang.github.io/chifoo/')}" target="_blank" rel="noopener">LINE 分享</a></div>
@@ -1232,12 +1281,12 @@ function viewAdvPick(){
 
 /* ---------- 底部導覽列 ---------- */
 function updNav(n){document.querySelectorAll('#bnav a').forEach(a=>{if(a.dataset.n===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  $('#nbWrong').textContent=S.wrong.length?(S.wrong.length>99?'99+':S.wrong.length):''}
+  {const n=dueList().length;$('#nbWrong').textContent=n?(n>99?'99+':n):''}}
 const playMode=on=>{document.body.classList.toggle('inplay',!!on);if(!on)updNav(updNav.cur)};
 
 function viewSubject(s){
   const g=S.grade,all=unitsFor(s,g),isExam=u=>/-exam$/.test(u.id);
-  const card=(u,i)=>`<button class="unit tap${S.best[u.id]?' done':''}" style="${tintVars(s)}" data-id="${u.id}"><span class="n">${isExam(u)?'📝':i+1}</span><div><b>${esc(u.name)}</b><small>${u.kind==='math'?'題目每次都不一樣':isExam(u)?'參考各校段考題型改寫・'+u.n+' 題・每次抽 10 題':u.n+' 題題庫・每次抽 10 題'}</small></div>${starStr(S.best[u.id]||0)}</button>`;
+  const card=(u,i)=>`<button class="unit tap${S.best[u.id]?' done':''}" style="${tintVars(s)}" data-id="${u.id}"><span class="n">${isExam(u)?'📝':i+1}</span><div><b>${esc(u.name)}</b>${(m=>m?`<em class="ml ${MLV[m].c}">${MLV[m].ic} ${MLV[m].n}</em>`:'')(mastery(u.id))}<small>${u.kind==='math'?'題目每次都不一樣':isExam(u)?'參考各校段考題型改寫・'+u.n+' 題・每次抽 10 題':u.n+' 題題庫・每次抽 10 題'}</small></div>${starStr(S.best[u.id]||0)}</button>`;
   const got=all.reduce((a,u)=>a+(S.best[u.id]||0),0),T=ADV[s];
   const bookOf=u=>u.kind==='bank'&&u.book,books=[...new Set(all.map(bookOf).filter(Boolean))];
   const ex=all.filter(isExam),us=all.filter(u=>!isExam(u)&&!bookOf(u));
@@ -1246,12 +1295,14 @@ function viewSubject(s){
   const bookCard=(u,i)=>card(u,i).replace('題題庫・每次抽 10 題',`題・照${esc(u.book)}課本單元`);
   $('#view').innerHTML=`<a class="back" href="#/">← 回首頁</a>
   <section class="shead" style="${tintVars(s)}"><span class="ic" aria-hidden="true">${SUBJ[s].ic}</span><div><h1>${s}</h1><span class="meta">${GZH[g]}年級・${SUBJ[s].en}・${all.length} 個單元</span></div><div class="sstat"><b>⭐ ${got}</b><span>已拿星星</span></div></section>
+  ${(()=>{const c=[0,0,0,0];all.forEach(u=>c[mastery(u.id)]++);return`<div class="mstat" aria-label="單元精熟度"><span class="ml l3">🏆 精熟 ${c[3]}</span><span class="ml l2">👍 熟練 ${c[2]}</span><span class="ml l1">🌱 練習中 ${c[1]}</span><span class="ml">還沒練 ${c[0]}</span><details><summary>怎麼算？</summary>拿到 2 顆星＝熟練；曾經全對，而且在兩個不同的日子都拿到 2 顆星以上＝精熟。隔幾天再練一次，記得才牢！</details></div>`})()}
   <div class="feature">
   ${(p=>p.total?`<a class="advgo tap${T.night?' night':''}" href="#/adv/${encodeURIComponent(s)}" style="--abg:${T.bg};--apc:${T.pc};--deco:'${T.boss}'"><span class="ic" aria-hidden="true">${T.ic}</span><span><b>闖關模式</b><small>${T.name}・已過 ${p.done}/${p.total} 關・★ ${p.stars}</small><span class="bar" style="display:block" aria-hidden="true"><i style="width:${p.done/p.total*100}%"></i></span></span><span class="go" aria-hidden="true">▶</span></a>`:'')(advProgress(s,g))}
   <a class="topgo tap" href="#/top/${encodeURIComponent(s)}"><span class="ic" aria-hidden="true">🌀</span><span><b>陀螺大對戰</b><small>用${s}題目幫陀螺充能，挑戰電腦對手</small></span><span class="go" aria-hidden="true">▶</span></a>
   </div>
   ${s==='英語'&&g<=2?'<p class="hint">一、二年級先從「單字」開始，聽一聽、看圖選一選。</p>':''}
   ${books.length>1?`<div class="verpick"><b>我的課本：</b><div class="grades">${books.map(b=>`<button data-v="${esc(b)}" aria-pressed="${pick===b}">${esc(b)}</button>`).join('')}<button data-v="all" aria-pressed="${pick==='all'}">都看</button></div>${pick?'':'<p class="hint">選學校用的版本，就只會出現那一版的單元。不知道的話，看課本封面或封底。</p>'}</div>`:''}
+  ${books.length?'<p class="hint" style="margin:6px 0 0">📌 目前是<b>上學期</b>課本單元；下學期單元準備中。</p>':''}
   ${shown.map(b=>`<h3 class="sub">📗 依課本單元（${esc(b)}）</h3><div class="units">${all.filter(u=>bookOf(u)===b).map(bookCard).join('')}</div>`).join('')}
   ${ex.length?`<h3 class="sub">📝 段考前練一練</h3><div class="units">${ex.map(card).join('')}</div>`:''}
   ${ex.length||books.length?'<h3 class="sub">🧩 主題練習</h3>':''}
@@ -1306,12 +1357,18 @@ function answer(k){
   const it=Q.items[Q.i],ok=k===it.ans,bs=document.querySelectorAll('.opt');ttsStop();clearTimeout(Q.tts);
   bs.forEach(b=>b.disabled=true);bs[it.ans].classList.add('ok');if(!ok)bs[k].classList.add('no');
   beep(ok);
-  if(ok){Q.right++;Q.combo++;if(Q.meta.fromWrong)S.wrong=S.wrong.filter(w=>w.q!==it.q);evProgress('r',1)}
-  else{Q.combo=0;Q.wrongNow.push(it);if(!S.wrong.some(w=>w.q===it.q))S.wrong.unshift(it);S.wrong=S.wrong.slice(0,120)}
+  let grad=false,boxNow=0;
+  if(ok){Q.right++;Q.combo++;
+    if(Q.meta.fromWrong){const w=S.wrong.find(x=>x.q===it.q);if(w){w.box=(w.box||0)+1;boxNow=w.box;
+      if(w.box>=REVIEW_GAP.length){S.wrong=S.wrong.filter(x=>x!==w);S.grad=(S.grad||0)+1;grad=true}else w.due=dayNo()+REVIEW_GAP[w.box]}}
+    evProgress('r',1)}
+  else{Q.combo=0;Q.wrongNow.push(it);const w=S.wrong.find(x=>x.q===it.q);
+    if(w){w.box=0;w.due=dayNo()}else S.wrong.unshift(Object.assign({},it,{box:0,due:dayNo()}));S.wrong=S.wrong.slice(0,120)}
+  logAns(it,ok);
   save();
   $('#combo').textContent=Q.combo>=2?'🔥 連對 '+Q.combo:'';
   const fb=$('#fb'),zon=zyOn()&&!!it.raw,T=s=>zon?Z(s):s;Q.answered=true;
-  fb.innerHTML=`<div class="fb ${ok?'ok':'no'}"><div>${T(ok?pickR(['答對了！','好棒！','太厲害了！','完全正確！']):'差一點點！')}</div><p>${zon?Z(it.raw.e):it.e}</p></div><button class="next" id="nextBtn">${T(Q.i+1<Q.items.length?'下一題 →':'看成績 →')}</button>`;
+  fb.innerHTML=`<div class="fb ${ok?'ok':'no'}"><div>${T(ok?pickR(['答對了！','好棒！','太厲害了！','完全正確！']):'差一點點！')}${grad?`<span class="gradtag">${T('🎓 這題畢業了！')}</span>`:Q.meta.fromWrong&&ok?`<span class="gradtag">${T('再答對 '+(REVIEW_GAP.length-boxNow)+' 次就畢業')}</span>`:''}</div><p>${zon?Z(it.raw.e):it.e}</p></div><button class="next" id="nextBtn">${T(Q.i+1<Q.items.length?'下一題 →':'看成績 →')}</button>`;
   if(it.math)typeset(fb);
   $('#nextBtn').onclick=next;$('#nextBtn').focus({preventScroll:true});
   if(ok)Q.auto=setTimeout(next,Q.meta.top?800:1300);
@@ -1327,16 +1384,18 @@ function finish(){
   const n=Q.items.length,r=Q.right,ratio=r/n,stars=ratio>=1?3:ratio>=.8?2:ratio>=.6?1:0;
   const gain=r*10+stars*20;S.xp+=gain;S.stars+=stars;
   if(!S.days.includes(today()))S.days.push(today());S.days=S.days.slice(-60);
-  let newBest=false;if(Q.meta.unit&&stars>(S.best[Q.meta.unit]||0)){S.best[Q.meta.unit]=stars;newBest=true}
+  let newBest=false;const mv0=Q.meta.unit?mastery(Q.meta.unit):0;if(Q.meta.unit&&stars>(S.best[Q.meta.unit]||0)){S.best[Q.meta.unit]=stars;newBest=true}
+  if(Q.meta.unit){const mp=S.mp=S.mp||{},m=mp[Q.meta.unit]=mp[Q.meta.unit]||{n:0,d:[]};m.n++;if(stars>=2&&!m.d.includes(today())){m.d.push(today());m.d=m.d.slice(-5)}}
+  const mv1=Q.meta.unit?mastery(Q.meta.unit):0;
   let got=null;if(stars>=2){const left=STICKERS.filter(s=>!S.stickers.includes(s.id));if(left.length){got=pickR(left);S.stickers.push(got.id)}}
   const hwR=Q.meta.hw?hwRecord(Q.meta.hw.c,Q.meta.hw.i,Math.round(r/n*100)):null;
   save();header();
-  $('#view').innerHTML=`<a class="back" href="${Q.meta.back}">← ${hwR?'回作業':'回單元'}</a>
+  $('#view').innerHTML=`<a class="back" href="${Q.meta.back}">← ${hwR?'回作業':Q.meta.fromWrong?'回錯題本':Q.meta.unit?'回單元':'回上一頁'}</a>
   <section class="card result${stars?'':' lose'}">
     <div class="bigstars">${[0,1,2].map(i=>`<span style="color:${i<stars?'var(--sun)':'var(--line)'}">★</span>`).join('')}</div>
     <div class="score">${r} <small style="font-size:.5em;color:var(--muted)">/ ${n}</small></div>
     <b class="${zyOn()?'zyon':''}" style="line-height:2.1;font-size:19px">${(s=>zyOn()?Z(s):s)(stars===3?'全對！你是今天的小學霸！':stars===2?'很棒！差一點就全對了！':stars===1?'不錯喔，再練一次會更好！':'沒關係，看看錯題再挑戰一次！')}</b>
-    <span class="xp">✨ +${gain} 經驗值${newBest?'・🏅 新紀錄':''}</span><span class="hint" style="margin:0">記在 ${whoTag()} 的紀錄裡</span>
+    <span class="xp">✨ +${gain} 經驗值${newBest?'・🏅 新紀錄':''}</span>${mv1>mv0&&mv1>=2?`<span class="mlup">${MLV[mv1].ic} 這個單元升級成「${MLV[mv1].n}」了！</span>`:Q.meta.unit&&mv1===2&&S.best[Q.meta.unit]===3?'<span class="hint" style="margin:0">隔一天以後再來拿 2 顆星以上，就會變成「🏆 精熟」</span>':''}<span class="hint" style="margin:0">記在 ${whoTag()} 的紀錄裡</span>
     ${hwR?`<a class="btn primary" href="${Q.meta.back}">📝 作業進度 ${hwR.st.done} / ${hwR.st.tot}${hwR.st.all?'・看完成碼':'・做下一項'} →</a>`:''}
     ${got?`<div class="reward"><b>🎁 得到新貼紙！</b><img src="${stkSrc(got.id)}" alt=""><span>${esc(got.name)}・${esc(got.zh)}</span></div>`:stars<2?'<span class="hint">拿到 2 顆星以上就能抽一張新貼紙喔！</span>':''}
     <div class="btns"><button class="btn primary" id="again">再練一次</button>${Q.wrongNow.length?`<button class="btn" id="review">看這次的錯題（${Q.wrongNow.length}）</button>`:''}<a class="btn" href="#/stickers">貼紙收集冊</a></div>
@@ -1348,17 +1407,91 @@ function finish(){
 }
 
 function viewWrong(){
-  const head=`<a class="back" href="#/">← 回首頁</a><section class="phead" style="--g:linear-gradient(135deg,#FF9F8F,#D9483B)"><span class="ic" aria-hidden="true">📒</span><div><h1>錯題本 ${whoTag()}</h1><span class="meta">答錯的題目會自動收進來，再答對一次就會拿掉</span></div><div class="num"><b>${S.wrong.length}</b><span>題</span></div></section>`;
-  if(!S.wrong.length){$('#view').innerHTML=head+`<div class="empty" style="margin-top:14px"><span class="big-ic" aria-hidden="true">🏆</span><b>目前沒有錯題，太厲害了！</b><span>去練習新的單元，或挑戰每日挑戰吧。</span></div>`;return}
+  const due=dueList(),later=S.wrong.filter(w=>!wDue(w)),gd=S.grad||0;
+  const head=`<a class="back" href="#/">← 回首頁</a><section class="phead" style="--g:linear-gradient(135deg,#FF9F8F,#D9483B)"><span class="ic" aria-hidden="true">📒</span><div><h1>錯題本 ${whoTag()}</h1><span class="meta">答錯的題目會自動收進來；隔幾天再答對，一共答對 3 次就「畢業」</span></div><div class="num"><b>${due.length}</b><span>今天要複習</span></div></section>`;
+  const gradTxt=gd?`<p class="hint" style="margin:10px 0 0">🎓 已經畢業 <b>${gd}</b> 題，記得很牢！</p>`:'';
+  if(!S.wrong.length){$('#view').innerHTML=head+`<div class="empty" style="margin-top:14px"><span class="big-ic" aria-hidden="true">🏆</span><b>目前沒有錯題，太厲害了！</b><span>去練習新的單元，或挑戰每日挑戰吧。</span></div>`+gradTxt;return}
   const plain=x=>String(x.q||'').replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
-  const items=S.wrong.slice(0,12).map(x=>{const u=x.src?unitById(x.src):null,s=u&&SUBJ[u.s]?u.s:null;let t=plain(x);if(!/\$/.test(t)&&t.length>60)t=t.slice(0,60)+'…';
-    return`<div class="witem"${s?` style="${tintVars(s)}"`:''}><small>${s?SUBJ[s].ic+' '+s+'・':''}${u?esc(u.name):'題目'}</small><span>${esc(t)}</span></div>`}).join('');
+  const dots=w=>`<span class="wbox" aria-label="已答對 ${w.box||0} 次，共要 ${REVIEW_GAP.length} 次">${REVIEW_GAP.map((_,k)=>k<(w.box||0)?'●':'○').join('')}</span>`;
+  const row=x=>{const u=x.src?unitById(x.src):null,s=u&&SUBJ[u.s]?u.s:null;let t=plain(x);if(!/\$/.test(t)&&t.length>60)t=t.slice(0,60)+'…';
+    const left=wDue(x)?'':`・${x.due-dayNo()===1?'明天':(x.due-dayNo())+' 天後'}再複習`;
+    return`<div class="witem"${s?` style="${tintVars(s)}"`:''}><small>${s?SUBJ[s].ic+' '+s+'・':''}${u?esc(u.name):'題目'}${left} ${dots(x)}</small><span>${esc(t)}</span></div>`};
+  const list=(a,lab,id)=>a.length?`<h3 class="sub">${lab}${a.length>12?`<small class="hint">（顯示前 12 題，共 ${a.length} 題）</small>`:''}</h3><div class="wlist2" id="${id}">${a.slice(0,12).map(row).join('')}</div>`:'';
   $('#view').innerHTML=head+`
-  <div class="btns" style="justify-content:flex-start;margin:14px 0 4px"><button class="btn primary" id="doWrong">💪 挑戰錯題（最多 10 題）</button><button class="btn" id="clrWrong">清空錯題本</button></div>
-  <h3 class="sub">最近答錯的題目${S.wrong.length>12?`<small class="hint">（顯示前 12 題）</small>`:''}</h3><div class="wlist2" id="wl">${items}</div>`;
-  typeset($('#wl'));
-  $('#doWrong').onclick=()=>startQuiz(S.wrong.slice(0,10).map(x=>Object.assign({},x)),{back:'#/wrong',fromWrong:true});
+  <div class="btns" style="justify-content:flex-start;margin:14px 0 4px">${due.length?`<button class="btn primary" id="doWrong">💪 今天的複習（${Math.min(10,due.length)} 題）</button>`:`<button class="btn" id="doEarly">提早複習（${Math.min(10,later.length)} 題）</button>`}<button class="btn" id="clrWrong">清空錯題本</button></div>
+  ${due.length?'':'<p class="hint">今天的複習都做完了！隔幾天再複習，記得最牢。時間到了首頁會提醒你。</p>'}
+  ${list(due,'今天要複習','wl')}${list(later,'複習中（還沒到時間）','wl2')}${gradTxt}`;
+  typeset($('#wl'));typeset($('#wl2'));
+  const go=a=>startQuiz(a.slice(0,10).map(x=>Object.assign({},x)),{back:'#/wrong',fromWrong:true});
+  if($('#doWrong'))$('#doWrong').onclick=()=>go(due);
+  if($('#doEarly'))$('#doEarly').onclick=()=>go(later.slice().sort((a,b)=>a.due-b.due));
   $('#clrWrong').onclick=()=>{const b=$('#clrWrong');if(b.dataset.c){S.wrong=[];save();viewWrong()}else{b.dataset.c=1;b.textContent='再按一次確定清空'}};
+}
+/* ================= 家長專區：學習報告＋備份／還原（全部在這台裝置上算，不會傳出去） ================= */
+function viewReport(){
+  const K=kid(),g=S.grade,L=S.log||{},dn=dayNo(),WD='日一二三四五六';
+  const wk=[...Array(7)].map((_,i)=>{const t=new Date();t.setDate(t.getDate()-6+i);const k=t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();return{k,d:t,e:L[k]||{n:0,r:0,s:{}}}});
+  const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0),wn=sum(wk,x=>x.e.n),wr=sum(wk,x=>x.e.r),days=wk.filter(x=>x.e.n>0).length,mx=Math.max(10,...wk.map(x=>x.e.n));
+  const m30=Object.entries(L).filter(([k])=>dn-dayKeyNo(k)<30).map(([,e])=>e);
+  const rows=subjOf(g).map(sj=>{const us=unitsFor(sj,g),c=[0,0,0,0];us.forEach(u=>c[mastery(u.id)]++);
+    const a=m30.reduce((t,e)=>{const v=e.s&&e.s[sj];return v?[t[0]+v[0],t[1]+v[1]]:t},[0,0]);
+    return{sj,n:us.length,c,acc:a[0]?Math.round(a[1]/a[0]*100):null,cnt:a[0]}});
+  // 需要加強：錯題本裡錯最多的單元
+  const byU={};S.wrong.forEach(w=>{const u=w.src?unitById(w.src):null;if(u)byU[u.id]=(byU[u.id]||0)+1});
+  const weak=Object.entries(byU).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([id,n])=>({u:unitById(id),n}));
+  const due=dueList().length,acc=wn?Math.round(wr/wn*100):null,tips=[];
+  if(!wn)tips.push('這一週還沒有練習紀錄。建議固定一個時間（例如寫完功課後）練 10 分鐘，比一次練很久更有效。');
+  else if(days<3)tips.push(`這一週練了 ${days} 天。每天 10 分鐘、一週 4～5 天，是最容易養成的節奏。`);
+  else tips.push(`這一週練了 ${days} 天，節奏很好！記得多稱讚孩子「有持續」，而不只是「考幾分」。`);
+  if(acc!=null&&acc<70)tips.push('正確率還在爬坡，可以先陪孩子把錯題本「今天要複習」的題目做完，再練新單元。');
+  else if(acc!=null&&acc>=90)tips.push('正確率很高，可以鼓勵孩子挑戰還沒練過的單元，或試試闖關模式的魔王關。');
+  if(due)tips.push(`錯題本今天有 ${due} 題要複習。隔幾天再答對、累積 3 次才會「畢業」，這樣記得最牢。`);
+  if(weak.length)tips.push(`錯題最多的是「${weak[0].u.name}」，可以一起看一次解析，問孩子「哪一步卡住了？」。`);
+  tips.push('看到錯題時，先問「你是怎麼想的？」再一起看解析，孩子會更願意說出卡住的地方。');
+  const fmt=d=>`${d.getMonth()+1}/${d.getDate()}`;
+  $('#view').innerHTML=`<a class="back noprint" href="#/">← 回首頁</a>
+  <section class="phead rp" style="--g:linear-gradient(135deg,#7FD1C3,#1A86A8)"><span class="ic" aria-hidden="true">📊</span><div><h1>${esc(K.name)} 的學習報告</h1><span class="meta">${GZH[g]}年級・${fmt(wk[0].d)}～${fmt(wk[6].d)}・在這台裝置上產生，資料不會傳出去</span></div></section>
+  <div class="rgrid">
+    <div class="rk"><b>${days}<small>/7 天</small></b><span>這週練習天數</span></div>
+    <div class="rk"><b>${wn}<small> 題</small></b><span>這週作答</span></div>
+    <div class="rk"><b>${acc==null?'—':acc+'<small>%</small>'}</b><span>這週正確率</span></div>
+    <div class="rk"><b>${streak()}<small> 天</small></b><span>連續練習</span></div>
+  </div>
+  <section class="card rsec"><h3>📅 這一週每天作答題數</h3>
+    <div class="wkbar" role="img" aria-label="這一週每天作答：${wk.map(x=>'星期'+WD[x.d.getDay()]+' '+x.e.n+' 題').join('、')}">${wk.map(x=>`<div class="wd${x.k===today()?' now':''}"><em>${x.e.n||''}</em><i style="height:${x.e.n/mx*100}%"><s style="height:${x.e.n?x.e.r/x.e.n*100:0}%"></s></i><span>${WD[x.d.getDay()]}</span></div>`).join('')}</div>
+    <p class="hint" style="margin:6px 0 0"><span class="lg a"></span>答對　<span class="lg b"></span>答錯</p></section>
+  <section class="card rsec"><h3>📚 各科單元精熟度</h3>
+    <div class="rtab">${rows.map(r=>`<div class="rrow" style="${tintVars(r.sj)}"><b>${SUBJ[r.sj].ic} ${r.sj}</b><div class="mbar" role="img" aria-label="${r.sj}：精熟 ${r.c[3]}、熟練 ${r.c[2]}、練習中 ${r.c[1]}、還沒練 ${r.c[0]}，共 ${r.n} 個單元">${[3,2,1].map(k=>`<i class="m${k}" style="width:${r.n?r.c[k]/r.n*100:0}%"></i>`).join('')}</div><small>${r.c[3]+r.c[2]} / ${r.n} 單元熟練以上・近 30 天${r.cnt?` ${r.cnt} 題・正確率 ${r.acc}%`:'還沒練'}</small></div>`).join('')}</div>
+    <p class="hint" style="margin:8px 0 0"><span class="lg m3"></span>精熟　<span class="lg m2"></span>熟練　<span class="lg m1"></span>練習中。拿 2 顆星＝熟練；曾經全對、而且在兩個不同的日子都拿 2 顆星以上＝精熟。</p></section>
+  <section class="card rsec"><h3>🔍 需要加強的單元</h3>${weak.length?`<div class="weak">${weak.map(w=>`<a class="tap" href="#/q/${encodeURIComponent(w.u.id)}" style="${tintVars(w.u.s)}"><b>${SUBJ[w.u.s]?SUBJ[w.u.s].ic:''} ${esc(w.u.name)}</b><small>錯題本裡有 ${w.n} 題・點這裡再練一次</small></a>`).join('')}</div>`:'<p class="hint" style="margin:0">錯題本是空的，目前沒有特別需要加強的單元 👍</p>'}
+    <p class="hint" style="margin:8px 0 0">錯題本：今天要複習 ${due} 題・複習中 ${S.wrong.length-due} 題・已畢業 ${S.grad||0} 題</p></section>
+  <section class="card rsec"><h3>💡 給爸爸媽媽的陪讀建議</h3><ul class="tips">${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>
+  <div class="btns noprint" style="margin:14px 0"><button class="btn primary" id="rPrint">🖨️ 列印／存成 PDF</button>${PR.list.length>1?'<button class="btn" id="rWho">換看別的小朋友</button>':''}</div>
+  <section class="card rsec noprint" id="backup"><h3>💾 換手機、換平板：備份學習紀錄</h3>
+    <p class="hint" style="margin:0 0 10px">學習紀錄只存在這台裝置的瀏覽器裡。清除瀏覽紀錄、換裝置之前，先下載備份檔；到新裝置打開啟賦小學堂，再按「從備份檔還原」。備份檔只有暱稱和練習紀錄，沒有個資。</p>
+    <div class="btns" style="justify-content:flex-start"><button class="btn" id="bkDown">⬇️ 下載「${esc(K.name)}」的備份檔</button><label class="btn" for="bkFile" tabindex="0" id="bkLab">⬆️ 從備份檔還原</label><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+    <p class="hint" id="bkMsg" aria-live="polite" style="margin:8px 0 0"></p></section>
+  <p class="hint printonly">啟賦小學堂・免費國小線上練習 wade-chuang.github.io/chifoo ・ 這份報告在家長的裝置上產生，網站不保存任何個人資料。</p>`;
+  $('#rPrint').onclick=()=>window.print();
+  if($('#rWho'))$('#rWho').onclick=()=>whoSheet();
+  $('#bkLab').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#bkFile').click()}};
+  $('#bkDown').onclick=()=>{save();const data={app:'chifoo',kind:'kid',v:1,at:new Date().toISOString(),name:K.name,avatar:K.avatar,data:S};
+    const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+    a.download=`啟賦小學堂備份_${K.name}_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+    document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+    $('#bkMsg').textContent='✅ 已下載備份檔。可以用 LINE 傳給自己，或存到雲端硬碟。'};
+  $('#bkFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+    rd.onload=()=>{let o=null;try{o=JSON.parse(rd.result)}catch(err){}
+      const msg=$('#bkMsg');if(!o||o.app!=='chifoo'||!o.data||typeof o.data!=='object'||Array.isArray(o.data)){msg.textContent='❌ 這個檔案不是啟賦小學堂的備份檔。';return}
+      // 不覆蓋任何人的紀錄：目前這位還沒練過，就直接換成備份；不然就新增一位小朋友
+      const empty=!S.xp&&!(S.days&&S.days.length)&&!Object.keys(S.best||{}).length;
+      const name=String(o.name||'小朋友').slice(0,12),av=AVATARS.some(a=>a[0]===o.avatar)?o.avatar:AVATARS[0][0];
+      if(empty){K.name=name;K.avatar=av;saveP();S=Object.assign(loadS('__none__'),o.data);save()}
+      else{if(PR.list.length>=PMAX){msg.textContent='❌ 這台裝置的小朋友已經滿了，請先刪掉一位再還原。';return}
+        const n={id:newKidId(),name:PR.list.some(k=>k.name===name)?name+'（備份）':name,avatar:av,created:Date.now()};
+        PR.list.push(n);lsSet(pkeyOf(n.id),JSON.stringify(o.data));save();PR.current=n.id;saveP();S=loadS(pkeyOf(n.id))}
+      header();viewReport();$('#bkMsg').textContent=`✅ 已還原「${name}」的學習紀錄${empty?'':'（新增成另一位小朋友，原本的紀錄都還在）'}。`};
+    rd.readAsText(f)};
 }
 function viewStickers(){
   $('#view').innerHTML=`<a class="back" href="#/">← 回首頁</a>
@@ -2626,10 +2759,14 @@ function qrSvg(text){const M=qrMatrix(text);if(!M)return'';const N=M.length,q=4;
   return`<svg class="qr" viewBox="0 0 ${N+2*q} ${N+2*q}" role="img" aria-label="作業連結的 QR code" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
 
 /* ---------- 路由 ---------- */
+const TITLE0=document.title;
 function route(){
   route.tok=(route.tok||0)+1;const tok=route.tok;ttsStop();if(Q){clearTimeout(Q.auto);clearTimeout(Q.tts)}topStop();toolStop();evApply();
   const h=decodeURIComponent(location.hash.slice(1)||'/'),p=h.split('/').filter(Boolean);document.body.classList.remove('home');header();window.scrollTo(0,0);
   closeSheet();updNav.cur={adv:'adv',top:'top',wrong:'wrong',stickers:'stk'}[p[0]]||'home';playMode(false);
+  {const tt={s:SUBJ[p[1]]?p[1]+'練習':'',adv:'闖關冒險',top:'陀螺大對戰',tools:'小工具・遊戲',teacher:'老師出作業',wrong:'錯題本',stickers:'貼紙收集冊',report:'家長學習報告',daily:'每日挑戰',hw:'作業'}[p[0]];
+   const u=p[0]==='q'?unitById(p.slice(1).join('/')):null,tl=p[0]==='tools'&&p[1]?(toolList().find(t=>t.id===p[1])||{}).title:null;
+   const ug=u?(typeof u.g==='number'?u.g:gnum(u.g)):0,t=u?`${u.name}・${GZH[ug]?GZH[ug]+'年級':''}${u.s}`:tl||tt;document.title=t?`${t}｜啟賦小學堂`:TITLE0}
   if(p[0]==='s'&&SUBJ[p[1]])return viewSubject(p[1]);
   if(p[0]==='q'){const u=unitById(p.slice(1).join('/'));if(u){if(!u.src)showLoading();
     ensureUnits([u]).then(()=>{if(tok!==route.tok)return;const items=u.src?makeSet(u):[];if(items.length){setLast({k:'unit',id:u.id});startQuiz(items,{unit:u.id,back:'#/s/'+encodeURIComponent(u.s)})}else viewHome()},()=>{if(tok===route.tok)showLoadErr()});return}}
@@ -2644,6 +2781,7 @@ function route(){
   if(p[0]==='hwt'&&p[1]){const P=hwParse(p[1]),i=+p[2]||0,it=P&&P.items[i];if(!P||!hwFind(P.code)||!it||!('t' in it))return viewHw(p[1]);return viewTool(it.t,{c:P.code,i,lv:it.lv})}
   if(p[0]==='wrong')return viewWrong();
   if(p[0]==='stickers')return viewStickers();
+  if(p[0]==='report')return viewReport();
   viewHome()}
 window.addEventListener('hashchange',route);
 // 連到「目前同一個網址」的連結（例如陀螺充能/對戰中回大廳）不會觸發 hashchange，直接重畫

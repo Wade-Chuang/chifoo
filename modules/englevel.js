@@ -657,12 +657,12 @@ q What is the story about?|這個故事想說什麼？|People sometimes say bad 
     '.cfx-el .el-node{position:absolute;width:80px;margin-left:-40px;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;touch-action:manipulation}' +
     '.cfx-el .el-node .o{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:var(--paper,#fff);border:3px solid color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:0 4px 0 color-mix(in srgb,var(--c) 35%,var(--line));position:relative}' +
     '.cfx-el .el-node.done .o{background:color-mix(in srgb,var(--c) 22%,var(--paper,#fff));border-color:var(--c)}' +
-    '.cfx-el .el-node .o i{position:absolute;right:-6px;top:-6px;font-style:normal;font-size:11px;font-weight:900;background:var(--c);color:#fff;border-radius:999px;padding:1px 6px;line-height:1.5}' +
+    '.cfx-el .el-node .o i{position:absolute;right:-6px;top:-6px;font-style:normal;font-size:12px;font-weight:900;background:var(--c);color:#fff;border-radius:999px;padding:1px 6px;line-height:1.5}' +
     '.cfx-el .el-node .nm{font-size:12px;font-weight:800;line-height:1.2;max-width:80px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.cfx-el .el-node .st{font-size:12px;letter-spacing:1px;color:var(--gold,#FFB703);line-height:1}' +
     '.cfx-el .el-node .st .off{color:var(--line)}' +
     '.cfx-el .el-node:focus-visible .o{outline:3px solid var(--ink);outline-offset:3px}' +
-    '.cfx-el .el-pin{position:absolute;top:-30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;font-weight:900;background:#D9483B;color:#fff;border-radius:999px;padding:2px 8px;z-index:2}' +
+    '.cfx-el .el-pin{position:absolute;top:-30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:900;background:#D9483B;color:#fff;border-radius:999px;padding:2px 8px;z-index:2}' +
     '.cfx-el .el-pin:after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#D9483B}' +
     '.cfx-el.anim .el-pin{animation:elBob 1.6s ease-in-out infinite}' +
     '@keyframes elBob{50%{transform:translate(-50%,-4px)}}' +

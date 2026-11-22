@@ -537,7 +537,7 @@
     '.cfx-ph .ph-ls small{font-size:12px;font-weight:700;color:var(--muted)}' +
     '.cfx-ph .ph-ls.done{border-color:var(--ph-good);background:color-mix(in srgb,var(--ph-good) 10%,var(--paper,#fff))}' +
     '.cfx-ph .ph-ls.next{border-color:var(--ph-hot);box-shadow:0 3px 0 var(--ph-hot)}' +
-    '.cfx-ph .ph-ls .tag{position:absolute;top:-9px;right:6px;font-size:11px;font-weight:900;padding:1px 8px;border-radius:999px;background:var(--ph-hot);color:#fff}' +
+    '.cfx-ph .ph-ls .tag{position:absolute;top:-9px;right:6px;font-size:12px;font-weight:900;padding:1px 8px;border-radius:999px;background:var(--ph-hot);color:#fff}' +
     '.cfx-ph .ph-ls.done .tag{background:var(--ph-good)}' +
     '.cfx-ph .ph-ls .st{color:var(--ph-sun);font-size:13px;letter-spacing:1px}' +
     /* 課程頁 */
@@ -588,7 +588,7 @@
     '.cfx-ph .ph-tile.on.chunk{background:var(--ph-sea);border-color:var(--ph-sea)}' +
     '.cfx-ph .ph-tile.on.magic{background:#8E6BC8;border-color:#8E6BC8}' +
     '.cfx-ph .ph-tile.lit{color:var(--ink);border-color:var(--ph-sun);background:#FFF6DA;transform:none}' +
-    '.cfx-ph .ph-tile .lb{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}' +
+    '.cfx-ph .ph-tile .lb{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}' +
     '.cfx-ph .ph-word{font-size:clamp(34px,10vw,54px);font-weight:900;min-height:64px;display:flex;align-items:center;gap:10px}' +
     '.cfx-ph.rm .ph-tile,.cfx-ph.rm .ph-tiles{transition:none!important}' +
     '.cfx-ph.rm .ph-tile.on{transform:none}' +
