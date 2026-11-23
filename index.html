@@ -780,7 +780,7 @@ footer a.tch{font-weight:700;color:var(--muted)}
 
 <!-- 首屏只載入小型索引（單元清單、題數）＋英文單字表；題庫、數學出題程式、注音表都在要用時才下載（loadJS） -->
 <script>var BANK=[];</script>
-<script src="data/index.js?v=01e31e6f"></script>
+<script src="data/index.js?v=7099afe7"></script>
 <script src="data/english_vocab.js?v=e0a3e917"></script>
 <script>
 /* ================= 基本設定 ================= */
@@ -1331,6 +1331,7 @@ function viewSubject(s){
   <a class="topgo tap" href="#/top/${encodeURIComponent(s)}"><span class="ic" aria-hidden="true">🌀</span><span><b>陀螺大對戰</b><small>用${s}題目幫陀螺充能，挑戰電腦對手</small></span><span class="go" aria-hidden="true">▶</span></a>
   </div>
   ${s==='英語'&&g<=2?'<p class="hint">一、二年級先從「單字」開始，聽一聽、看圖選一選。</p>':''}
+  ${s==='英語'&&books.length?'<p class="hint">📌 英語課本單元目前是康軒版（Wonder World）；翰林、何嘉仁版準備中，可以先練下面的「主題練習」單字。</p>':''}
   ${books.length>1?`<div class="verpick"><b>我的課本：</b><div class="grades">${books.map(b=>`<button data-v="${esc(b)}" aria-pressed="${pick===b}">${esc(b)}</button>`).join('')}<button data-v="all" aria-pressed="${pick==='all'}">都看</button></div>${pick?'':'<p class="hint">選學校用的版本，就只會出現那一版的單元。不知道的話，看課本封面或封底。</p>'}</div>`:''}
   ${books.length?`<div class="semrow" role="group" aria-label="學期"><b>學期：</b><button data-sem="a" aria-pressed="${sem==='a'}">上學期</button><button data-sem="b" aria-pressed="${sem==='b'}">下學期</button>${S.sem?'':`<small class="hint">（依日期自動選）</small>`}</div>`:''}
   ${shown.map(b=>{const us=all.filter(u=>bookOf(u)===b&&inSem(u));return`<h3 class="sub">📗 依課本單元（${esc(b)}・${sem==='a'?'上':'下'}學期）</h3>${us.length?`<div class="units">${us.map(bookCard).join('')}</div>`:`<div class="empty">${esc(b)}${GZH[g]}年級${sem==='a'?'上':'下'}學期的單元正在準備中，可以先練「主題練習」，或切換到${sem==='a'?'下':'上'}學期。</div>`}`}).join('')}
