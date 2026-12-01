@@ -175,7 +175,7 @@ footer a{font-weight:700;display:inline-flex;align-items:center;min-height:40px}
 .shead h1{margin:0;font-size:clamp(24px,6vw,32px);font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.15)}
 .shead .meta{font-size:13px;font-weight:700;opacity:.92}
 .shead .sstat{margin-left:auto;text-align:center;background:rgba(255,255,255,.2);border-radius:var(--r-m);padding:6px 12px;position:relative;z-index:1}
-.shead .sstat b{display:block;font:700 22px/1.2 var(--f-en)}.shead .sstat span{font-size:12px;font-weight:700}
+.shead .sstat b{display:block;font:700 22px/1.2 var(--f-en)}.shead .sstat span{font-size:12px;font-weight:700;white-space:nowrap}
 .feature{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 4px}
 @media (min-width:640px){.feature{grid-template-columns:1.25fr 1fr}}
 .advgo,.topgo{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:16px;border-radius:var(--r-l);text-decoration:none;box-shadow:var(--sh-3);min-height:104px}
@@ -269,6 +269,8 @@ footer a{font-weight:700;display:inline-flex;align-items:center;min-height:40px}
 .phead .meta{font-size:13px;color:var(--muted);font-weight:700}
 .phead .num{margin-left:auto;text-align:center}.phead .num b{display:block;font:700 30px/1 var(--f-en)}.phead .num span{font-size:12px;color:var(--muted);font-weight:700}
 .phead .bar{flex-basis:100%;height:12px}
+.phead>div:not(.num){flex:1 1 0;min-width:0}
+@media (max-width:480px){.phead{gap:10px;padding:14px}.phead .ic{width:48px;height:48px;font-size:26px;border-radius:15px}.phead h1{font-size:21px}.phead .num b{font-size:26px}}
 .wlist2{display:grid;gap:8px;margin-top:12px}
 .witem{background:var(--paper);border-radius:var(--r-m);padding:10px 14px;box-shadow:var(--sh-1);display:grid;gap:2px;border-left:5px solid var(--col,var(--bad))}
 .witem small{font-size:12px;font-weight:900;color:var(--col,var(--muted))}
@@ -492,6 +494,27 @@ body{min-height:100vh;min-height:100dvh}
 .cont{margin-top:10px;width:100%;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;min-height:56px;border-radius:18px;background:var(--g-hot);color:#fff;text-align:left;text-decoration:none;box-shadow:0 4px 0 #B8382A,var(--sh-1);position:relative;overflow:hidden;transition:transform .12s}
 .cont:active{transform:translateY(3px);box-shadow:0 1px 0 #B8382A}
 .cont::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);animation:shine 3.2s ease-in-out infinite}
+.wb{margin-top:10px;background:var(--paper);border-radius:var(--r-l);padding:14px 14px 12px;box-shadow:var(--shadow);display:grid;gap:8px;border:2px solid color-mix(in srgb,var(--sea) 30%,transparent)}
+.wb .hi2{margin:0;font-weight:900;font-size:17px;line-height:1.4}.wb .hi2 small{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}
+.wb ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.wb li{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:700;line-height:1.45;color:var(--ink)}
+.wb li i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--sea);margin-top:1px}
+.wb li.done{color:var(--muted);text-decoration:line-through}.wb li.done i{background:var(--good);color:#fff}
+.wb .go1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;background:var(--coral);color:#fff;font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 3px 0 #B8382A;padding:6px 14px;text-align:center}
+.wb .go1:active{transform:translateY(2px);box-shadow:0 1px 0 #B8382A}
+.wb .sub2{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;font-weight:700}
+.wb .sub2 a,.wb .sub2 button{color:var(--sea);background:none;border:0;padding:6px 2px;font:inherit;text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.setup{display:grid;gap:12px}.setup h4{margin:0;font-size:15px}.setup h4 small{font-weight:700;color:var(--muted);font-size:12px;margin-left:4px}
+.setup .grades{display:flex;flex-wrap:wrap;gap:8px}.setup .grades button{flex:1 1 calc(25% - 8px);min-width:84px;min-height:48px;border-radius:14px;background:var(--paper);border:2px solid var(--line);font-weight:900;font-size:15px}
+.setup .grades button[aria-pressed="true"]{background:var(--sun2);border-color:var(--sun)}
+.setup .stepn{font-size:12px;font-weight:900;color:var(--sea);margin:0}
+.nextbox{width:100%;max-width:440px;background:color-mix(in srgb,var(--sea) 8%,var(--paper));border:2px solid color-mix(in srgb,var(--sea) 25%,transparent);border-radius:var(--r-m);padding:12px 14px;display:grid;gap:8px;text-align:left}
+.nextbox b.nt{font-size:13px;color:var(--sea)}.nextbox p{margin:0;font-weight:700;font-size:15px;line-height:1.5}
+.nextbox .btn.primary{width:100%;min-height:52px;font-size:17px}
+.fb.try{background:color-mix(in srgb,var(--sun) 16%,var(--paper));color:#8A5A00;border:2px solid color-mix(in srgb,var(--sun) 45%,transparent)}.fb.try::before{content:"🤔"}
+:root[data-theme="dark"] .fb.try{color:var(--sun2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb.try{color:var(--sun2)}}
+.opt.cross{opacity:.45;text-decoration:line-through}
 .cont .ci{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:22px;flex:none;box-shadow:0 2px 0 rgba(0,0,0,.15)}
 .cont span.t{flex:1;min-width:0;display:grid;line-height:1.25}
 .cont span.t small{font-size:12px;font-weight:700;opacity:.92}
@@ -780,7 +803,7 @@ footer a.tch{font-weight:700;color:var(--muted)}
 
 <!-- 首屏只載入小型索引（單元清單、題數）＋英文單字表；題庫、數學出題程式、注音表都在要用時才下載（loadJS） -->
 <script>var BANK=[];</script>
-<script src="data/index.js?v=6a6c124e"></script>
+<script src="data/index.js?v=cbde42be"></script>
 <script src="data/english_vocab.js?v=e0a3e917"></script>
 <script>
 /* ================= 基本設定 ================= */
@@ -1146,10 +1169,11 @@ function viewHome(){
   </div>
   ${known?'':`<section class="welcome" aria-label="選年級"><p>👋 歡迎！先選你的年級<small>選一次就會記住，之後一打開就能練習（隨時可以改）</small></p>
     <div class="grades seg" role="group" aria-label="年級">${[1,2,3,4,5,6].map(n=>`<button data-g="${n}" aria-pressed="${n===g}" aria-label="${GZH[n]}年級"><b>${GZH[n]}</b><small>年級</small></button>`).join('')}</div></section>`}
+  ${known?wbCard():''}
   ${hwHome()}
   ${known?dqCard():''}
-  ${LI?`<a class="cont" href="${LI.h}" id="goCont"><span class="ci" aria-hidden="true">${LI.ic}</span><span class="t"><small>▶ 繼續上次</small><b>${esc(LI.t)}</b></span><span class="pl" aria-hidden="true">▶</span></a>`:''}
-  <h2 class="h2s">${greet()} 今天練哪一科？<small class="hint">${GZH[g]}年級</small></h2>
+  ${LI&&!(known&&S.lastRes&&S.last&&(S.last.k==='unit'||S.last.k==='daily')&&wbCard())?`<a class="cont" href="${LI.h}" id="goCont"><span class="ci" aria-hidden="true">${LI.ic}</span><span class="t"><small>▶ 繼續上次</small><b>${esc(LI.t)}</b></span><span class="pl" aria-hidden="true">▶</span></a>`:''}
+  <h2 class="h2s">${greet()} 今天練哪一科？</h2>
   <div class="subjects2 n${prog.length}" style="--n:${prog.length}">${prog.map(({s})=>{const us=unitsNow(s,g);const got=us.reduce((a,u)=>a+(S.best[u.id]||0),0),mx=Math.max(1,us.length*3);
     return`<button class="stile tap" style="${tintVars(s)}" data-s="${s}" aria-label="${s}，${us.length} 個單元，已拿 ${got} 顆星"><span class="ic" aria-hidden="true">${SUBJ[s].ic}</span><b>${s}</b><span class="meta" aria-hidden="true">${us.length} 單元・⭐${got}</span><span class="mini" aria-hidden="true"><i style="width:${Math.min(100,got/mx*100)}%"></i></span></button>`}).join('')}</div>
   ${(()=>{const ids=['phonics','kk','englevel','engtest','speak'],tl=toolList(),en=ids.map(i=>tl.find(t=>t.id===i)).filter(Boolean);if(!en.length)return'';
@@ -1173,7 +1197,7 @@ function viewHome(){
   <h2><span class="hi" aria-hidden="true">💌</span>覺得好用嗎？</h2>
   <div class="share"><button class="sh1" id="shareBtn">分享給其他爸爸媽媽</button><a class="sh2" href="https://social-plugins.line.me/lineit/share?url=${encodeURIComponent('https://wade-chuang.github.io/chifoo/')}" target="_blank" rel="noopener">LINE 分享</a></div>
   <p class="hint" id="shareMsg" aria-live="polite"></p>`;
-  document.querySelectorAll('.welcome .grades button').forEach(b=>b.onclick=()=>{S.grade=+b.dataset.g;S.gradeSet=true;save();header();viewHome()});
+  document.querySelectorAll('.welcome .grades button').forEach(b=>b.onclick=()=>{S.grade=+b.dataset.g;S.gradeSet=true;save();header();viewHome();setupSheet(true)});
   if($('#gPill'))$('#gPill').onclick=()=>gradeSheet(viewHome);
   {const cl=$('.caps .cl'),f=()=>cl.classList.toggle('more',cl.scrollLeft+cl.clientWidth<cl.scrollWidth-2);f();cl.onscroll=f}
   document.querySelectorAll('[data-stat]').forEach(b=>b.onclick=statSheet);
@@ -1183,6 +1207,7 @@ function viewHome(){
     else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>$('#shareMsg').textContent='已複製網址，貼到 LINE 給朋友吧！')};
   if($('#evBar'))$('#evBar').onclick=evSheet;
   if($('#dqBar'))$('#dqBar').onclick=dqSheet;
+  if($('#wbSet'))$('#wbSet').onclick=()=>setupSheet(false);
   if($('#hwJoin'))$('#hwJoin').onclick=()=>hwJoinSheet('');
   let hwOpened=false;if(HW_PENDING&&(!PR.shared||HW_GATE_OK)){const c=HW_PENDING;HW_PENDING=null;hwOpened=true;const P=hwParse(c);if(P&&hwFind(P.code))setTimeout(()=>{location.hash='#/hw/'+encodeURIComponent(P.code)},0);else hwJoinSheet(c)}
   if(!hwOpened&&!(PR.shared&&gatePending))evGotSheet();
@@ -1210,8 +1235,70 @@ function openSheet(title,html){closeSheet(true);closeSheet.ret=document.activeEl
   document.body.appendChild(bg);document.addEventListener('keydown',sheetKey);
   const f=bg.querySelector('[aria-pressed="true"]')||bg.querySelector('.x');if(f)f.focus({preventScroll:true});return bg}
 function gradeSheet(after){const g=S.grade;
-  const bg=openSheet('🎒 我是幾年級？',`<div class="grades seg" role="group" aria-label="年級">${[1,2,3,4,5,6].map(n=>`<button data-g="${n}" aria-pressed="${n===g}" aria-label="${GZH[n]}年級"><b>${GZH[n]}</b><small>年級</small></button>`).join('')}</div><p class="hint" style="margin:0">換年級後，科目、闖關地圖和每日挑戰都會換成那個年級的。進度不會不見。</p>`);
+  const bg=openSheet('🎒 我是幾年級？',`<div class="grades seg" role="group" aria-label="年級">${[1,2,3,4,5,6].map(n=>`<button data-g="${n}" aria-pressed="${n===g}" aria-label="${GZH[n]}年級"><b>${GZH[n]}</b><small>年級</small></button>`).join('')}</div><p class="hint" style="margin:0">換年級後，科目、闖關地圖和每日挑戰都會換成那個年級的。進度不會不見。</p><button class="btn" id="goSetup" style="width:100%">📚 設定學校的課本版本和學期</button>`);
+  bg.querySelector('#goSetup').onclick=()=>setupSheet(false);
   bg.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.grade=+b.dataset.g;S.gradeSet=true;save();closeSheet();header();(after||route)()})}
+/* 第一次打開：年級選完接著問「學校用哪一版課本、現在上／下學期」，各科一次套用，首頁就能直接推薦該練的單元 */
+function booksIn(g,en){const set=new Set();subjOf(g).filter(s=>en?s==='英語':s!=='英語').forEach(s=>unitsFor(s,g).forEach(u=>{if(u.kind==='bank'&&u.book)set.add(u.book)}));
+  const order=['康軒版','翰林版','南一版','何嘉仁版'];return[...set].sort((a,b)=>order.indexOf(a)-order.indexOf(b))}
+function setupSheet(first){const g=S.grade,B=booksIn(g,false),E=booksIn(g,true),V=S.ver||{};
+  const curB=(subjOf(g).filter(s=>s!=='英語').map(s=>V[s]).find(Boolean))||'',curE=V['英語']||'';
+  let sel={b:curB,e:curE,sem:S.sem||''};
+  const seg=(k,list,cur)=>`<div class="grades" role="group">${list.map(([v,l])=>`<button data-k="${k}" data-v="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join('')}</div>`;
+  const bg=openSheet(first?'📚 再一步就好！':'📚 課本版本和學期',`<div class="setup">
+    ${first?`<p class="stepn">第 2 步（共 2 步）・${GZH[g]}年級</p>`:''}
+    ${B.length?`<div><h4>學校的課本是哪一版？<small>國語、數學、社會、自然${g<=2?'、生活':''}</small></h4>${seg('b',B.map(b=>[b,b.replace('版','')]).concat([['all','不知道']]),sel.b)}</div>`:''}
+    ${E.length?`<div><h4>英語課本是哪一版？<small>學校英語常常和其他科不同家</small></h4>${seg('e',E.map(b=>[b,b.replace('版','')]).concat([['all','不知道']]),sel.e)}</div>`:''}
+    <div><h4>現在是哪個學期？</h4>${seg('sem',[['a','上學期'],['b','下學期'],['','依日期自動']],sel.sem)}</div>
+    <p class="hint" style="margin:0">不知道版本可以看課本封面或封底，也可以先選「不知道」，各版本的單元都會出現。之後在「年級」按鈕裡隨時可以改。</p>
+    <button class="btn primary" id="setupOk" style="width:100%;min-height:52px;font-size:17px">✅ 好了，開始練習</button>
+    ${first?'<button class="btn" data-close style="width:100%">先跳過</button>':''}</div>`);
+  bg.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{sel[b.dataset.k]=b.dataset.v;bg.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  bg.querySelector('#setupOk').onclick=()=>{const v=Object.assign({},S.ver);
+    subjOf(g).forEach(s=>{const want=s==='英語'?sel.e:sel.b;if(!want)return;const bs=[...new Set(unitsFor(s,g).map(u=>u.kind==='bank'&&u.book).filter(Boolean))];
+      if(want==='all'||bs.includes(want))v[s]=want;else if(bs.length)v[s]='all'});
+    S.ver=v;S.sem=sel.sem||undefined;S.setup=1;save();closeSheet();header();if(document.body.classList.contains('home'))viewHome();else route()}}
+
+/* 推薦下一個單元：照課本順序，接著「最後練到的那一個」往下；還沒熟練（2 星）就先留在那一個 */
+function bookList(s,g){const all=unitsNow(s,g).filter(u=>u.kind==='bank'&&u.book&&!/-exam$/.test(u.id)),pick=(S.ver||{})[s];
+  const books=[...new Set(all.map(u=>u.book))];if(!books.length)return unitsNow(s,g).filter(u=>!/-exam$/.test(u.id)&&u.kind!=='vocab');
+  const b=books.includes(pick)?pick:null;if(b)return all.filter(u=>u.book===b);
+  if(books.length===1)return all;return null}       // 有好幾個版本又沒選：不亂推
+function nextIn(s,g,afterId){const L=bookList(s,g);if(!L||!L.length)return null;
+  if(afterId){const i=L.findIndex(u=>u.id===afterId);if(i>=0){const rest=L.slice(i+1).concat(L.slice(0,i));return rest.find(u=>mastery(u.id)<2)||null}}
+  let last=-1;L.forEach((u,i)=>{if(mastery(u.id)>=1)last=i});
+  if(last>=0&&mastery(L[last].id)<2)return L[last];
+  return L.slice(last+1).find(u=>mastery(u.id)<2)||L.find(u=>mastery(u.id)<2)||null}
+function recUnit(){const g=S.grade,R=S.lastRes,lu=R&&R.id?unitById(R.id):null;
+  const order=[...new Set([lu&&lu.g===g?lu.s:null,'數學','國語','英語','自然','社會','生活'].filter(Boolean))].filter(s=>subjOf(g).includes(s));
+  for(const s of order){const u=nextIn(s,g);if(u)return u}return null}
+const agoTxt=t=>{const d=dayNo()-dayNo(t);return d<=0?'今天':d===1?'昨天':d===2?'前天':d+' 天前'};
+const shortU=u=>{const n=u.name.replace(/^第.{1,3}(單元|課|課文)\s*/,'').replace(/^(Unit|Lesson)\s*\d+\s*[:：]?\s*/i,'');return n.length>10?n.slice(0,10)+'…':n};
+const kidName=()=>{const n=kid().name;return /^小朋友\d+$/.test(n)?'':n};
+
+/* 首頁最上面：歡迎回來＋今天的三步（依紀錄算出來），只有一個主要按鈕 */
+function wbCard(){const R=S.lastRes,due=dueList().length,ru=recUnit(),nm=kidName();
+  const played=!!(R||S.xp>0);
+  if(!played&&!S.setup&&!ru)return'';
+  const steps=[];
+  if(due)steps.push({t:`先複習錯題本 ${due} 題（大約 ${Math.max(1,Math.round(due*.5))} 分鐘）`,h:'#/wrong',b:`📒 先複習 ${due} 題`});
+  {const mp=S.mp||{},cand=Object.keys(mp).map(unitById).filter(u=>u&&u.g===S.grade&&mastery(u.id)===2&&S.best[u.id]===3&&!(mp[u.id].d||[]).includes(today()));
+   if(cand.length){const u=cand.sort((a,b)=>(R&&R.id===b.id)-(R&&R.id===a.id))[0];steps.push({t:`隔天再練一次就「🏆 精熟」：${u.s}・${u.name}`,h:'#/q/'+encodeURIComponent(u.id),b:`🏆 拿精熟：${shortU(u)}`})}}
+  if(ru){const m=mastery(ru.id),why=m===1?'上次還沒拿到 2 顆星，再練一次':R&&R.id&&R.id!==ru.id&&mastery(R.id)>=2?'上一個單元練熟了，接著往下':!played?'從這裡開始':'接著練';
+    steps.push({t:`${why}：${ru.s}・${ru.name}`,h:'#/q/'+encodeURIComponent(ru.id),b:`${SUBJ[ru.s].ic} 開始練：${shortU(ru)}`})}
+  else if(!S.setup&&played)steps.push({t:'設定學校的課本版本，就能直接推薦今天該練的單元',set:1,b:'📚 設定課本版本'});
+  if(!steps.length)return'';
+  const first=steps.find(x=>!x.done&&(x.h||x.set));
+  let head;
+  if(R){const lu=R.id?unitById(R.id):null,what=lu?lu.s+'・'+lu.name:R.daily?'每日挑戰':'練習';
+    const back=dayNo()-dayNo(R.t)>=1;
+    head=`${back?'👋 '+(nm?nm+'，':'')+'歡迎回來！':'💪 '+(nm?nm+'，':'')+'今天繼續加油！'}<small>${agoTxt(R.t)}練了 ${esc(what)}，拿到 ${'★'.repeat(R.stars)}${'☆'.repeat(3-R.stars)}${R.stars===3?'，全對！':''}</small>`}
+  else head=`🌱 ${nm?nm+'，':''}今天從這裡開始<small>${GZH[S.grade]}年級・${semCur()==='a'?'上':'下'}學期，照學校課本的順序練</small>`;
+  return`<section class="wb" aria-label="今天的練習建議"><p class="hi2">${head}</p>
+    <ol>${steps.slice(0,3).map((x,i)=>`<li class="${x.done?'done':''}"><i>${x.done?'✓':i+1}</i><span>${esc(x.t)}</span></li>`).join('')}</ol>
+    ${first?(first.set?`<button class="go1" id="wbSet" style="border:0;width:100%">${first.b}</button>`:`<a class="go1" href="${first.h}">${esc(first.b)} ▶</a>`):''}
+    </section>`}
+
 function statSheet(){const lv=level(),into=S.xp%300,sk=streak();
   const bg=openSheet('🏅 我的成就',`<div class="statbox">
     <div class="lvcard"><div class="ring" style="--p:${Math.round(into/3)}"><small>Lv</small><b>${lv}</b></div><div class="lvtxt"><b>${LEVELS[lv-1]}</b><div class="bar" role="progressbar" aria-label="經驗值" aria-valuenow="${into}" aria-valuemax="300"><i style="width:${into/3}%"></i></div><span>${into} / 300 經驗值${lv<LEVELS.length?'・下一級：'+LEVELS[lv]:''}</span></div></div>
@@ -1303,7 +1390,7 @@ function viewAdvPick(){
   <p class="hint" style="margin:0 0 12px">每關 8 題、3 顆愛心，每 4 關會遇到魔王。打倒魔王拿徽章和貼紙！</p>
   <div class="advpick">${subs.map(s=>{const T=advT(s),{P,cur}=advCur(s,g);if(!P.total)return'';
     const nx=cur<0?'整張地圖都闖完了 🏆':P.L.levels[cur].type==='b'?'下一關：魔王關':'下一關：第 '+(cur+1-Math.floor(cur/5))+' 關';
-    return`<a class="advgo tap${T.night?' night':''}" href="#/adv/${encodeURIComponent(s)}" style="--abg:${T.bg};--apc:${T.pc};--deco:'${T.boss}'">${s===lastS?'<span class="lt">上次玩到這裡</span>':''}<span class="ic" aria-hidden="true">${T.ic}</span><span><b>${s}・${T.name}</b><small>已過 ${P.done}/${P.total} 關・★ ${P.stars}・${nx}</small><span class="bar" style="display:block" aria-hidden="true"><i style="width:${P.done/P.total*100}%"></i></span></span><span class="go" aria-hidden="true">▶</span></a>`}).join('')||'<div class="empty">關卡正在準備中！</div>'}</div>`;
+    return`<a class="advgo tap${T.night?' night':''}" href="#/adv/${encodeURIComponent(s)}" style="--abg:${T.bg};--apc:${T.pc};--deco:'${T.boss}'">${s===lastS?'<span class="lt">上次玩到這裡</span>':''}<span class="ic" aria-hidden="true">${T.ic}</span><span><b>${s}・${T.name}</b><small>已過 ${P.done}/${P.total} 關・★ ${P.stars}<br>${nx}</small><span class="bar" style="display:block" aria-hidden="true"><i style="width:${P.done/P.total*100}%"></i></span></span><span class="go" aria-hidden="true">▶</span></a>`}).join('')||'<div class="empty">關卡正在準備中！</div>'}</div>`;
   $('#gPill').onclick=()=>gradeSheet(viewAdvPick);
 }
 
@@ -1323,13 +1410,8 @@ function viewSubject(s){
   const pick=(S.ver||{})[s],shown=books.includes(pick)?[pick]:books;
   const bookCard=(u,i)=>card(u,i).replace('題題庫・每次抽 10 題',`題・照${esc(u.book)}課本單元`);
   $('#view').innerHTML=`<a class="back" href="#/">← 回首頁</a>
-  <section class="shead" style="${tintVars(s)}"><span class="ic" aria-hidden="true">${SUBJ[s].ic}</span><div><h1>${s}</h1><span class="meta">${GZH[g]}年級・${SUBJ[s].en}・${all.length} 個單元</span></div><div class="sstat"><b>⭐ ${got}</b><span>已拿星星</span></div></section>
+  <section class="shead" style="${tintVars(s)}"><span class="ic" aria-hidden="true">${SUBJ[s].ic}</span><div><h1>${s}</h1><span class="meta">${GZH[g]}年級・${all.length} 個單元</span></div><div class="sstat"><b>⭐ ${got}</b><span>已拿星星</span></div></section>
   ${(()=>{const c=[0,0,0,0];all.filter(u=>inSem(u)).forEach(u=>c[mastery(u.id)]++);return`<div class="mstat" aria-label="單元精熟度"><span class="ml l3">🏆 精熟 ${c[3]}</span><span class="ml l2">👍 熟練 ${c[2]}</span><span class="ml l1">🌱 練習中 ${c[1]}</span><span class="ml">還沒練 ${c[0]}</span><details><summary>怎麼算？</summary>拿到 2 顆星＝熟練；曾經全對，而且在兩個不同的日子都拿到 2 顆星以上＝精熟。隔幾天再練一次，記得才牢！</details></div>`})()}
-  <div class="feature">
-  ${(p=>p.total?`<a class="advgo tap${T.night?' night':''}" href="#/adv/${encodeURIComponent(s)}" style="--abg:${T.bg};--apc:${T.pc};--deco:'${T.boss}'"><span class="ic" aria-hidden="true">${T.ic}</span><span><b>闖關模式</b><small>${T.name}・已過 ${p.done}/${p.total} 關・★ ${p.stars}</small><span class="bar" style="display:block" aria-hidden="true"><i style="width:${p.done/p.total*100}%"></i></span></span><span class="go" aria-hidden="true">▶</span></a>`:'')(advProgress(s,g))}
-  ${s==='數學'?`<a class="topgo tap diaggo" href="#/diag"><span class="ic" aria-hidden="true">🩺</span><span><b>數學程度診斷</b><small>${S.diag&&S.diag.start&&S.diag.start.length?'上次建議先練：'+esc((mByKey(S.diag.start[0])||{}).name||''):'答錯會往前找原因，告訴你該從哪裡開始補'}</small></span><span class="go" aria-hidden="true">▶</span></a>`:''}
-  <a class="topgo tap" href="#/top/${encodeURIComponent(s)}"><span class="ic" aria-hidden="true">🌀</span><span><b>陀螺大對戰</b><small>用${s}題目幫陀螺充能，挑戰電腦對手</small></span><span class="go" aria-hidden="true">▶</span></a>
-  </div>
   ${s==='英語'&&g<=2?'<p class="hint">一、二年級先從「單字」開始，聽一聽、看圖選一選。</p>':''}
   ${s==='英語'&&books.length&&books.length<3?`<p class="hint">📌 英語課本單元目前有：${books.map(esc).join('、')}；其他版本準備中，可以先練下面的「主題練習」單字。</p>`:''}
   ${books.length>1?`<div class="verpick"><b>我的課本：</b><div class="grades">${books.map(b=>`<button data-v="${esc(b)}" aria-pressed="${pick===b}">${esc(b)}</button>`).join('')}<button data-v="all" aria-pressed="${pick==='all'}">都看</button></div>${pick?'':'<p class="hint">選學校用的版本，就只會出現那一版的單元。不知道的話，看課本封面或封底。</p>'}</div>`:''}
@@ -1337,7 +1419,13 @@ function viewSubject(s){
   ${shown.map(b=>{const us=all.filter(u=>bookOf(u)===b&&inSem(u));return`<h3 class="sub">📗 依課本單元（${esc(b)}・${sem==='a'?'上':'下'}學期）</h3>${us.length?`<div class="units">${us.map(bookCard).join('')}</div>`:`<div class="empty">${esc(b)}${GZH[g]}年級${sem==='a'?'上':'下'}學期的單元正在準備中，可以先練「主題練習」，或切換到${sem==='a'?'下':'上'}學期。</div>`}`}).join('')}
   ${ex.length?`<h3 class="sub">📝 段考前練一練</h3><div class="units">${ex.map(card).join('')}</div>`:''}
   ${ex.length||books.length?'<h3 class="sub">🧩 主題練習</h3>':''}
-  <div class="units">${us.map(card).join('')||'<div class="empty">這一科的題目正在準備中，先去別科練習吧！</div>'}</div>`;
+  <div class="units">${us.map(card).join('')||'<div class="empty">這一科的題目正在準備中，先去別科練習吧！</div>'}</div>
+  <h3 class="sub">🎮 換個方式練</h3>
+  <div class="feature">
+  ${(p=>p.total?`<a class="advgo tap${T.night?' night':''}" href="#/adv/${encodeURIComponent(s)}" style="--abg:${T.bg};--apc:${T.pc};--deco:'${T.boss}'"><span class="ic" aria-hidden="true">${T.ic}</span><span><b>闖關模式</b><small>${T.name}・已過 ${p.done}/${p.total} 關・★ ${p.stars}</small><span class="bar" style="display:block" aria-hidden="true"><i style="width:${p.done/p.total*100}%"></i></span></span><span class="go" aria-hidden="true">▶</span></a>`:'')(advProgress(s,g))}
+  ${s==='數學'?`<a class="topgo tap diaggo" href="#/diag"><span class="ic" aria-hidden="true">🩺</span><span><b>數學程度診斷</b><small>${S.diag&&S.diag.start&&S.diag.start.length?'上次建議先練：'+esc((mByKey(S.diag.start[0])||{}).name||''):'答錯會往前找原因，告訴你該從哪裡開始補'}</small></span><span class="go" aria-hidden="true">▶</span></a>`:''}
+  <a class="topgo tap" href="#/top/${encodeURIComponent(s)}"><span class="ic" aria-hidden="true">🌀</span><span><b>陀螺大對戰</b><small>用${s}題目幫陀螺充能，挑戰電腦對手</small></span><span class="go" aria-hidden="true">▶</span></a>
+  </div>`;
   document.querySelectorAll('.unit').forEach(b=>b.onclick=()=>location.hash='#/q/'+encodeURIComponent(b.dataset.id));
   // 小朋友在看單元清單時，趁空檔先把這一頁會用到的題庫抓下來（最多 3 個檔），點下去就能馬上開始
   {const shownUnits=all.filter(u=>!bookOf(u)||shown.includes(bookOf(u))),fs=[...new Set(shownUnits.filter(u=>u.file&&!u.src).map(u=>u.file))];
@@ -1386,9 +1474,16 @@ function drawQ(){playMode(true);
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
 }
 function answer(k){
-  const it=Q.items[Q.i],ok=k===it.ans,bs=document.querySelectorAll('.opt');ttsStop();clearTimeout(Q.tts);
-  bs.forEach(b=>b.disabled=true);bs[it.ans].classList.add('ok');if(!ok)bs[k].classList.add('no');
-  beep(ok);
+  const it0=Q.items[Q.i],bs0=document.querySelectorAll('.opt');
+  // 答錯第一次：先把錯的選項劃掉，給提示再想一次（闖關、陀螺、診斷、兩個選項的題目不用）
+  if(k!==it0.ans&&Q.tried!==Q.i&&!Q.meta.adv&&!Q.meta.top&&!Q.meta.diag&&bs0.length>=3){Q.tried=Q.i;ttsStop();clearTimeout(Q.tts);beep(false);
+    const b=bs0[k];b.disabled=true;b.classList.add('cross');b.setAttribute('aria-label','這個不對');
+    const zon=zyOn()&&!!it0.raw,T=s=>zon?Z(s):s,hint=it0.h||(it0.raw&&it0.raw.h)||'';
+    $('#fb').innerHTML=`<div class="fb try"><div>${T('再想一次！')}</div><p>${T('錯的選項已經劃掉了。'+(hint?'提示：'+hint:it0.say?'可以再聽一次，仔細聽每個音。':'把題目再慢慢讀一次，找找關鍵的字。'))}</p></div>`;
+    Q.combo=0;$('#combo').textContent='';return}
+  const it=Q.items[Q.i],second=Q.tried===Q.i,ok=k===it.ans&&!second,bs=document.querySelectorAll('.opt');ttsStop();clearTimeout(Q.tts);
+  bs.forEach(b=>b.disabled=true);bs[it.ans].classList.add('ok');if(k!==it.ans)bs[k].classList.add('no');
+  beep(k===it.ans);
   let grad=false,boxNow=0;
   if(ok){Q.right++;Q.combo++;
     if(Q.meta.fromWrong){const w=S.wrong.find(x=>x.q===it.q);if(w){w.box=(w.box||0)+1;boxNow=w.box;
@@ -1401,7 +1496,7 @@ function answer(k){
   save();
   $('#combo').textContent=Q.combo>=2?'🔥 連對 '+Q.combo:'';
   const fb=$('#fb'),zon=zyOn()&&!!it.raw,T=s=>zon?Z(s):s;Q.answered=true;
-  fb.innerHTML=`<div class="fb ${ok?'ok':'no'}"><div>${T(ok?pickR(['答對了！','好棒！','太厲害了！','完全正確！']):'差一點點！')}${grad?`<span class="gradtag">${T('🎓 這題畢業了！')}</span>`:Q.meta.fromWrong&&ok?`<span class="gradtag">${T('再答對 '+(REVIEW_GAP.length-boxNow)+' 次就畢業')}</span>`:''}</div><p>${zon?Z(it.raw.e):it.e}</p></div><button class="next" id="nextBtn">${T(Q.i+1<Q.items.length?'下一題 →':'看成績 →')}</button>`;
+  fb.innerHTML=`<div class="fb ${ok||second&&k===it.ans?'ok':'no'}"><div>${T(ok?pickR(['答對了！','好棒！','太厲害了！','完全正確！']):second&&k===it.ans?'想出來了！👍 這題放進錯題本，過幾天再考你一次':'差一點點！看看為什麼')}${grad?`<span class="gradtag">${T('🎓 這題畢業了！')}</span>`:Q.meta.fromWrong&&ok?`<span class="gradtag">${T('再答對 '+(REVIEW_GAP.length-boxNow)+' 次就畢業')}</span>`:''}</div><p>${zon?Z(it.raw.e):it.e}</p></div><button class="next" id="nextBtn">${T(Q.i+1<Q.items.length?'下一題 →':'看成績 →')}</button>`;
   if(it.math)typeset(fb);
   $('#nextBtn').onclick=next;$('#nextBtn').focus({preventScroll:true});
   if(ok)Q.auto=setTimeout(next,Q.meta.top?800:1300);
@@ -1432,7 +1527,19 @@ function finish(){
   const mv1=Q.meta.unit?mastery(Q.meta.unit):0;
   let got=null;if(stars>=2){const left=STICKERS.filter(s=>!S.stickers.includes(s.id));if(left.length){got=pickR(left);S.stickers.push(got.id)}}
   const hwR=Q.meta.hw?hwRecord(Q.meta.hw.c,Q.meta.hw.i,Math.round(r/n*100)):null;
+  if(!Q.meta.fromWrong&&!hwR)S.lastRes={id:Q.meta.unit||null,daily:!!Q.meta.daily,stars,t:Date.now()};
   save();header();
+  // 下一步：錯題 → 先弄懂；沒到 2 星 → 再練一次；2 星 → 挑戰全對；全對 → 下一個單元
+  const cu=Q.meta.unit?unitById(Q.meta.unit):null,nu=cu?nextIn(cu.s,cu.g,cu.id):null,dueN=dueList().length;
+  let NX=null;
+  if(hwR)NX=null;
+  else if(Q.wrongNow.length&&!Q.meta.fromWrong)NX={id:'review',b:`📒 先弄懂這 ${Q.wrongNow.length} 題錯題`,p:'趁現在還記得，把錯的題目再做一次、看懂解析。這些題目也會留在錯題本，過幾天再考你。'};
+  else if(Q.meta.fromWrong)NX=dueN?{h:'#/wrong',b:`📒 繼續複習（還有 ${dueN} 題）`,p:'今天該複習的還沒做完，一鼓作氣做完吧！'}:{h:'#/',b:'🏠 回首頁看今天的任務',p:'今天的錯題都複習完了！記得最牢的方法就是隔幾天再考自己一次。'};
+  else if(cu&&stars<2)NX={id:'again',b:'🔁 再練一次',p:`題目會換一批。拿到 2 顆星，「${cu.name}」就算熟練了！`};
+  else if(cu&&stars===2&&(S.best[cu.id]||0)<3)NX={id:'again',b:'🎯 再練一次，挑戰全對',p:'只差一點點！全對過一次，隔天再拿 2 顆星以上，就會升級成「🏆 精熟」。'};
+  else if(cu&&nu)NX={h:'#/q/'+encodeURIComponent(nu.id),b:`▶ 下一個單元：${nu.name.length>14?nu.name.slice(0,14)+'…':nu.name}`,p:mv1>=3?'這個單元已經精熟了，往下一個前進！':'這個單元你已經會了！隔天再回來練一次，就會變成「🏆 精熟」（首頁會提醒你）。'};
+  else if(cu)NX={h:'#/s/'+encodeURIComponent(cu.s),b:`📘 回${cu.s}選下一個單元`,p:'這個單元你已經會了！選下一個想練的單元吧。'};
+  else if(Q.meta.daily)NX={h:'#/',b:'🏠 回首頁看今天的任務',p:stars>=2?'每日挑戰完成！今天的進度很棒。':'每日挑戰完成！明天再來，會越來越順。'};
   $('#view').innerHTML=`<a class="back" href="${Q.meta.back}">← ${hwR?'回作業':Q.meta.fromWrong?'回錯題本':Q.meta.unit?'回單元':'回上一頁'}</a>
   <section class="card result${stars?'':' lose'}">
     <div class="bigstars">${[0,1,2].map(i=>`<span style="color:${i<stars?'var(--sun)':'var(--line)'}">★</span>`).join('')}</div>
@@ -1440,13 +1547,16 @@ function finish(){
     <b class="${zyOn()?'zyon':''}" style="line-height:2.1;font-size:19px">${(s=>zyOn()?Z(s):s)(stars===3?'全對！你是今天的小學霸！':stars===2?'很棒！差一點就全對了！':stars===1?'不錯喔，再練一次會更好！':'沒關係，看看錯題再挑戰一次！')}</b>
     <span class="xp">✨ +${gain} 經驗值${newBest?'・🏅 新紀錄':''}</span>${mv1>mv0&&mv1>=2?`<span class="mlup">${MLV[mv1].ic} 這個單元升級成「${MLV[mv1].n}」了！</span>`:Q.meta.unit&&mv1===2&&S.best[Q.meta.unit]===3?'<span class="hint" style="margin:0">隔一天以後再來拿 2 顆星以上，就會變成「🏆 精熟」</span>':''}<span class="hint" style="margin:0">記在 ${whoTag()} 的紀錄裡</span>
     ${hwR?`<a class="btn primary" href="${Q.meta.back}">📝 作業進度 ${hwR.st.done} / ${hwR.st.tot}${hwR.st.all?'・看完成碼':'・做下一項'} →</a>`:''}
+    ${NX?`<div class="nextbox"><b class="nt">👉 下一步</b><p>${(s=>zyOn()?Z(s):esc(s))(NX.p)}</p>${NX.h?`<a class="btn primary" href="${NX.h}">${esc(NX.b)}</a>`:`<button class="btn primary" id="nx1">${esc(NX.b)}</button>`}</div>`:''}
     ${got?`<div class="reward"><b>🎁 得到新貼紙！</b><img src="${stkSrc(got.id)}" alt=""><span>${esc(got.name)}・${esc(got.zh)}</span></div>`:stars<2?'<span class="hint">拿到 2 顆星以上就能抽一張新貼紙喔！</span>':''}
-    <div class="btns"><button class="btn primary" id="again">再練一次</button>${Q.wrongNow.length?`<button class="btn" id="review">看這次的錯題（${Q.wrongNow.length}）</button>`:''}<a class="btn" href="#/stickers">貼紙收集冊</a></div>
+    <div class="btns">${NX&&NX.id==='again'?'':`<button class="btn" id="again">${hwR?'再練一次':'🔁 再練一次'}</button>`}${Q.wrongNow.length&&!(NX&&NX.id==='review')?`<button class="btn" id="review">看這次的錯題（${Q.wrongNow.length}）</button>`:''}${cu&&!(NX&&NX.h&&NX.h.startsWith('#/s/'))?`<a class="btn" href="#/s/${encodeURIComponent(cu.s)}">📘 ${cu.s}單元</a>`:''}</div>
   </section>`;
   if(stars===3)confetti();
   const meta=Q.meta,wn=Q.wrongNow;
-  $('#again').onclick=()=>{if(meta.unit&&!meta.hw){const u=unitById(meta.unit);startQuiz(makeSet(u),meta)}else route()};
-  if($('#review'))$('#review').onclick=()=>startQuiz(wn.map(x=>Object.assign({},x)),{back:meta.back,fromWrong:true});
+  const again=()=>{if(meta.unit&&!meta.hw){const u=unitById(meta.unit);startQuiz(makeSet(u),meta)}else route()},review=()=>startQuiz(wn.map(x=>Object.assign({},x)),{back:meta.back,fromWrong:true});
+  if($('#again'))$('#again').onclick=again;
+  if($('#review'))$('#review').onclick=review;
+  if($('#nx1'))$('#nx1').onclick=NX.id==='review'?review:again;
 }
 
 function viewWrong(){
