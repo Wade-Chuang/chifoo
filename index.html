@@ -1512,6 +1512,37 @@ document.addEventListener('keydown',e=>{if(!Q||e.ctrlKey||e.metaKey||e.altKey||d
   else if(e.key==='Enter'||e.key===' '){const n=$('#nextBtn');if(n&&document.activeElement!==n){e.preventDefault();n.click()}}});
 /* pickR() 用 math_units.js 裡的同名函式 */
 function next(){if(!Q)return;clearTimeout(Q.auto);clearTimeout(Q.tts);ttsStop();if(Q.meta.adv&&Q.hearts<=0)return finish();Q.i++;if(Q.i<Q.items.length)drawQ();else finish()}
+/* 錯的集中在哪。
+   只有跨單元的回合（每日挑戰、魔王關）講得出東西——單元練習整回本來就同一個
+   單元，講「都錯在這個單元」是廢話，所以先看這一回有沒有跨單元。
+
+   跨科目就講科目，同一科才講單元：每日挑戰是五科各抽兩題，
+   單元名常常是「三年級下學期 段考練習」這種課本單元名，講了等於沒講；
+   這種時候「有 3 題都是自然」才是家長和小朋友聽得懂的話。
+
+   科目還要求「明顯最多」（嚴格大於第二名），不然四題錯分成兩科各兩題，
+   硬挑一科出來講是誤導。
+
+   題目的 src 就是單元 id（makeSet 統一補的），不用另外加欄位。
+   回傳純文字：外面會用 esc()／注音轉換包起來，不能塞 HTML。 */
+function wrongFocus(wrong,all){
+  if(!wrong||wrong.length<2)return'';
+  if(new Set((all||[]).map(x=>x&&x.src).filter(Boolean)).size<2)return'';
+  const uOf=it=>it&&it.src?unitById(it.src):null;
+  const multiSubj=new Set((all||[]).map(x=>{const u=uOf(x);return u&&u.s}).filter(Boolean)).size>1;
+  const cnt={};
+  wrong.forEach(it=>{const u=uOf(it);if(!u)return;const k=multiSubj?u.s:u.name;if(k)cnt[k]=(cnt[k]||0)+1});
+  const rank=Object.entries(cnt).sort((x,y)=>y[1]-x[1]);
+  if(!rank.length||rank[0][1]<2)return'';
+  const n=wrong.length,[k,c]=rank[0];
+  const head=c===n?'這 '+n+' 題錯的都是':'這 '+n+' 題裡，有 '+c+' 題都是';
+  if(multiSubj){
+    if(rank[1]&&rank[1][1]>=c)return'';                 // 沒有明顯最多的那一科就不要亂講
+    return head+k+'。';
+  }
+  return head+'「'+k+'」。';
+}
+
 function finish(){
   playMode(false);ttsStop();clearTimeout(Q.tts);
   if(Q.meta.adv)return advFinish();
@@ -1533,7 +1564,7 @@ function finish(){
   const cu=Q.meta.unit?unitById(Q.meta.unit):null,nu=cu?nextIn(cu.s,cu.g,cu.id):null,dueN=dueList().length;
   let NX=null;
   if(hwR)NX=null;
-  else if(Q.wrongNow.length&&!Q.meta.fromWrong)NX={id:'review',b:`📒 先弄懂這 ${Q.wrongNow.length} 題錯題`,p:'趁現在還記得，把錯的題目再做一次、看懂解析。這些題目也會留在錯題本，過幾天再考你。'};
+  else if(Q.wrongNow.length&&!Q.meta.fromWrong)NX={id:'review',b:`📒 先弄懂這 ${Q.wrongNow.length} 題錯題`,p:wrongFocus(Q.wrongNow,Q.items)+'趁現在還記得，把錯的題目再做一次、看懂解析。這些題目也會留在錯題本，過幾天再考你。'};
   else if(Q.meta.fromWrong)NX=dueN?{h:'#/wrong',b:`📒 繼續複習（還有 ${dueN} 題）`,p:'今天該複習的還沒做完，一鼓作氣做完吧！'}:{h:'#/',b:'🏠 回首頁看今天的任務',p:'今天的錯題都複習完了！記得最牢的方法就是隔幾天再考自己一次。'};
   else if(cu&&stars<2)NX={id:'again',b:'🔁 再練一次',p:`題目會換一批。拿到 2 顆星，「${cu.name}」就算熟練了！`};
   else if(cu&&stars===2&&(S.best[cu.id]||0)<3)NX={id:'again',b:'🎯 再練一次，挑戰全對',p:'只差一點點！全對過一次，隔天再拿 2 顆星以上，就會升級成「🏆 精熟」。'};
@@ -1876,13 +1907,14 @@ function advFinish(){dqHit('game',1);
     win?(stars===3?'三顆愛心全部保住，滿分過關！你是闖關高手！':pickR(['過關了！你越來越厲害囉！','好棒！下一關也難不倒你！','成功過關！繼續往前衝吧！'])):
     A.boss?pickR(['魔王好強，但你也很勇敢！看看錯題，再來打倒牠！','差一點就贏了！複習一下前面的關卡，再來挑戰！']):
     pickR(['愛心用完了，沒關係！看看解析再試一次，你一定可以！','差一點點！每次挑戰都會讓你變更強，再來一次吧！','別灰心！把錯的題目弄懂，下次就會過關！']);
-  const Zs=s=>zyOn()?Z(s):s,nextOk=win&&A.i+1<A.total;
+  const Zs=s=>zyOn()?Z(s):s,nextOk=win&&A.i+1<A.total,WF=wrongFocus(Q.wrongNow,Q.items);
   $('#view').innerHTML=`<a class="back" href="${Q.meta.back}">← 回地圖</a>
   <section class="card result">
     ${A.boss?`<div class="bossic${win?'':' atk'}" style="font-size:80px;${win?'filter:grayscale(1);opacity:.45;transform:rotate(-90deg)':''}" aria-hidden="true">${T.boss}</div>`:''}
     <div class="bigstars">${[0,1,2].map(i=>`<span style="color:${i<stars?'var(--sun)':'var(--line)'}">★</span>`).join('')}</div>
     <div class="score">${win?(A.boss?'打倒魔王！':'過關！'):'挑戰失敗'}</div>
     <b class="${zyOn()?'zyon':''}" style="line-height:2.1">${Zs(msg)}</b>
+    ${WF?`<b class="${zyOn()?'zyon':''}" style="line-height:2.1;font-size:16px;color:var(--muted)">${Zs(WF)}</b>`:''}
     <span class="hint">答對 ${r} / ${n} 題・剩下 ${Q.hearts} 顆愛心${A.boss?'・魔王血量 '+Q.hp:''}・獲得 ${gain} 經驗值${stars>old&&old?'・刷新最佳紀錄':''}</span><span class="hint" style="margin:0">記在 ${whoTag()} 的紀錄裡</span>
     ${win&&A.boss?`<div class="reward"><div class="badge" aria-hidden="true">${T.badge}</div><b>🏅 得到「${T.name}」徽章！</b></div>`:''}
     ${got?`<div class="reward"><b>🎁 得到新貼紙！</b><img src="${stkSrc(got.id)}" alt=""><span>${esc(got.name)}・${esc(got.zh)}</span></div>`:''}
