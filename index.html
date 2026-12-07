@@ -560,6 +560,15 @@ body{min-height:100vh;min-height:100dvh}
 .tre.rR .fr{box-shadow:0 0 0 3px #8FB8FF,var(--sh-1)}.tre.rSR .fr{box-shadow:0 0 0 3px #FFC93C,0 0 12px rgba(255,201,60,.55)}
 .tre.shiny .fr{background:linear-gradient(135deg,#FFE3F3,#FFF6CC,#DDFCEF,#E2EEFF,#F0E4FF)}
 .tre.shiny .fr::before{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.8) 45%,transparent 60%);background-size:250% 100%;animation:holo 2.2s linear infinite;pointer-events:none}
+.tre .new{position:absolute;left:50%;top:-7px;transform:translateX(-50%);font-style:normal;font:900 11px/1 var(--f-en);padding:3px 8px;border-radius:99px;background:#FF4F7B;color:#fff;z-index:2;box-shadow:0 2px 0 #C2185B;animation:spNew 1.2s ease-in-out infinite}
+@keyframes spNew{50%{transform:translateX(-50%) scale(1.12)}}
+.tre.hop .ti{animation:spHop .42s cubic-bezier(.3,1.6,.5,1)}@keyframes spHop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-14px) scale(1.06,.94)}70%{transform:translateY(0) scale(.96,1.04)}100%{transform:none}}
+.tre .bk .say{color:#FFE27A;margin-bottom:4px}.sptl{display:inline-block;margin:2px 0 4px;color:#6A1B9A;font-weight:800}
+.eg-say{margin:0;background:#fff;color:var(--ink);border-radius:16px;padding:8px 14px;font-weight:800;font-size:16px;position:relative;line-height:1.5}.eg-say::before{content:"";position:absolute;left:50%;top:-8px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}
+.eg-title{margin:0;background:linear-gradient(135deg,#FFE27A,#FF9EC4);color:#5A1F3A;border-radius:99px;padding:6px 14px;font-weight:900;animation:egPop .6s cubic-bezier(.2,1.5,.4,1)}
+.eg-art .spB{transform-box:fill-box;transform-origin:50% 100%;animation:spBr 2.6s ease-in-out infinite}@keyframes spBr{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
+.eg-art .spE{transform-box:fill-box;transform-origin:center;animation:spBl 4s infinite 1s}@keyframes spBl{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@media (prefers-reduced-motion:reduce){.eg-art .spB,.eg-art .spE,.tre .new,.tre.hop .ti{animation:none}}
 .setbar{height:8px;border-radius:99px;background:#E9EEF5;overflow:hidden;margin:-4px 0 10px}.setbar i{display:block;height:100%;background:linear-gradient(90deg,#FFD84D,#FF8FB1,#8EC5FF);border-radius:99px}
 .setok{font-size:13px;font-weight:900;color:#B7791F;background:#FFF4CC;padding:2px 8px;border-radius:99px}.shy{color:#C2185B}
 .eg-rar{font-weight:900;font-size:14px;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.9);color:#55707F}.eg-rar.rR{background:linear-gradient(135deg,#7FB2FF,#3E6FD8);color:#fff}.eg-rar.rSR{background:linear-gradient(135deg,#FFF3A8,#F29F05);color:#5A3A00}
@@ -894,8 +903,8 @@ footer a.tch{font-weight:700;color:var(--muted)}
 
 <!-- 首屏只載入小型索引（單元清單、題數）＋英文單字表；題庫、數學出題程式、注音表都在要用時才下載（loadJS） -->
 <script>var BANK=[];</script>
-<script src="data/index.js?v=0a66e585"></script>
-<script src="data/english_vocab.js?v=e0a3e917"></script>
+<script src="data/index.js?v=0a0ebe50"></script>
+<script src="data/english_vocab.js?v=52b1dc55"></script>
 <script>
 /* ================= 基本設定 ================= */
 const SUBJ={
@@ -1572,8 +1581,16 @@ const SPR={};SPR_RAW.forEach(([id,n,b,ear,tail,x,c1,c2,iris,acc,m])=>{const co=S
 TRE.forEach(t=>{const p=SPR[t.id];if(p&&!t.item){t.item=t.n;t.n=p.n;t.p=p}});
 /* 收集機制：稀有度（每島 1 超稀有＋2 稀有）、編號、閃亮版（每次開蛋約 1/12） */
 const SPR_RAR={lantern:'SR',abacus:'SR',bigben:'SR',compass:'SR',moon:'SR',butterfly:'SR',brush:'R',book:'R',times:'R',protractor:'R',abc:'R',crayon:'R',globe:'R',rice:'R',beaker:'R',bulb:'R',music:'R',flower:'R'};
+const SPR_SAY={brush:'我的尾巴是毛筆，會寫最漂亮的字！',bamboo:'我最愛聽竹簡上古時候的故事。',seal:'蓋一個印章，代表「我做到了」！',lantern:'晚上我會發光，幫你照亮回家的路。',poem:'我每天早上都會唱一首詩。',dict:'不會的字，問我就對了！',letter:'我幫你把想說的話送給好朋友。',book:'我的毛像雲，最喜歡在故事書裡睡午覺。',
+ times:'九九乘法表，我跳著就背完了！',abacus:'撥一撥算盤珠，答案就出來啦！',ruler:'量一量，我量什麼都很準！',clock:'滴答滴答，我從來不遲到。',pizza:'披薩要公平分，每個人都一樣多！',scale:'兩邊一樣重，我才站得穩。',protractor:'我頭上的角，可以量出角度喔！',dice:'擲一擲骰子，看看今天的幸運數字！',coin:'一元、五元、十元，我都存起來了！',
+ abc:'A、B、C，我晚上也在背單字。',hello:'Hello！見到你真開心！',apple:'我背上的刺很軟，可以抱抱喔。',balloon:'每個氣球上都寫著一個英文數字！',crayon:'Red、Blue、Yellow，我會說好多顏色！',panda:'我最喜歡吃竹子，還有交朋友。',bag:'我的口袋裡裝滿了英文書。',bigben:'我的鬃毛像大鐘，叮噹叮噹！',
+ map:'跟著我的地圖，就能找到寶藏！',compass:'我走得慢，但從來不會迷路。',ballot:'大家一起投票，一起做決定！',rice:'稻子黃了，就是收成的時候！',hourglass:'慢慢來沒關係，每一天都算數。',note:'買東西前先想一想：需要還是想要？',globe:'我游遍了世界上的大海！',family:'家人就像樹根，緊緊連在一起。',
+ lens:'用放大鏡看，小東西都變大了！',seed:'每天澆水，種子就會發芽喔！',magnet:'我的耳朵會把鐵吸過來！',thermo:'好冷好冷，我最喜歡冰天雪地！',moon:'月亮每天的形狀都不一樣喔。',beaker:'咕嚕咕嚕，我最愛做實驗！',bulb:'電路接好了，燈泡就會亮！',lever:'用槓桿，小小力氣也能抬起大東西！',leaf:'葉子曬太陽，幫植物做食物。',
+ tooth:'每天刷牙，我的牙齒閃閃發亮！',flower:'你有聞到花香嗎？那是我在打招呼！',umbrella:'下雨天，我最開心了！',butterfly:'我以前是毛毛蟲，現在會飛了！',school:'書包整理好，明天上學不會忘東西！',light:'綠燈亮了，我們才過馬路喔！',music:'Do Re Mi，一起來唱歌！',home:'回到家，最溫暖了！'};
+const SPR_TITLE=[[1,'小小探險家'],[5,'精靈新手'],[10,'精靈好朋友'],[20,'精靈收集家'],[30,'精靈博士'],[40,'精靈大師'],[50,'傳說精靈王']];
+const sprTitle=n=>{let c=null,x=null;SPR_TITLE.forEach(a=>{if(n>=a[0])c=a;else if(!x)x=a});return{c,x}};
 const RAR_N={N:'普通',R:'稀有',SR:'超稀有'},RAR_W={N:1,R:.5,SR:.22},SHINY_P=1/12;
-TRE.forEach((t,i)=>{t.r=SPR_RAR[t.id]||'N';t.no='No.'+String(i+1).padStart(3,'0')});
+TRE.forEach((t,i)=>{t.r=SPR_RAR[t.id]||'N';t.no='No.'+String(i+1).padStart(3,'0');t.say=SPR_SAY[t.id]||''});
 const SLV=['寶寶','進化','傳說'];
 const SO='#3B2A55';
 const SPR_ELL=(cx,cy,rx,ry)=>`M${cx-rx} ${cy} A${rx} ${ry} 0 1 0 ${cx+rx} ${cy} A${rx} ${ry} 0 1 0 ${cx-rx} ${cy}Z`;
@@ -1586,7 +1603,8 @@ const SPR_BODY={round:{d:SPR_ELL(100,128,56,50),fy:118,hw:54,bot:178,dy:0,es:21}
  drop:{d:'M100 60 C113 60 156 100 156 138 C156 166 132 182 100 182 C68 182 44 166 44 138 C44 100 87 60 100 60Z',fy:128,hw:54,bot:182,dy:4,es:21},
  bean:{d:'M100 94 C150 94 166 122 166 146 C166 172 140 180 100 180 C60 180 34 172 34 146 C34 122 50 94 100 94Z',fy:134,hw:64,bot:180,dy:16,es:26},
  blob:{d:'M100 72 C138 72 154 108 154 140 C154 160 162 172 146 176 C136 179 130 170 120 176 C110 182 96 172 86 178 C72 184 64 172 54 176 C42 178 46 160 46 140 C46 108 62 72 100 72Z',fy:118,hw:52,bot:178,dy:0,es:21}};
-function sprArt(p,lv,k){const O=SO,mir=d=>d.replace(/([MLQ ])(-?[\d.]+) (-?[\d.]+)/g,(m,c,x,y)=>`${c}${+(200-x).toFixed(1)} ${y}`);
+const sprMix=(a,b,r)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=h(a),B=h(b);return'#'+A.map((v,i)=>Math.round(v*(1-r)+B[i]*r).toString(16).padStart(2,'0')).join('')};
+function sprArt(p,lv,k){const O=sprMix(p.c2,'#2A1F3D',.62),OE='#2E2440',mir=d=>d.replace(/([MLQ ])(-?[\d.]+) (-?[\d.]+)/g,(m,c,x,y)=>`${c}${+(200-x).toFixed(1)} ${y}`);
   const P=(d,f,o='')=>`<path d="${d}" fill="${f}" stroke="${O}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" ${o}/>`,
     P2=(d,f,o)=>P(d,f,o)+P(mir(d),f,o),
     E=(x,y,rx,ry,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${O}" stroke-width="3.5" ${o}/>`,
@@ -1638,7 +1656,7 @@ function sprArt(p,lv,k){const O=SO,mir=d=>d.replace(/([MLQ ])(-?[\d.]+) (-?[\d.]
    fin:()=>P('M84 82 Q98 40 124 50 Q112 64 116 80Z',c2),
    magnet:()=>P('M62 96 L56 48 L96 78Z','#E53935')+P(mir('M62 96 L56 48 L96 78Z'),'#1E63D6')+P('M56 48 L60 66 L72 64Z','#E0E6EE')+P(mir('M56 48 L60 66 L72 64Z'),'#E0E6EE')};
   const ears=`<g transform="translate(0 ${B.dy})">${(earF[p.ear]||(()=>''))()}</g>`;
-  const body=P(B.d,`url(#${k}b)`);
+  const body=P(B.d,`url(#${k}b)`)+`<clipPath id="${k}cl"><path d="${B.d}"/></clipPath><g clip-path="url(#${k}cl)"><ellipse cx="128" cy="${B.bot+10}" rx="92" ry="44" fill="${c2}" opacity=".38"/><ellipse cx="70" cy="${B.bot-110}" rx="46" ry="34" fill="#fff" opacity=".22"/></g>`;
   const two=p.belly==='two'?`<clipPath id="${k}c"><path d="${B.d}"/></clipPath><rect x="0" y="${fy+30}" width="200" height="120" fill="${c2}" opacity=".85" clip-path="url(#${k}c)"/><path d="${B.d}" fill="none" stroke="${O}" stroke-width="3.5"/>`:'';
   /* 手：一般／舉手／揮手／抱寶物／沒有 */
   const hx=B.hw,ay=fy+12,armL=100-hx-2,armR=100+hx+2;
@@ -1662,18 +1680,19 @@ function sprArt(p,lv,k){const O=SO,mir=d=>d.replace(/([MLQ ])(-?[\d.]+) (-?[\d.]
   /* 眼睛 */
   const ir=p.iris,shine=(s=1)=>`<circle cx="${-4*s}" cy="${-6*s}" r="${5.2*s}" fill="#fff"/><circle cx="${4.5*s}" cy="${6*s}" r="${2.3*s}" fill="#fff"/>`,
     star4='<path d="M5 -9 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z" fill="#fff"/>';
-  const EY={sparkle:()=>`<ellipse rx="12.5" ry="15" fill="${O}"/><ellipse cy="4" rx="10" ry="10" fill="${ir}"/><ellipse cy="8" rx="6.5" ry="4.5" fill="#fff" opacity=".35"/>${shine(1.1)}${lv===3?star4:''}`,
-    bead:()=>`<ellipse rx="8.5" ry="10" fill="${O}"/><circle cx="-3" cy="-3.5" r="3.4" fill="#fff"/><circle cx="3" cy="4" r="1.6" fill="#fff"/>`,
-    happy:()=>`<path d="M-11 4 Q0 -11 11 4" stroke="${O}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
-    sleepy:()=>`<path d="M-11 -2 Q0 10 11 -2" stroke="${O}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-11 -2 l-5 -4M-8 2 l-4 -1" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`,
-    googly:()=>`<circle r="14" fill="#fff" stroke="${O}" stroke-width="3.5"/><circle cx="2" cy="3" r="7.5" fill="${O}"/><circle cx="-0.5" cy="0" r="2.8" fill="#fff"/>`,
-    star:()=>`<ellipse rx="12.5" ry="15" fill="${O}"/><path d="M0 -8 L2.6 -1.5 L9 -1 L4 3.2 L5.6 10 L0 6.2 L-5.6 10 L-4 3.2 L-9 -1 L-2.6 -1.5Z" fill="#FFD84D"/><circle cx="-5" cy="-8" r="3" fill="#fff"/>`,
-    heart:()=>`<ellipse rx="12.5" ry="15" fill="${O}"/><path d="M0 9 C-11 1 -9 -8 -4 -8 C-1.5 -8 0 -5.5 0 -4 C0 -5.5 1.5 -8 4 -8 C9 -8 11 1 0 9Z" fill="#FF5C8A"/><circle cx="-5" cy="-9" r="2.6" fill="#fff"/>`};
+  const EY={sparkle:()=>`<ellipse rx="12.5" ry="15" fill="${OE}"/><ellipse cy="4" rx="10" ry="10" fill="${ir}"/><ellipse cy="8" rx="6.5" ry="4.5" fill="#fff" opacity=".35"/>${shine(1.1)}${lv===3?star4:''}`,
+    bead:()=>`<ellipse rx="8.5" ry="10" fill="${OE}"/><circle cx="-3" cy="-3.5" r="3.4" fill="#fff"/><circle cx="3" cy="4" r="1.6" fill="#fff"/>`,
+    happy:()=>`<path d="M-11 4 Q0 -11 11 4" stroke="${OE}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    sleepy:()=>`<path d="M-11 -2 Q0 10 11 -2" stroke="${OE}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-11 -2 l-5 -4M-8 2 l-4 -1" stroke="${OE}" stroke-width="3" stroke-linecap="round"/>`,
+    googly:()=>`<circle r="14" fill="#fff" stroke="${OE}" stroke-width="3.5"/><circle cx="2" cy="3" r="7.5" fill="${OE}"/><circle cx="-0.5" cy="0" r="2.8" fill="#fff"/>`,
+    star:()=>`<ellipse rx="12.5" ry="15" fill="${OE}"/><path d="M0 -8 L2.6 -1.5 L9 -1 L4 3.2 L5.6 10 L0 6.2 L-5.6 10 L-4 3.2 L-9 -1 L-2.6 -1.5Z" fill="#FFD84D"/><circle cx="-5" cy="-8" r="3" fill="#fff"/>`,
+    heart:()=>`<ellipse rx="12.5" ry="15" fill="${OE}"/><path d="M0 9 C-11 1 -9 -8 -4 -8 C-1.5 -8 0 -5.5 0 -4 C0 -5.5 1.5 -8 4 -8 C9 -8 11 1 0 9Z" fill="#FF5C8A"/><circle cx="-5" cy="-9" r="2.6" fill="#fff"/>`};
   const eyeAt=(x,st,sc=1.12)=>`<g transform="translate(${x} ${fe}) scale(${st==='cyclops'?sc:sc})">${(EY[st]||EY.sparkle)()}</g>`;
   let face;
   if(p.eye==='cyclops')face=eyeAt(100,'sparkle',1.6);
   else if(p.eye==='wink')face=eyeAt(100-es,'sparkle')+eyeAt(100+es,'happy');
   else face=eyeAt(100-es,p.eye)+eyeAt(100+es,p.eye);
+  face=`<g class="spE">${face}</g>`;
   const ck=p.cheek,cx1=100-es-15,cx2=100+es+15;
   if(ck==='blush')face+=N(cx1,fe+16,9,5.5,'#FF7FA0','opacity=".65"')+N(cx2,fe+16,9,5.5,'#FF7FA0','opacity=".65"')+N(cx1+3,fe+14,2,1.4,'#fff','opacity=".8"')+N(cx2+3,fe+14,2,1.4,'#fff','opacity=".8"');
   if(ck==='big')face+=N(cx1,fe+15,12,8,'#FF7FA0','opacity=".55"')+N(cx2,fe+15,12,8,'#FF7FA0','opacity=".55"')+[cx1,cx2].map(x=>`<path d="M${x-6} ${fe+18} l3 -6M${x-1} ${fe+18} l3 -6M${x+4} ${fe+18} l3 -6" stroke="#E0607E" stroke-width="1.8" stroke-linecap="round"/>`).join('');
@@ -1681,18 +1700,18 @@ function sprArt(p,lv,k){const O=SO,mir=d=>d.replace(/([MLQ ])(-?[\d.]+) (-?[\d.]
   if(has('glasses'))face+=`<circle cx="${100-es}" cy="${fe}" r="18" fill="none" stroke="#FFC93C" stroke-width="4.5"/><circle cx="${100+es}" cy="${fe}" r="18" fill="none" stroke="#FFC93C" stroke-width="4.5"/><path d="M${100-es+18} ${fe} H${100+es-18}" stroke="#FFC93C" stroke-width="4.5"/>`;
   if(has('monocle'))face+=`<circle cx="${100+es}" cy="${fe}" r="19" fill="rgba(200,235,255,.25)" stroke="#8B5A2B" stroke-width="4.5"/><path d="M${115+es} ${fe+12} L${125+es} ${fe+30}" stroke="#8B5A2B" stroke-width="4"/>`;
   const my=fe+(p.eye==='cyclops'?26:14);
-  const openM=`<path d="M91 ${my} Q100 ${my+15} 109 ${my}Z" fill="#C2185B" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`;
+  const openM=`<path d="M91 ${my} Q100 ${my+15} 109 ${my}Z" fill="#C2185B" stroke="${OE}" stroke-width="3" stroke-linejoin="round"/>`;
   face+=`<g transform="translate(100 ${my}) scale(.82) translate(-100 -${my})">`+({open:openM+`<ellipse cx="100" cy="${my+7}" rx="4.5" ry="3" fill="#FF8FA8"/>`,
-    grin:`<path d="M88 ${my} Q100 ${my+17} 112 ${my}Z" fill="#C2185B" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M92 ${my+1} l3 5 3 -5z" fill="#fff"/>`,
-    w:`<path d="M93 ${my+1} q3.5 5 7 0 q3.5 5 7 0" stroke="${O}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-    o:`<ellipse cx="100" cy="${my+5}" rx="5" ry="6" fill="#C2185B" stroke="${O}" stroke-width="3"/>`,
-    smile:`<path d="M92 ${my+1} Q100 ${my+9} 108 ${my+1}" stroke="${O}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
-    fang:openM+`<path d="M94 ${my+1} l2.5 6 2.5 -6z" fill="#fff" stroke="${O}" stroke-width="1.5"/>`,
-    tongue:`<path d="M90 ${my} Q100 ${my+10} 110 ${my}" stroke="${O}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M95 ${my+5} Q95 ${my+16} 101 ${my+15} Q107 ${my+14} 105 ${my+5}Z" fill="#FF6F91" stroke="${O}" stroke-width="2.5"/>`}[p.m]||'')+'</g>';
+    grin:`<path d="M88 ${my} Q100 ${my+17} 112 ${my}Z" fill="#C2185B" stroke="${OE}" stroke-width="3" stroke-linejoin="round"/><path d="M92 ${my+1} l3 5 3 -5z" fill="#fff"/>`,
+    w:`<path d="M93 ${my+1} q3.5 5 7 0 q3.5 5 7 0" stroke="${OE}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    o:`<ellipse cx="100" cy="${my+5}" rx="5" ry="6" fill="#C2185B" stroke="${OE}" stroke-width="3"/>`,
+    smile:`<path d="M92 ${my+1} Q100 ${my+9} 108 ${my+1}" stroke="${OE}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+    fang:openM+`<path d="M94 ${my+1} l2.5 6 2.5 -6z" fill="#fff" stroke="${OE}" stroke-width="1.5"/>`,
+    tongue:`<path d="M90 ${my} Q100 ${my+10} 110 ${my}" stroke="${OE}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M95 ${my+5} Q95 ${my+16} 101 ${my+15} Q107 ${my+14} 105 ${my+5}Z" fill="#FF6F91" stroke="${OE}" stroke-width="2.5"/>`}[p.m]||'')+'</g>';
   if(has('beak'))face+=P(`M90 ${my-3} L100 ${my+11} L110 ${my-3}Z`,'#FFB02E');
-  if(has('snout'))face+=E(100,my+2,15,10,'#FFB3C7')+N(95,my+2,2.5,3.5,O)+N(105,my+2,2.5,3.5,O);
-  if(has('hippo'))face+=E(100,my+4,26,14,'#F2F7FF')+N(92,my+2,2.5,3,O)+N(108,my+2,2.5,3,O)+`<rect x="90" y="${my+12}" width="7" height="8" rx="2" fill="#fff" stroke="${O}" stroke-width="2.5"/><rect x="103" y="${my+12}" width="7" height="8" rx="2" fill="#fff" stroke="${O}" stroke-width="2.5"/>`;
-  if(has('whisk'))face+=`<path d="M62 ${my-2} h-16M62 ${my+5} h-14M138 ${my-2} h16M138 ${my+5} h14" stroke="${O}" stroke-width="2.5" stroke-linecap="round"/>`+N(100,my-3,5,3.5,O);
+  if(has('snout'))face+=E(100,my+2,15,10,'#FFB3C7')+N(95,my+2,2.5,3.5,OE)+N(105,my+2,2.5,3.5,OE);
+  if(has('hippo'))face+=E(100,my+4,26,14,'#F2F7FF')+N(92,my+2,2.5,3,OE)+N(108,my+2,2.5,3,OE)+`<rect x="90" y="${my+12}" width="7" height="8" rx="2" fill="#fff" stroke="${OE}" stroke-width="2.5"/><rect x="103" y="${my+12}" width="7" height="8" rx="2" fill="#fff" stroke="${OE}" stroke-width="2.5"/>`;
+  if(has('whisk'))face+=`<path d="M62 ${my-2} h-16M62 ${my+5} h-14M138 ${my-2} h16M138 ${my+5} h14" stroke="${OE}" stroke-width="2.5" stroke-linecap="round"/>`+N(100,my-3,5,3.5,OE);
   if(has('nosering'))face+=`<circle cx="100" cy="${my+13}" r="7" fill="none" stroke="#FFD84D" stroke-width="4"/>`;
   /* 頭上的東西（跟著身形上下移） */
   if(has('shell'))hd+=P('M46 104 A54 50 0 0 1 154 104Z',a)+`<path d="M58 88 L76 98 L124 98 L142 88M76 98 L70 104M124 98 L130 104" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`+E(100,76,15,15,'#fff')+P('M100 63 L105 76 L100 89 L95 76Z','#E53935')+N(100,76,2.5,2.5,O);
@@ -1724,7 +1743,7 @@ function sprArt(p,lv,k){const O=SO,mir=d=>d.replace(/([MLQ ])(-?[\d.]+) (-?[\d.]
   const hdDy=p.b==='drop'?-6:B.dy;
   const gloss=N(100-es-6,fy-18,13,8,'#fff','opacity=".55" transform="rotate(-35 '+(100-es-6)+' '+(fy-18)+')"')+N(100-es+10,fy-27,3,3,'#fff','opacity=".7"');
   const art=back+armsBack+ears+shadow+body+two+feet+gloss+acc+`<g transform="translate(0 ${by-154})">${bi}</g>`+armsFront+face+`<g transform="translate(0 ${hdDy})">${hd}</g>`;
-  return p.tilt?`<g transform="rotate(${p.tilt} 100 ${B.bot})">${art}</g>`:art}
+  const out=`<g class="spB">${art}</g>`;return p.tilt?`<g transform="rotate(${p.tilt} 100 ${B.bot})">${out}</g>`:out}
 const SPK=(x,y,s,c)=>`<path d="M${x} ${y-s} Q${x} ${y} ${x+s} ${y} Q${x} ${y} ${x} ${y+s} Q${x} ${y} ${x-s} ${y} Q${x} ${y} ${x} ${y-s}Z" fill="${c}"/>`;
 /* 背景花紋（白色半透明） */
 const SPR_PAT={dot:'<circle cx="10" cy="10" r="4.5"/><circle cx="30" cy="30" r="4.5"/>',
@@ -1738,6 +1757,10 @@ const SPR_PAT={dot:'<circle cx="10" cy="10" r="4.5"/><circle cx="30" cy="30" r="
  grid:'<path d="M0 0H40M0 0V40M0 20H8M20 0V8" stroke="#fff" stroke-width="2.5" fill="none"/>',
  confetti:'<rect x="5" y="6" width="8" height="4" rx="2" transform="rotate(30 9 8)"/><rect x="26" y="26" width="8" height="4" rx="2" transform="rotate(-40 30 28)"/><circle cx="30" cy="9" r="2.5"/><circle cx="9" cy="31" r="2.5"/>',
  abc:'<text x="4" y="16" font-size="13" font-weight="900" font-family="Arial">A</text><text x="24" y="36" font-size="13" font-weight="900" font-family="Arial">b</text>'};
+/* 2026-12-05 第五版：小精靈改用 Gemini 生成的 3D 公仔圖（data/sp/<id>.webp，build.py 依 spirits/ 自動填清單）；沒有圖的才用手繪 SVG */
+const SPR_IMG=new Set(["abacus", "abacus_2", "abacus_3", "abc", "abc_2", "abc_3", "apple", "apple_2", "apple_3", "bag", "bag_2", "bag_3", "balloon", "balloon_2", "balloon_3", "ballot", "ballot_2", "ballot_3", "bamboo", "bamboo_2", "bamboo_3", "beaker", "beaker_2", "beaker_3", "bigben", "bigben_2", "bigben_3", "book", "book_2", "book_3", "brush", "brush_2", "brush_3", "bulb", "bulb_2", "bulb_3", "butterfly", "butterfly_2", "butterfly_3", "clock", "clock_2", "clock_3", "coin", "coin_2", "coin_3", "compass", "compass_2", "compass_3", "crayon", "crayon_2", "crayon_3", "dice", "dice_2", "dice_3", "dict", "dict_2", "dict_3", "family", "family_2", "family_3", "flower", "flower_2", "flower_3", "globe", "globe_2", "globe_3", "hello", "hello_2", "hello_3", "home", "home_2", "home_3", "hourglass", "hourglass_2", "hourglass_3", "lantern", "lantern_2", "lantern_3", "leaf", "leaf_2", "leaf_3", "lens", "lens_2", "lens_3", "letter", "letter_2", "letter_3", "lever", "lever_2", "lever_3", "light", "light_2", "light_3", "magnet", "magnet_2", "magnet_3", "map", "map_2", "map_3", "moon", "moon_2", "moon_3", "music", "music_2", "music_3", "note", "note_2", "note_3", "panda", "panda_2", "panda_3", "pizza", "pizza_2", "pizza_3", "poem", "poem_2", "poem_3", "protractor", "protractor_2", "protractor_3", "rice", "rice_2", "rice_3", "ruler", "ruler_2", "ruler_3", "scale", "scale_2", "scale_3", "school", "school_2", "school_3", "seal", "seal_2", "seal_3", "seed", "seed_2", "seed_3", "thermo", "thermo_2", "thermo_3", "times", "times_2", "times_3", "tooth", "tooth_2", "tooth_3", "umbrella", "umbrella_2", "umbrella_3"]),SPR_IMGV='fa2a3b24',SPR_BASE=new URL('data/sp/',location.href).href;
+const sprArtX=(t,lv,k)=>{if(!SPR_IMG.has(t.id))return sprArt(t.p,lv,k);const f=SPR_IMG.has(t.id+'_'+lv)?t.id+'_'+lv:t.id,z=lv===3?6:lv===2?3:0;
+  return`<ellipse cx="100" cy="186" rx="${50+z}" ry="8" fill="#2A1F3D" opacity=".16"/><image href="${SPR_BASE}${f}.webp?v=${SPR_IMGV}" x="${12-z}" y="${12-z*1.6}" width="${176+z*2}" height="${176+z*2}" preserveAspectRatio="xMidYMid meet"/>`};
 const treSVG=(t,lv,sil,sh)=>{lv=Math.max(1,Math.min(3,lv||1));sh=sh&&!sil;const p=t.p,k='sp'+t.id+lv+(sil?'k':'')+(sh?'h':'');
   const ray=Array.from({length:12},(_,i)=>{const A=i/12*6.283,B=(i+.5)/12*6.283;return`<path d="M100 110 L${(100+170*Math.cos(A)).toFixed(0)} ${(110+170*Math.sin(A)).toFixed(0)} L${(100+170*Math.cos(B)).toFixed(0)} ${(110+170*Math.sin(B)).toFixed(0)}Z" fill="#fff"/>`}).join('');
   const bgc=SPR_BG[p.bg]||SPR_BG[0],dark=p.bg===8;
@@ -1745,7 +1768,7 @@ const treSVG=(t,lv,sil,sh)=>{lv=Math.max(1,Math.min(3,lv||1));sh=sh&&!sil;const 
   const bg=sil?`<rect width="200" height="200" rx="26" fill="#DCE3EF"/>`:sh?`<rect width="200" height="200" fill="url(#${k}rb)"/><rect width="200" height="200" fill="url(#${k}p)" opacity=".45"/>`+(lv===3?`<g opacity=".4">${ray}</g>`:''):`<rect width="200" height="200" rx="26" fill="url(#${k}g)"/>`+(lv===3?`<g opacity="${dark?.35:.6}" fill="#FFE680">${ray.replace(/fill="#fff"/g,'')}</g><rect x="5" y="5" width="190" height="190" rx="22" fill="none" stroke="#FFC93C" stroke-width="8"/><rect x="10" y="10" width="180" height="180" rx="18" fill="none" stroke="#fff" stroke-width="2.5" opacity=".8"/>`:patFill+(lv===2?`<g opacity=".25">${ray}</g><circle cx="100" cy="116" r="80" fill="none" stroke="#fff" stroke-width="8" opacity=".6"/>`:''));
   const g1=bgc;
   const spk=sil?'':(lv===3?[[28,32,12,'#fff'],[174,36,9,'#fff'],[22,150,8,'#FFF8D0'],[180,160,11,'#fff'],[150,18,6,'#fff']]:lv===2?[[28,34,10,'#fff'],[174,44,8,'#fff'],[180,162,8,'#fff']]:[[26,38,8,'#fff'],[176,50,6,'#fff']]).map(a=>SPK(...a)).join('');
-  return`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="${k}g" cx="50%" cy="42%" r="72%"><stop offset="0" stop-color="${g1[0]}"/><stop offset="1" stop-color="${g1[1]}"/></radialGradient><pattern id="${k}p" width="40" height="40" patternUnits="userSpaceOnUse" fill="#fff">${sh?SPR_PAT.star:SPR_PAT[p.pat]||SPR_PAT.dot}</pattern>${sh?`<linearGradient id="${k}rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9ACB"/><stop offset=".25" stop-color="#FFE27A"/><stop offset=".5" stop-color="#8EF0C8"/><stop offset=".75" stop-color="#8EC5FF"/><stop offset="1" stop-color="#C8A2FF"/></linearGradient><filter id="${k}hr"><feColorMatrix type="hueRotate" values="150"/></filter>`:''}<radialGradient id="${k}b" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="${p.c1}"/><stop offset=".55" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></radialGradient><filter id="${k}s" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="3.5" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feDropShadow in="w" dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity=".18" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge></filter>${sil?`<filter id="${k}f"><feColorMatrix type="matrix" values="0 0 0 0 .2 0 0 0 0 .26 0 0 0 0 .42 0 0 0 1 0"/></filter>`:''}<clipPath id="${k}r"><rect width="200" height="200" rx="26"/></clipPath></defs><g clip-path="url(#${k}r)">${bg}</g>${spk}<g filter="url(#${k}${sil?'f':'s'})">${sh?`<g filter="url(#${k}hr)">${sprArt(p,lv,k)}</g>`:sprArt(p,sil?1:lv,k)}</g>${sh?SPK(30,30,13,'#fff')+SPK(170,40,10,'#fff')+SPK(176,168,12,'#fff')+SPK(24,160,8,'#fff')+'<text x="186" y="192" font-size="22" text-anchor="end">✨</text>':''}${sil?'<text x="100" y="128" font-size="60" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial Black,Arial">?</text>':''}</svg>`};
+  return`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="${k}g" cx="50%" cy="42%" r="72%"><stop offset="0" stop-color="${g1[0]}"/><stop offset="1" stop-color="${g1[1]}"/></radialGradient><pattern id="${k}p" width="40" height="40" patternUnits="userSpaceOnUse" fill="#fff">${sh?SPR_PAT.star:SPR_PAT[p.pat]||SPR_PAT.dot}</pattern>${sh?`<linearGradient id="${k}rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9ACB"/><stop offset=".25" stop-color="#FFE27A"/><stop offset=".5" stop-color="#8EF0C8"/><stop offset=".75" stop-color="#8EC5FF"/><stop offset="1" stop-color="#C8A2FF"/></linearGradient><filter id="${k}hr"><feColorMatrix type="hueRotate" values="150"/></filter><linearGradient id="${k}rv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5FA8"/><stop offset=".25" stop-color="#FFD23F"/><stop offset=".5" stop-color="#3EE6A8"/><stop offset=".75" stop-color="#4FA8FF"/><stop offset="1" stop-color="#A97BFF"/></linearGradient><filter id="${k}gf" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="6"/><feGaussianBlur stdDeviation="5"/><feComponentTransfer><feFuncA type="linear" slope="2.2"/></feComponentTransfer><feColorMatrix type="matrix" values="0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0"/></filter><mask id="${k}gm" maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><g filter="url(#${k}gf)">${SPR_IMG.has(t.id)?sprArtX(t,lv,k+'m').replace(/<ellipse[^>]*\/>/,''):''}</g></mask>`:''}<radialGradient id="${k}b" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="${p.c1}"/><stop offset=".55" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></radialGradient><filter id="${k}s" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="3.5" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feDropShadow in="w" dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity=".18" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge></filter>${sil?`<filter id="${k}f"><feColorMatrix type="matrix" values="0 0 0 0 .2 0 0 0 0 .26 0 0 0 0 .42 0 0 0 1 0"/></filter>`:''}<clipPath id="${k}r"><rect width="200" height="200" rx="26"/></clipPath></defs><g clip-path="url(#${k}r)">${bg}</g>${spk}<g filter="url(#${k}${sil?'f':'s'})">${sh?(SPR_IMG.has(t.id)?`<rect width="200" height="200" fill="url(#${k}rv)" mask="url(#${k}gm)"/>${sprArtX(t,lv,k)}`:`<g filter="url(#${k}hr)">${sprArtX(t,lv,k)}</g>`):sprArtX(t,sil?1:lv,k)}</g>${sh?SPK(30,30,13,'#fff')+SPK(170,40,10,'#fff')+SPK(176,168,12,'#fff')+SPK(24,160,8,'#fff')+(SPR_IMG.has(t.id)?SPK(64,70,6,'#FFF3B0')+SPK(140,96,5,'#FFD0EE')+SPK(84,140,5,'#fff')+SPK(122,52,4,'#fff'):'')+'<text x="186" y="192" font-size="22" text-anchor="end">✨</text>':''}${sil?'<text x="100" y="128" font-size="60" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial Black,Arial">?</text>':''}</svg>`};
 
 /* 開蛋動畫：插旗掉一顆蛋，點 3 下打開 → 新夥伴／進化／傳說 */
 function eggSVG(s,cc){const c=cc||PL_COL[s]||'#3E9BC4',O=SO,k='egg'+(c||'').slice(1);
@@ -1770,14 +1793,16 @@ function openEgg(w){if(!w||!w.t)return;const t=w.t,lv=w.lv,old=document.querySel
     <button class="eg-skip" type="button">直接打開</button></div>`;
   document.body.appendChild(ov);document.body.style.overflow='hidden';
   const egg=ov.querySelector('.eg-egg'),dots=ov.querySelectorAll('.eg-dots i');let n=0,done=false;
-  const close=()=>{ov.remove();document.body.style.overflow='';document.removeEventListener('keydown',key)};
+  const close=()=>{try{ttsStop()}catch(e){}ov.remove();document.body.style.overflow='';document.removeEventListener('keydown',key)};
   const reveal=()=>{if(done)return;done=true;egg.classList.add('open');eggSnd(3);ov.querySelector('.eg-flash').classList.add('go');
     const H=(w.sh?'✨ 閃亮版！':'')+(lv===1?'新夥伴！':lv===2?`${t.n}進化了！`:`${t.n}變成傳說型態！`),zz=s=>zyOn()?Z(s):esc(s);
     setTimeout(()=>{ov.querySelector('.eg-stage').innerHTML=`<div class="eg-card lv${lv} e${lv<3?t.r:''}${w.sh?' sh':''}"><b class="eg-h">${zz(H)}</b>
-      <div class="eg-art">${treSVG(t,lv,0,w.sh||(S.trs||{})[t.id])}</div><span class="eg-rar r${t.r}">${t.no}・${zz(RAR_N[t.r])}${w.sh?'・'+zz('閃亮版'):''}</span><b class="eg-n">${zz(t.n)}</b><span class="eg-lv">${'★'.repeat(lv)}${'☆'.repeat(3-lv)}　${SLV[lv-1]}型態</span>
+      <div class="eg-art">${treSVG(t,lv,0,w.sh||(S.trs||{})[t.id])}</div><span class="eg-rar r${t.r}">${t.no}・${zz(RAR_N[t.r])}${w.sh?'・'+zz('閃亮版'):''}</span><b class="eg-n">${zz(t.n)}</b><p class="eg-say">「${zz(t.say)}」</p><span class="eg-lv">${'★'.repeat(lv)}${'☆'.repeat(3-lv)}　${SLV[lv-1]}型態</span>
       <p class="eg-f"><b>${zz(t.item)}的小知識</b><br>${zz(t.f)}</p>
       <p class="eg-next">${lv<3?zz(`再拿到一次${t.n}，就會${lv===1?'進化':'變成金色的傳說型態'}！`):zz('已經是最強的傳說型態了！')}</p>
       <div class="btns"><button class="btn primary" id="egOk">收進圖鑑</button><a class="btn" href="#/planet/bag/t" id="egBag">🎒 看圖鑑</a></div></div>`;
+      const own=TRE.filter(x=>(S.tre||{})[x.id]).length,nt=lv===1&&SPR_TITLE.find(a=>a[0]===own);if(nt){const b=document.createElement('p');b.className='eg-title';b.innerHTML='🎖️ '+zz('拿到新稱號：')+'<b>'+zz(nt[1])+'</b>';ov.querySelector('.eg-say').after(b)}
+      if(!S.mute&&TTS.ok)setTimeout(()=>ttsSay([{t:(w.sh?'閃亮版！':'')+'我是'+t.n+'！'+t.say,lang:'zh'}]),RM()?0:500);
       ov.querySelector('#egOk').onclick=close;ov.querySelector('#egBag').onclick=close;ov.querySelector('#egOk').focus();confetti()},RM()?0:520)};
   egg.onclick=()=>{if(done)return;n++;dots.forEach((d,i)=>d.classList.toggle('on',i<n));
     if(n>=3)return reveal();egg.classList.remove('hit');void egg.offsetWidth;egg.classList.add('hit','c'+n);eggSnd(n);
@@ -1802,7 +1827,7 @@ function treDrop(u){const T=S.tre=S.tre||{},pool=TRE.filter(t=>t.s===u.s);if(!po
   const nm=u.name+' '+(u.key||''),hit=open.filter(t=>t.kw&&t.kw.test(nm));
   const low=a=>{const m=Math.min(...a.map(t=>T[t.id]||0));const c=a.filter(t=>(T[t.id]||0)===m);let r=Math.random()*c.reduce((s,t)=>s+RAR_W[t.r],0);for(const x of c){r-=RAR_W[x.r];if(r<=0)return x}return c[c.length-1]};
   const t=hit.length?low(hit):low(open);T[t.id]=(T[t.id]||0)+1;S.trn=(S.trn||0)+1;
-  const Sh=S.trs=S.trs||{},sh=!Sh[t.id]&&Math.random()<SHINY_P;if(sh)Sh[t.id]=1;return{t,lv:T[t.id],up:T[t.id]>1,sh}}
+  (S.trnew=S.trnew||{})[t.id]=1;const Sh=S.trs=S.trs||{},sh=!Sh[t.id]&&Math.random()<SHINY_P;if(sh)Sh[t.id]=1;return{t,lv:T[t.id],up:T[t.id]>1,sh}}
 
 function viewBag(tab){tab=['b','t','p'].includes(tab)?tab:'b';const g=S.grade,IS=plIslands(g),T=S.tre||{};
   const own=TRE.filter(t=>T[t.id]).length,subs=[...new Set(TRE.map(t=>t.s))];
@@ -1810,9 +1835,9 @@ function viewBag(tab){tab=['b','t','p'].includes(tab)?tab:'b';const g=S.grade,IS
   let body='';
   if(tab==='b')body=`<p class="hint" style="margin:0 0 10px">一座島插滿 1/3 的旗子拿銅牌、2/3 拿銀牌、全部插滿拿金牌。每個年級的星球各自收集。</p>
     ${[1,2,3,4,5,6].map(gg=>{const I=plIslands(gg);return`<h3 class="sub">${GZH[gg]}年級星球${gg===g?'<small class="hint">（目前年級）</small>':''}</h3><div class="badges">${I.map(x=>{const lv=isleLv(x);return`<div class="bdg${lv?'':' off'}"><span class="bi">${badgeSVG(x.s,lv)}</span><b>${x.s}島</b><small>${lv?TLV[lv-1].n+'牌・':''}🚩 ${x.got}/${x.us.length||'–'}</small></div>`}).join('')}</div>`}).join('')}`;
-  else if(tab==='t')body=`<p class="hint" style="margin:0 0 10px">每插一支新旗子，就能開一顆蛋！孵出來的小精靈常常跟那個單元有關。再遇到同一隻會長大：寶寶 → 進化 → 傳說。點小精靈翻到背面看小知識。<b>已找到 ${own} / ${TRE.length} 隻</b>・<b class="shy">✨ 閃亮版 ${TRE.filter(t=>(S.trs||{})[t.id]).length} / ${TRE.length}</b><br>🥚 普通蛋、💎 藍色蛋（稀有）、🌟 金蛋（超稀有）；每次開蛋都有機會開到 <b>✨ 閃亮版</b>！集滿一座島拿 🏆。</p>
+  else if(tab==='t')body=`<p class="hint" style="margin:0 0 10px">每插一支新旗子，就能開一顆蛋！孵出來的小精靈常常跟那個單元有關。再遇到同一隻會長大：寶寶 → 進化 → 傳說。點小精靈翻到背面看小知識。${(()=>{const T2=sprTitle(own);return`<span class="sptl">🎖️ ${T2.c?'稱號：<b>'+T2.c[1]+'</b>':'還沒有稱號'}${T2.x?`・再找 <b>${T2.x[0]-own}</b> 隻變成「${T2.x[1]}」`:'・全部集滿了！'}</span><br>`})()}<b>已找到 ${own} / ${TRE.length} 隻</b>・<b class="shy">✨ 閃亮版 ${TRE.filter(t=>(S.trs||{})[t.id]).length} / ${TRE.length}</b><br>🥚 普通蛋、💎 藍色蛋（稀有）、🌟 金蛋（超稀有）；每次開蛋都有機會開到 <b>✨ 閃亮版</b>！集滿一座島拿 🏆。</p>
     ${subs.map(s=>{const a=TRE.filter(t=>t.s===s).length,b=TRE.filter(t=>t.s===s&&T[t.id]).length;return`<h3 class="sub">${SUBJ[s]?SUBJ[s].ic:''} ${s}島的小精靈 <small class="hint">${b} / ${a}</small>${b===a?' <span class="setok">🏆 集滿了！</span>':''}</h3><div class="setbar" aria-hidden="true"><i style="width:${Math.round(b/a*100)}%"></i></div><div class="tres">${TRE.filter(t=>t.s===s).map(t=>{const lv=T[t.id]||0;
-      return lv?`<button class="tre tap lv${lv} r${t.r}${(S.trs||{})[t.id]?' shiny':''}" data-t="${t.id}" aria-label="${esc(t.n)}，${RAR_N[t.r]}，${SLV[lv-1]}型態${(S.trs||{})[t.id]?'，閃亮版':''}，點一下看小知識"><span class="fr"><i class="no">${t.no}</i><i class="rar">${RAR_N[t.r]}</i><span class="ti">${treSVG(t,lv,0,(S.trs||{})[t.id])}</span><b>${esc(t.n)}</b><small>${'★'.repeat(lv)}${'☆'.repeat(3-lv)} ${SLV[lv-1]}</small></span><span class="bk"><b>${esc(t.item)}的小知識</b><span>${esc(t.f)}</span><small>${lv<3?'再遇到一次會'+(lv===1?'進化':'變成傳說'):'已經是傳說型態'}</small></span></button>`
+      return lv?`<button class="tre tap lv${lv} r${t.r}${(S.trs||{})[t.id]?' shiny':''}" data-t="${t.id}" aria-label="${esc(t.n)}，${RAR_N[t.r]}，${SLV[lv-1]}型態${(S.trs||{})[t.id]?'，閃亮版':''}，點一下看小知識"><span class="fr"><i class="no">${t.no}</i><i class="rar">${RAR_N[t.r]}</i>${(S.trnew||{})[t.id]?'<i class="new">NEW</i>':''}<span class="ti">${treSVG(t,lv,0,(S.trs||{})[t.id])}</span><b>${esc(t.n)}</b><small>${'★'.repeat(lv)}${'☆'.repeat(3-lv)} ${SLV[lv-1]}</small></span><span class="bk"><b class="say">「${esc(t.say)}」</b><b>${esc(t.item)}的小知識</b><span>${esc(t.f)}</span><small>${lv<3?'再遇到一次會'+(lv===1?'進化':'變成傳說'):'已經是傳說型態'}</small></span></button>`
         :`<div class="tre off r${t.r}" aria-label="還沒找到，${RAR_N[t.r]}"><span class="fr"><i class="no">${t.no}</i><i class="rar">${RAR_N[t.r]}</i><span class="ti">${treSVG(t,1,1)}</span><b>？？？</b><small>${s}島</small></span></div>`}).join('')}</div>`}).join('')}`;
   else{const flags=IS.reduce((a,x)=>a+x.got,0),tot=IS.reduce((a,x)=>a+x.us.length,0),done=IS.length&&IS.every(x=>isleLv(x)===3);
     body=`<div class="passport" id="pass"><div class="pp-h"><b>星球探險護照</b><span>${esc(kid().name)}・${GZH[g]}年級</span></div>
@@ -1821,7 +1846,8 @@ function viewBag(tab){tab=['b','t','p'].includes(tab)?tab:'b';const g=S.grade,IS
       ${done?`<div class="pp-done">🎓 ${GZH[g]}年級星球全部完成！${g<6?'升上'+GZH[g+1]+'年級就有新的星球等你。':'你是六年級探險大師！'}</div>`:`<p class="hint" style="margin:0;text-align:center">每座島都拿到金牌，就完成這顆星球</p>`}</div>
       <div class="btns" style="margin-top:12px"><button class="btn primary" id="ppSave">📷 存成圖片給爸媽看</button></div><p class="hint" id="ppMsg" aria-live="polite" style="text-align:center"></p>`}
   $('#view').innerHTML=`<a class="back" href="#/planet">← 回星球</a><section class="phead" style="--g:linear-gradient(135deg,#5CC3EE,#1F4E9A)"><span class="ic" aria-hidden="true">🎒</span><div><h1>我的收藏 ${whoTag()}</h1><span class="meta">徽章、小精靈和護照都記在這台裝置</span></div><div class="num"><b>${own}</b><span>隻小精靈</span></div></section>${tabs}${body}`;
-  document.querySelectorAll('.tre[data-t]').forEach(b=>b.onclick=()=>b.classList.toggle('flip'));
+  document.querySelectorAll('.tre[data-t]').forEach(b=>b.onclick=()=>{if(b.classList.contains('flip')){b.classList.remove('flip');return}b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');setTimeout(()=>b.classList.add('flip'),RM()?0:420)});
+  if(tab==='t'&&S.trnew&&Object.keys(S.trnew).length){S.trnew={};save()}
   if($('#ppSave'))$('#ppSave').onclick=()=>passportPNG(IS,own);}
 function svgImg(svg){return new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
 async function passportPNG(IS,own){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),F='"Microsoft JhengHei","Noto Sans TC",sans-serif';
