@@ -166,4 +166,4 @@ var EN_THEMES=[
   ['scientist','ˋsaɪəntɪst','科學家','🧑‍🔬','A scientist does experiments.','科學家做實驗。'],
   ['astronaut','ˋæstrəˏnɔt','太空人','🧑‍🚀','An astronaut goes into space.','太空人到太空去。']]}
 ];
-var AI_IMG={sea:1,wild:1,farm:1,bug:1,fruit:1,veg:1,food:1,go:1,jobs:1,color:1,body:1,weather:1,school:1,home:1};
+var AI_IMG={sea:1,wild:1,farm:1,bug:1,fruit:1,veg:1,food:1,go:1,jobs:1,color:1,body:1,weather:1,school:1,home:1,sports:1};
