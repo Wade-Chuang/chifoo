@@ -592,7 +592,7 @@ const TINT={food:'fruit',veg:'farm',color:'go',body:'wild',weather:'sea',school:
 const tint=id=>`var(--t-${TINT[id]||id})`;
 // 已有 AI 3D 圖的主題（img/主題/單字.webp），其餘主題先用表情符號
 // 1＝整個主題都有圖；字串＝只有列出的字有圖（其餘先用表情符號）
-const AI_IMG={sea:1,wild:1,farm:1,bug:1,fruit:1,veg:1,food:1,go:1,jobs:1,color:1,body:1,weather:1};
+const AI_IMG={sea:1,wild:1,farm:1,bug:1,fruit:1,veg:1,food:1,go:1,jobs:1,color:1,body:1,weather:1,school:1};
 const hasImg=(r,tid)=>AI_IMG[tid]===1||(typeof AI_IMG[tid]==='string'&&AI_IMG[tid].split(',').includes(r[0]));
 const pic=(r,tid)=>hasImg(r,tid)?`<img src="img/${tid}/${r[0].replace(/ /g,'-')}.webp" alt="" loading="lazy" width="480" height="480">`:r[3];
 
