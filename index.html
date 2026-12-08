@@ -243,7 +243,7 @@ footer a{font-weight:700;display:inline-flex;align-items:center;min-height:40px}
    小朋友會以為沒反應。讓它黏在畫面底部，一答完就按得到。
    答題時底部導覽是隱藏的（body.inplay），不會互相擋。 */
 @media (max-width:860px){
-  .next{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:12}
+  .next{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:12;scroll-margin-bottom:12px}
 }
 .next:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
 /* 結果 */
@@ -2158,6 +2158,10 @@ function answer(k){
   fb.innerHTML=`<div class="fb ${ok||second&&k===it.ans?'ok':'no'}"><div>${T(ok?pickR(['答對了！','好棒！','太厲害了！','完全正確！']):second&&k===it.ans?'想出來了！👍 這題放進錯題本，過幾天再考你一次':'差一點點！看看為什麼')}${grad?`<span class="gradtag">${T('🎓 這題畢業了！')}</span>`:Q.meta.fromWrong&&ok?`<span class="gradtag">${T('再答對 '+(REVIEW_GAP.length-boxNow)+' 次就畢業')}</span>`:''}</div><p>${zon?Z(it.raw.e):it.e}</p></div><button class="next" id="nextBtn">${T(Q.i+1<Q.items.length?'下一題 →':'看成績 →')}</button>`;
   if(it.math)typeset(fb);
   $('#nextBtn').onclick=next;$('#nextBtn').focus({preventScroll:true});
+  /* 黏在底部只有在解析夠長、按鈕有空間往上浮的時候才幫得上忙；解析只有一兩行時，
+     按鈕還是會差幾 px 被切在畫面下緣外面。block:'nearest' 的意思是「已經看得到就不動，
+     看不到才捲最小的距離」，所以不會把小朋友正在看的解析捲掉。 */
+  requestAnimationFrame(()=>{try{$('#nextBtn').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}});
   if(ok)Q.auto=setTimeout(next,Q.meta.top?800:1300);
   if(Q.meta.adv)advHit(ok);
   if(Q.meta.top)topHit(ok);
