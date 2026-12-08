@@ -1,0 +1,27 @@
+# 二進位檔請 git 不要當文字看。
+# 沒有這個檔的時候，git 會對 PDF 跑文字 diff（status 永遠掛著 156 個 PDF 的雜訊，
+# 真正改到的東西反而被蓋掉），而且 core.autocrlf=true 之下，
+# 萬一哪個檔案沒被判成 binary 就會被改掉行尾、檔案就壞了。
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.gif   binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.mp4   binary
+*.mp3   binary
+*.zip   binary
+
+# 網頁與程式一律存 LF，避免在 Windows 上被換行符號干擾
+*.html  text eol=lf
+*.css   text eol=lf
+*.js    text eol=lf
+*.json  text eol=lf
+*.xml   text eol=lf
+*.txt   text eol=lf
+*.md    text eol=lf
