@@ -239,6 +239,12 @@ footer a{font-weight:700;display:inline-flex;align-items:center;min-height:40px}
 .fb.no{background:color-mix(in srgb,var(--bad) 10%,var(--paper));color:var(--bad);border:2px solid color-mix(in srgb,var(--bad) 25%,transparent)}.fb.no::before{content:"💡"}
 .fb p{margin:0;color:var(--ink);font-weight:500}
 .next{margin-top:14px;width:100%;padding:14px;min-height:56px;border-radius:var(--r-m);background:var(--ink);color:var(--bg);font-weight:900;font-size:18px;box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 55%,#000);transition:transform .12s}
+/* 答完題，「下一題」常常剛好掉在畫面下緣外（375x812 量到差 18px，更小的手機差更多），
+   小朋友會以為沒反應。讓它黏在畫面底部，一答完就按得到。
+   答題時底部導覽是隱藏的（body.inplay），不會互相擋。 */
+@media (max-width:860px){
+  .next{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:12}
+}
 .next:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
 /* 結果 */
 .result{position:relative;overflow:hidden;text-align:center;display:grid;gap:10px;justify-items:center;padding:26px 18px}
