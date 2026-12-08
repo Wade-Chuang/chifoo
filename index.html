@@ -903,8 +903,8 @@ footer a.tch{font-weight:700;color:var(--muted)}
 
 <!-- 首屏只載入小型索引（單元清單、題數）＋英文單字表；題庫、數學出題程式、注音表都在要用時才下載（loadJS） -->
 <script>var BANK=[];</script>
-<script src="data/index.js?v=0a0ebe50"></script>
-<script src="data/english_vocab.js?v=52b1dc55"></script>
+<script src="data/index.js?v=a2fc4225"></script>
+<script src="data/english_vocab.js?v=70aa1da9"></script>
 <script>
 /* ================= 基本設定 ================= */
 const SUBJ={
@@ -1834,14 +1834,14 @@ function viewBag(tab){tab=['b','t','p'].includes(tab)?tab:'b';const g=S.grade,IS
   const tabs=`<div class="bagtabs" role="tablist">${[['b','🏅 島嶼徽章'],['t','🥚 小精靈圖鑑'],['p','📘 星球護照']].map(([k,l])=>`<a role="tab" href="#/planet/bag/${k}" aria-selected="${k===tab}">${l}</a>`).join('')}</div>`;
   let body='';
   if(tab==='b')body=`<p class="hint" style="margin:0 0 10px">一座島插滿 1/3 的旗子拿銅牌、2/3 拿銀牌、全部插滿拿金牌。每個年級的星球各自收集。</p>
-    ${[1,2,3,4,5,6].map(gg=>{const I=plIslands(gg);return`<h3 class="sub">${GZH[gg]}年級星球${gg===g?'<small class="hint">（目前年級）</small>':''}</h3><div class="badges">${I.map(x=>{const lv=isleLv(x);return`<div class="bdg${lv?'':' off'}"><span class="bi">${badgeSVG(x.s,lv)}</span><b>${x.s}島</b><small>${lv?TLV[lv-1].n+'牌・':''}🚩 ${x.got}/${x.us.length||'–'}</small></div>`}).join('')}</div>`}).join('')}`;
+    ${[1,2,3,4,5,6].map(gg=>{const I=plIslands(gg);return`<h3 class="sub">${GZH[gg]}年級星球${gg===g?'<small class="hint">（目前年級）</small>':''}</h3><div class="badges">${I.map(x=>{const lv=isleLv(x);return`<div class="bdg${lv?'':' off'}"><span class="bi">${badgeSVG(x.s,lv)}</span><b>${x.s}島</b><small>${lv?TLV[lv-1].n+'牌・':''}${x.us.length?`🚩 ${x.got}/${x.us.length}`:'尚未選課本版本'}</small></div>`}).join('')}</div>`}).join('')}`;
   else if(tab==='t')body=`<p class="hint" style="margin:0 0 10px">每插一支新旗子，就能開一顆蛋！孵出來的小精靈常常跟那個單元有關。再遇到同一隻會長大：寶寶 → 進化 → 傳說。點小精靈翻到背面看小知識。${(()=>{const T2=sprTitle(own);return`<span class="sptl">🎖️ ${T2.c?'稱號：<b>'+T2.c[1]+'</b>':'還沒有稱號'}${T2.x?`・再找 <b>${T2.x[0]-own}</b> 隻變成「${T2.x[1]}」`:'・全部集滿了！'}</span><br>`})()}<b>已找到 ${own} / ${TRE.length} 隻</b>・<b class="shy">✨ 閃亮版 ${TRE.filter(t=>(S.trs||{})[t.id]).length} / ${TRE.length}</b><br>🥚 普通蛋、💎 藍色蛋（稀有）、🌟 金蛋（超稀有）；每次開蛋都有機會開到 <b>✨ 閃亮版</b>！集滿一座島拿 🏆。</p>
     ${subs.map(s=>{const a=TRE.filter(t=>t.s===s).length,b=TRE.filter(t=>t.s===s&&T[t.id]).length;return`<h3 class="sub">${SUBJ[s]?SUBJ[s].ic:''} ${s}島的小精靈 <small class="hint">${b} / ${a}</small>${b===a?' <span class="setok">🏆 集滿了！</span>':''}</h3><div class="setbar" aria-hidden="true"><i style="width:${Math.round(b/a*100)}%"></i></div><div class="tres">${TRE.filter(t=>t.s===s).map(t=>{const lv=T[t.id]||0;
       return lv?`<button class="tre tap lv${lv} r${t.r}${(S.trs||{})[t.id]?' shiny':''}" data-t="${t.id}" aria-label="${esc(t.n)}，${RAR_N[t.r]}，${SLV[lv-1]}型態${(S.trs||{})[t.id]?'，閃亮版':''}，點一下看小知識"><span class="fr"><i class="no">${t.no}</i><i class="rar">${RAR_N[t.r]}</i>${(S.trnew||{})[t.id]?'<i class="new">NEW</i>':''}<span class="ti">${treSVG(t,lv,0,(S.trs||{})[t.id])}</span><b>${esc(t.n)}</b><small>${'★'.repeat(lv)}${'☆'.repeat(3-lv)} ${SLV[lv-1]}</small></span><span class="bk"><b class="say">「${esc(t.say)}」</b><b>${esc(t.item)}的小知識</b><span>${esc(t.f)}</span><small>${lv<3?'再遇到一次會'+(lv===1?'進化':'變成傳說'):'已經是傳說型態'}</small></span></button>`
         :`<div class="tre off r${t.r}" aria-label="還沒找到，${RAR_N[t.r]}"><span class="fr"><i class="no">${t.no}</i><i class="rar">${RAR_N[t.r]}</i><span class="ti">${treSVG(t,1,1)}</span><b>？？？</b><small>${s}島</small></span></div>`}).join('')}</div>`}).join('')}`;
   else{const flags=IS.reduce((a,x)=>a+x.got,0),tot=IS.reduce((a,x)=>a+x.us.length,0),done=IS.length&&IS.every(x=>isleLv(x)===3);
     body=`<div class="passport" id="pass"><div class="pp-h"><b>星球探險護照</b><span>${esc(kid().name)}・${GZH[g]}年級</span></div>
-      <div class="pp-st">${IS.map(x=>{const lv=isleLv(x);return`<div class="pp-s${lv?'':' off'}"><span class="bi">${badgeSVG(x.s,lv)}</span><b>${x.s}島</b><small>🚩 ${x.got}/${x.us.length||'–'}</small></div>`}).join('')}</div>
+      <div class="pp-st">${IS.map(x=>{const lv=isleLv(x);return`<div class="pp-s${lv?'':' off'}"><span class="bi">${badgeSVG(x.s,lv)}</span><b>${x.s}島</b><small>${x.us.length?`🚩 ${x.got}/${x.us.length}`:'尚未選課本版本'}</small></div>`}).join('')}</div>
       <div class="pp-n"><span>🚩 插旗 <b>${flags}</b> / ${tot}</span><span>🥚 小精靈 <b>${own}</b> / ${TRE.length}</span><span>🔥 連續 <b>${streak()}</b> 天</span></div>
       ${done?`<div class="pp-done">🎓 ${GZH[g]}年級星球全部完成！${g<6?'升上'+GZH[g+1]+'年級就有新的星球等你。':'你是六年級探險大師！'}</div>`:`<p class="hint" style="margin:0;text-align:center">每座島都拿到金牌，就完成這顆星球</p>`}</div>
       <div class="btns" style="margin-top:12px"><button class="btn primary" id="ppSave">📷 存成圖片給爸媽看</button></div><p class="hint" id="ppMsg" aria-live="polite" style="text-align:center"></p>`}
@@ -1868,7 +1868,9 @@ async function passportPNG(IS,own){const c=document.createElement('canvas');c.wi
 /* ---------- 繼續上次 ---------- */
 function advCur(s,g){const P=advProgress(s,g);return{P,cur:P.L.levels.findIndex((l,i)=>!(P.b[l.id]>0)&&advUnlocked(P.L,P.b,i))}}
 function lastInfo(){const L=S.last;if(!L||!L.k)return null;
-  if(L.k==='unit'){const u=unitById(L.id);if(!u)return null;return{h:'#/q/'+encodeURIComponent(L.id),ic:SUBJ[u.s]?SUBJ[u.s].ic:'📘',t:u.s+'・'+u.name}}
+  /* u.g=0 是英語單字（不分年級）。換過年級就不要再推上一個年級的單元，
+     不然一年級的小朋友會在首頁看到「繼續上次：三年級 10000 以內的數」。 */
+  if(L.k==='unit'){const u=unitById(L.id);if(!u||(u.g&&u.g!==S.grade))return null;return{h:'#/q/'+encodeURIComponent(L.id),ic:SUBJ[u.s]?SUBJ[u.s].ic:'📘',t:u.s+'・'+u.name}}
   if(L.k==='adv'){if(!subjOf(S.grade).includes(L.s))return null;const {P,cur}=advCur(L.s,S.grade);if(!P.total)return null;
     return{h:'#/adv/'+encodeURIComponent(L.s)+(cur>=0?'/'+cur:''),ic:ADV[L.s].ic,t:L.s+'闖關・'+(cur<0?'整張地圖都闖完了':P.L.levels[cur].type==='b'?'魔王關':'第 '+(cur+1-Math.floor(cur/5))+' 關')}}
   if(L.k==='top')return{h:'#/top',ic:'🌀',t:'陀螺大對戰'};
@@ -2183,14 +2185,16 @@ function finish(){
   const hwR=Q.meta.hw?hwRecord(Q.meta.hw.c,Q.meta.hw.i,Math.round(r/n*100)):null;
   if(!Q.meta.fromWrong&&!hwR)S.lastRes={id:Q.meta.unit||null,daily:!!Q.meta.daily,stars,t:Date.now()};
   save();header();
+  /* 一二年級看的是注音版，整段長句子加上注音會變成一片密密麻麻；同樣的意思給他們短句 */
+  const yp=(young,old)=>S.grade<=2?young:old;
   // 下一步：錯題 → 先弄懂；沒到 2 星 → 再練一次；2 星 → 挑戰全對；全對 → 下一個單元
   const cu=Q.meta.unit?unitById(Q.meta.unit):null,nu=cu?nextIn(cu.s,cu.g,cu.id):null,dueN=dueList().length;
   let NX=null;
   if(hwR)NX=null;
-  else if(Q.wrongNow.length&&!Q.meta.fromWrong)NX={id:'review',b:`📒 先弄懂這 ${Q.wrongNow.length} 題錯題`,p:'趁現在還記得，把錯的題目再做一次、看懂解析。這些題目也會留在錯題本，過幾天再考你。'};
+  else if(Q.wrongNow.length&&!Q.meta.fromWrong)NX={id:'review',b:`📒 先弄懂這 ${Q.wrongNow.length} 題錯題`,p:yp('剛剛錯的題目，現在再做一次就會了。','趁現在還記得，把錯的題目再做一次、看懂解析。這些題目也會留在錯題本，過幾天再考你。')};
   else if(Q.meta.fromWrong)NX=dueN?{h:'#/wrong',b:`📒 繼續複習（還有 ${dueN} 題）`,p:'今天該複習的還沒做完，一鼓作氣做完吧！'}:{h:'#/',b:'🏠 回首頁看今天的任務',p:'今天的錯題都複習完了！記得最牢的方法就是隔幾天再考自己一次。'};
-  else if(cu&&stars<2)NX={id:'again',b:'🔁 再練一次',p:`題目會換一批。拿到 2 顆星，「${cu.name}」就算熟練了！`};
-  else if(cu&&stars===2&&(S.best[cu.id]||0)<3)NX={id:'again',b:'🎯 再練一次，挑戰全對',p:'只差一點點！全對過一次，隔天再拿 2 顆星以上，就會升級成「🏆 精熟」。'};
+  else if(cu&&stars<2)NX={id:'again',b:'🔁 再練一次',p:yp('再來一次，拿到 2 顆星就過關！',`題目會換一批。拿到 2 顆星，「${cu.name}」就算熟練了！`)};
+  else if(cu&&stars===2&&(S.best[cu.id]||0)<3)NX={id:'again',b:'🎯 再練一次，挑戰全對',p:yp('只差一點點！再一次全對就更棒了。','只差一點點！全對過一次，隔天再拿 2 顆星以上，就會升級成「🏆 精熟」。')};
   else if(cu&&nu)NX={h:'#/q/'+encodeURIComponent(nu.id),b:`▶ 下一個單元：${nu.name.length>14?nu.name.slice(0,14)+'…':nu.name}`,p:mv1>=3?'這個單元已經精熟了，往下一個前進！':'這個單元你已經會了！隔天再回來練一次，就會變成「🏆 精熟」（首頁會提醒你）。'};
   else if(cu)NX={h:'#/s/'+encodeURIComponent(cu.s),b:`📘 回${cu.s}選下一個單元`,p:'這個單元你已經會了！選下一個想練的單元吧。'};
   if(Q.meta.planet&&cu&&!(Q.wrongNow.length&&stars<2)){const L=plUnits(cu.s,cu.g)||[],nxt=L.slice(L.indexOf(cu)+1).concat(L.slice(0,Math.max(0,L.indexOf(cu)))).find(u=>!plFlag(u));
@@ -3393,11 +3397,18 @@ function evGotSheet(){const ids=(S.evNew||[]).filter(id=>evStkById(id));if(!ids.
 /* 貼紙冊裡的「節日限定貼紙」區：已得到的彩色；活動中顯示進度；沒拿到的灰色（已經過了＝明年再來） */
 function evStkSection(){const t=evToday(),Y=t.getFullYear(),cur=evNow();
   const list=EVENTS.filter(E=>E.span||Object.keys(E.dates||{}).length||E.tasks.some(tk=>evHas(tk.stk.id)));
-  list.sort((a,b)=>(cur&&b.id===cur.id)-(cur&&a.id===cur.id));
+  /* 下一次開始的日期：排序和說明文字都用它。
+     照快輪到的排前面，不然打開貼紙冊最上面三格都是「萬聖節　明年再來」，看了只想關掉。 */
+  const nextAt=E=>{for(const y of [Y,Y+1]){const q=evRange(E,y);if(q&&q.a>t)return q.a}return null};
+  const NX=new Map(list.map(E=>[E.id,nextAt(E)]));
+  list.sort((a,b)=>{
+    const rk=E=>cur&&E.id===cur.id?0:NX.get(E.id)?1:2;
+    return rk(a)-rk(b)||(NX.get(a.id)&&NX.get(b.id)?NX.get(a.id)-NX.get(b.id):0)});
   const total=list.reduce((a,E)=>a+E.tasks.length,0),got=list.reduce((a,E)=>a+E.tasks.filter(tk=>evHas(tk.stk.id)).length,0);
-  const items=list.map(E=>{const on=cur&&cur.id===E.id,r=evRange(E,Y),past=r&&r.b<t;let nx=null;for(const y of [Y,Y+1]){const q=evRange(E,y);if(q&&q.a>t){nx=q.a;break}}
+  const items=list.map(E=>{const on=cur&&cur.id===E.id,nx=NX.get(E.id);
     return E.tasks.map(tk=>{const h=evHas(tk.stk.id);
-      const note=h?`${E.name}限定`:on?`${Math.min(tk.n,evVal(cur,tk.k))}/${tk.n}・${tk.t}`:past?'明年再來':nx?`${md(nx)} 開始`:'活動期間限定';
+      const note=h?`${E.name}限定`:on?`${Math.min(tk.n,evVal(cur,tk.k))}/${tk.n}・${tk.t}`
+        :nx?`${nx.getFullYear()>Y?'明年 ':''}${md(nx)} 開始`:'活動期間限定';
       return`<div class="it${h?'':' lock'}">${evStkHTML(tk.stk,E,!h)}<b>${h||on?esc(tk.stk.name):E.ic+' '+E.name}</b><small>${esc(note)}</small></div>`}).join('')}).join('');
   return`<h3 class="evhead">🎉 節日限定貼紙 <small>${got} / ${total} 張・只有活動期間拿得到</small></h3><div class="evstk">${items}</div>`}
 /* 闖關主題：活動期間魔王換成活動限定外觀 */

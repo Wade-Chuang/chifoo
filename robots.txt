@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# 瀏覽計數頁與試玩版不需要收錄
+Disallow: /count.html
+Disallow: /demo/
+
+Sitemap: https://wade-chuang.github.io/chifoo/sitemap.xml
+
+# 注意：爬蟲只讀網域根目錄的 robots.txt。現在網址是 wade-chuang.github.io/chifoo/，
+# 這一份放在子目錄其實讀不到（jenfoo 那一份也一樣），要等換成 chifoo.tw 這種自訂網域
+# 才會生效。在那之前，sitemap 要在 Google Search Console 手動提交。

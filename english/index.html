@@ -22,6 +22,12 @@
   --bg:#E8F4F0; --paper:#FFFFFF; --ink:#16324A; --muted:#5A7284; --line:#CFE2DC;
   --sun:#FFB703; --coral:#F25C4B; --sea:#1A86A8; --good:#2E9E5B; --bad:#D9483B;
   --t-sea:#D6EEF7; --t-wild:#FBE7C6; --t-farm:#E3F1D3; --t-fruit:#FCDCDD; --t-go:#E2E1F7; --t-bug:#F3EEC9;
+  /* 每個主題的 3D 圖內建的底色（直接量圖片四角得到的）。
+     圖是方的，卡片底色不一樣的話中間會浮出一個方框，所以兩邊要同色。 */
+  --img-sea:#ABD3E3; --img-wild:#F2D6A1; --img-farm:#A9D7BC; --img-fruit:#FCC7B6;
+  --img-go:#99AADD; --img-bug:#D0BBF2; --img-food:#F4D6AD; --img-veg:#C1D9A5;
+  --img-jobs:#AEE7DB; --img-color:#E3E2DE; --img-body:#F0C3BE; --img-weather:#B4D9F0;
+  --img-school:#F3E3AD; --img-home:#EDDDCA; --img-sports:#C7E3C4;
   --shadow:0 2px 0 rgba(22,50,74,.10), 0 8px 20px -12px rgba(22,50,74,.35);
   --f-en:"Fredoka","Nunito","Noto Sans TC",system-ui,sans-serif;
   --f-body:"Nunito","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
@@ -67,6 +73,8 @@ main{padding-block:12px 40px}
 .theme{background:var(--tint);border-radius:22px;padding:16px;text-align:left;display:grid;gap:4px;box-shadow:var(--shadow);transition:transform .15s}
 .theme:hover{transform:translateY(-3px) rotate(-.6deg)}
 .theme .big{font-size:46px;line-height:1.1}
+.theme .big .cover{display:block;width:54px;height:54px;border-radius:14px;object-fit:cover}
+@media (max-width:480px){.theme .big .cover{width:44px;height:44px;border-radius:12px}}
 .theme b{font-family:var(--f-zh);font-size:18px}
 .theme span{font-family:var(--f-en);color:var(--muted);font-weight:600;font-size:14px}
 .theme[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:-3px}
@@ -156,8 +164,9 @@ main{padding-block:12px 40px}
 .speaker{width:96px;height:96px;border-radius:50%;background:var(--coral);color:#fff;font-size:44px;display:grid;place-items:center;box-shadow:var(--shadow)}
 .speaker:active{transform:scale(.95)}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.choice{background:var(--tint,var(--paper));border-radius:22px;padding:14px 8px;font-size:clamp(58px,15vw,78px);line-height:1.15;box-shadow:var(--shadow);display:grid;justify-items:center;border:3px solid transparent}
-.choice small{font-family:var(--f-en);font-size:16px;font-weight:600;color:var(--muted);min-height:1.4em}
+.choice{background:var(--imgbg,var(--tint,var(--paper)));border-radius:22px;padding:14px 8px;font-size:clamp(58px,15vw,78px);line-height:1.15;box-shadow:var(--shadow);display:grid;justify-items:center;border:3px solid transparent}
+/* 卡片底色跟著圖片走（深色模式也是淺色磚），所以這行字固定用深色，不要跟著 --muted 變淺 */
+.choice small{font-family:var(--f-en);font-size:16px;font-weight:600;color:#5A7284;min-height:1.4em}
 .choice.ok{border-color:var(--good)} .choice.no{border-color:var(--bad);animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .result{background:var(--paper);border-radius:24px;padding:26px;text-align:center;box-shadow:var(--shadow);display:grid;gap:10px;justify-items:center}
@@ -594,7 +603,21 @@ const tint=id=>`var(--t-${TINT[id]||id})`;
 // 1＝整個主題都有圖；字串＝只有列出的字有圖（其餘先用表情符號）
 const AI_IMG={sea:1,wild:1,farm:1,bug:1,fruit:1,veg:1,food:1,go:1,jobs:1,color:1,body:1,weather:1,school:1,home:1,sports:1};
 const hasImg=(r,tid)=>AI_IMG[tid]===1||(typeof AI_IMG[tid]==='string'&&AI_IMG[tid].split(',').includes(r[0]));
-const pic=(r,tid)=>hasImg(r,tid)?`<img src="img/${tid}/${r[0].replace(/ /g,'-')}.webp" alt="" loading="lazy" width="480" height="480">`:r[3];
+const slug=w=>w.replace(/ /g,'-');
+/* alt 要寫單字：Google 圖片是「sea animals flashcard」這種字的實際流量來源。
+   只有「聽音找圖」的選項要傳 quiet=true 留空白，不然 alt 直接把答案講出來。 */
+/* small=true 是格子裡的小圖（顯示約 108px），讓瀏覽器在一倍、兩倍螢幕改抓 240px 版；
+   大圖檢視與聽音找圖的選項比較大，維持 480px。 */
+const srcset=(tid,w)=>`srcset="img240/${tid}/${w}.webp 240w, img/${tid}/${w}.webp 480w"`;
+const pic=(r,tid,quiet,small)=>{
+  if(!hasImg(r,tid))return r[3];
+  const w=slug(r[0]);
+  return `<img src="img/${tid}/${w}.webp" ${small?srcset(tid,w)+' sizes="110px"':''} alt="${quiet?'':r[0]+' '+r[2]}" loading="lazy" width="480" height="480">`;
+};
+/* 主題卡的封面字：每個主題挑一個最好認的 */
+const COVER={sea:'dolphin',wild:'lion',farm:'cow',fruit:'strawberry',go:'bus',bug:'butterfly',
+  food:'hamburger',veg:'carrot',color:'red',body:'hand',weather:'rainbow',school:'backpack',
+  home:'sofa',sports:'soccer',jobs:'astronaut'};
 
 /* ===== 分頁 ===== */
 function showView(v){
@@ -610,13 +633,15 @@ document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>showView(b
 let curTheme=THEMES.find(t=>t.id===store.get('theme','sea'))||THEMES[0];
 function renderThemes(){
   $('#themes').innerHTML=THEMES.map(t=>`<button class="theme" style="--tint:${tint(t.id)}" data-id="${t.id}" aria-pressed="${t===curTheme}">
-    <span class="big" aria-hidden="true">${t.icon}</span><b>${t.zh}</b><span>${t.en} · ${t.words.length} 個字</span></button>`).join('');
+    <span class="big" aria-hidden="true">${AI_IMG[t.id]===1&&COVER[t.id]
+      ?`<img class="cover" src="img/${t.id}/${slug(COVER[t.id])}.webp" ${srcset(t.id,slug(COVER[t.id]))} sizes="54px" alt="" loading="lazy" width="480" height="480">`
+      :t.icon}</span><b>${t.zh}</b><span>${t.en} · ${t.words.length} 個字</span></button>`).join('');
   document.querySelectorAll('.theme').forEach(b=>b.onclick=()=>{curTheme=THEMES.find(t=>t.id===b.dataset.id);store.set('theme',curTheme.id);renderThemes();renderCards();$('#themeTitle').scrollIntoView({behavior:'smooth',block:'start'})});
 }
 function renderCards(){
   $('#themeTitle').innerHTML=`${curTheme.icon} ${curTheme.zh}<small>${curTheme.en}</small>`;
   $('#cards').innerHTML=curTheme.words.map((r,i)=>`<button class="card" style="--tint:${tint(curTheme.id)}" data-i="${i}" aria-label="${r[0]} ${r[2]}">
-    <span class="pic" aria-hidden="true">${pic(r,curTheme.id)}</span><span class="en">${r[0]}</span><span class="kk">[${r[1]}]</span><span class="zh">${r[2]}</span></button>`).join('');
+    <span class="pic" aria-hidden="true">${pic(r,curTheme.id,false,true)}</span><span class="en">${r[0]}</span><span class="kk">[${r[1]}]</span><span class="zh">${r[2]}</span></button>`).join('');
   document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{openReel(+c.dataset.i,false)});
 }
 
@@ -739,7 +764,7 @@ function drawQ(first){
   $('#game').innerHTML=`<div class="scorebar"><span>第 ${game.i+1} 題 / ${game.qs.length}</span>
     <div class="dots">${game.qs.map((_,k)=>`<i class="${game.res[k]===true?'ok':game.res[k]===false?'no':k===game.i?'cur':''}"></i>`).join('')}</div></div>
     <div class="ask"><button class="speaker" id="gSay" aria-label="再聽一次">🔊</button><div class="hint">點喇叭聽單字，再選出對的圖</div></div>
-    <div class="choices">${q.opts.map((o,k)=>`<button class="choice" style="--tint:${tint(o[o.length-1])}" data-k="${k}" aria-label="選項 ${k+1}">${pic(o,o[o.length-1])}<small></small></button>`).join('')}</div>`;
+    <div class="choices">${q.opts.map((o,k)=>{const ot=o[o.length-1];return `<button class="choice" style="--tint:${tint(ot)};--imgbg:var(--img-${ot})" data-k="${k}" aria-label="選項 ${k+1}">${pic(o,ot,true)}<small></small></button>`}).join('')}</div>`;
   $('#gSay').onclick=()=>{stopSpeak();speak(q.ans[0],0.8)};
   document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>pick(+b.dataset.k,b));
   if(!first){stopSpeak();speak(q.ans[0],0.8)}
