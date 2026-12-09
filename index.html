@@ -582,6 +582,7 @@ body{min-height:100vh;min-height:100dvh}
 
 .tre.lv3 .fr::after{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:250% 100%;animation:holo 2.6s linear infinite;pointer-events:none}
 /* 12/09 320px 窄手機：卡片背面字略縮，三張長的不用在小卡裡捲 */ @media(max-width:360px){.tre .bk{font-size:11px;line-height:1.42;padding:6px 7px;gap:2px}.tre .bk b{font-size:12px}}
+/* 12/09 不知道版本時地點後面標版本 */ .plplaces .vtag{margin-left:6px;font-size:11px;font-weight:800;color:var(--muted);background:rgba(0,0,0,.05);border-radius:6px;padding:1px 6px;white-space:nowrap}
 /* 12/09 閃光從名字下面掃過，名字不會被刷白 */ .tre .fr>b,.tre .fr>small{position:relative;z-index:2}
 /* 12/09 傳說＋閃亮只留一道閃光 */
 .tre.shiny.lv3 .fr::after{display:none}
@@ -1375,8 +1376,8 @@ function plSelect(i,scroll){const x=PL.IS[i];if(!x)return;PL.sel=i;PL.focus(i);
   else if(!x.us.length)P.innerHTML=`<div class="plcard"><h2>${SUBJ[x.s].ic} ${x.s}島</h2><div class="empty">這個學期的地點正在準備中，先去別座島探險吧！</div></div>`;
   else P.innerHTML=`<div class="plcard" style="--ic:${x.c}"><h2>${SUBJ[x.s].ic} ${x.s}島 <small>🚩 ${x.got} / ${x.us.length}${x.got===x.us.length?'・整座島都插滿旗子了！🏆':''}</small></h2>
     ${nx?`<a class="btn primary plgo" href="#/pq/${encodeURIComponent(nx.id)}">🚩 登陸下一站：${esc(shortU(nx))}</a>`:''}
-    <ol class="plplaces">${x.us.map((u,k)=>{const f=plFlag(u),cur=u===nx;return`<li><a class="tap${cur?' cur':''}${f?' got':''}" href="#/pq/${encodeURIComponent(u.id)}"><span class="fl" aria-hidden="true">${f===2?'<i class="gold">🚩</i>':f?'🚩':cur?'📍':k+1}</span><span class="nm">${esc(u.name)}${cur?'<em>下一站</em>':''}</span>${starStr(S.best[u.id]||0)}</a></li>`}).join('')}</ol>
-    <p class="hint" style="margin:0">每個地點 10 題，拿到 2 顆星插紅旗；全對過一次、又在不同天拿到 2 顆星以上，旗子就會變金色。</p></div>`;
+    <ol class="plplaces">${x.us.map((u,k)=>{const f=plFlag(u),cur=u===nx;return`<li><a class="tap${cur?' cur':''}${f?' got':''}" href="#/pq/${encodeURIComponent(u.id)}"><span class="fl" aria-hidden="true">${f===2?'<i class="gold">🚩</i>':f?'🚩':cur?'📍':k+1}</span><span class="nm">${esc(u.name)}${(S.ver||{})[x.s]==='all'&&u.book?`<small class="vtag">${esc(u.book)}</small>`:''}${cur?'<em>下一站</em>':''}</span>${starStr(S.best[u.id]||0)}</a></li>`}).join('')}</ol>
+    ${(S.ver||{})[x.s]==='all'?'<p class="hint" style="margin:0 0 6px">📚 還不知道課本版本，所以三個版本的地點都排上去了。知道學校用哪一版後，按上面的「年級」按鈕改成那一版，地點就會剛好對上課本。</p>':''}<p class="hint" style="margin:0">每個地點 10 題，拿到 2 顆星插紅旗；全對過一次、又在不同天拿到 2 顆星以上，旗子就會變金色。</p></div>`;
   if(scroll)P.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 
 function plStart(IS){const cv=$('#plcv'),ctx=cv.getContext('2d'),tok=route.tok,RED=matchMedia('(prefers-reduced-motion: reduce)').matches,MOB=matchMedia('(pointer:coarse)').matches;
@@ -1931,6 +1932,7 @@ function setupSheet(first){const g=S.grade,B=booksIn(g,false),E=booksIn(g,true),
 function bookList(s,g){const all=unitsNow(s,g).filter(u=>u.kind==='bank'&&u.book&&!/-exam$/.test(u.id)),pick=(S.ver||{})[s];
   const books=[...new Set(all.map(u=>u.book))];if(!books.length)return unitsNow(s,g).filter(u=>!/-exam$/.test(u.id)&&u.kind!=='vocab');
   const b=books.includes(pick)?pick:null;if(b)return all.filter(u=>u.book===b);
+  if(pick==='all')return all;   /* 12/09 選「不知道」＝各版本都排上去（原本島上一直停在「先選課本版本」出不去） */
   if(books.length===1)return all;return null}       // 有好幾個版本又沒選：不亂推
 function nextIn(s,g,afterId){const L=bookList(s,g);if(!L||!L.length)return null;
   if(afterId){const i=L.findIndex(u=>u.id===afterId);if(i>=0){const rest=L.slice(i+1).concat(L.slice(0,i));return rest.find(u=>mastery(u.id)<2)||null}}
