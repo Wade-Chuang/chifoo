@@ -2107,7 +2107,7 @@ function viewSubject(s){
 
 /* ---------- 作答 ---------- */
 let Q=null;
-function startQuiz(items,meta){if(!S.gradeSet){S.gradeSet=true;save()}Q={items,i:0,right:0,combo:0,meta,wrongNow:[],hearts:3,hp:100};drawQ()}
+function startQuiz(items,meta){if(!S.gradeSet){const u0=meta&&meta.unit&&unitById(meta.unit);if(u0&&u0.g>=1&&u0.g<=6){S.grade=u0.g;header()}S.gradeSet=true;save()}Q={items,i:0,right:0,combo:0,meta,wrongNow:[],hearts:3,hp:100};drawQ()}
 const MJ_URL='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';
 function loadMJ(){if(window.__mj)return Promise.resolve();if(loadMJ.p)return loadMJ.p;
   return loadMJ.p=new Promise(ok=>{document.addEventListener('mj-ready',()=>ok(),{once:true});loadJS(MJ_URL,true).catch(()=>{loadMJ.p=null})})}
@@ -3738,6 +3738,8 @@ function route(){
   {const tt={planet:p[1]==='bag'?'我的收藏・探險星球':'探險星球',s:SUBJ[p[1]]?p[1]+'練習':'',adv:'闖關冒險',top:'陀螺大對戰',tools:'小工具・遊戲',teacher:'老師出作業',wrong:'錯題本',stickers:'貼紙收集冊',report:'家長學習報告',diag:'數學程度診斷',daily:'每日挑戰',hw:'作業'}[p[0]];
    const u=p[0]==='q'||p[0]==='pq'?unitById(p.slice(1).join('/')):null,tl=p[0]==='tools'&&p[1]?(toolList().find(t=>t.id===p[1])||{}).title:null;
    const ug=u?(typeof u.g==='number'?u.g:gnum(u.g)):0,t=u?`${u.name}・${GZH[ug]?GZH[ug]+'年級':''}${u.s}`:tl||tt;document.title=t?`${t}｜啟賦小學堂`:TITLE0}
+  // 還沒選年級就直接點科目／每日挑戰／闖關／陀螺／星球：先問年級再進去（不然會用預設三年級，而且之後不再問）
+  if(!S.gradeSet&&['s','planet','daily','adv','top'].includes(p[0])){const tgt=location.hash;history.replaceState(history.state,'','#/');route();gradeSheet(()=>{location.hash=tgt});return}
   if(p[0]==='s'&&SUBJ[p[1]])return viewSubject(p[1]);
   if(p[0]==='planet'&&p[1]==='bag')return viewBag(p[2]);
   if(p[0]==='planet')return viewPlanet(SUBJ[p[1]]?p[1]:null);
