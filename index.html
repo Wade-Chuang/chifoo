@@ -914,7 +914,7 @@ footer a.tch{font-weight:700;color:var(--muted)}
 
 <!-- 首屏只載入小型索引（單元清單、題數）＋英文單字表；題庫、數學出題程式、注音表都在要用時才下載（loadJS） -->
 <script>var BANK=[];</script>
-<script src="data/index.js?v=a2fc4225"></script>
+<script src="data/index.js?v=b338efd0"></script>
 <script src="data/english_vocab.js?v=70aa1da9"></script>
 <script>
 /* ================= 基本設定 ================= */
@@ -1217,7 +1217,7 @@ function numVariants(ans){
     if(/\}\{$/.test(before))continue;                                   // 分母
     const thou=v.includes('{,}'),isDec=v.includes('.'),n=parseFloat(v.replace(/\{,\}/g,''));
     let w;const r=Math.random();
-    if(isDec){const k=v.split('.')[1].length,step=Math.pow(10,-k);w=(n+(r<.5?-1:1)*step*(1+(Math.random()*3|0))).toFixed(k)}
+    if(isDec){const k=v.split('.')[1].length,step=Math.pow(10,-k);w=(n+(r<.5?-1:1)*step*(1+(Math.random()*3|0))).toFixed(k);if(/\.0+$/.test(w))continue}   // 不出「1.0」這種課本不會寫的小數
     else if(n>=100&&n%100===0){let st=1;while(n%(st*10)===0)st*=10;w=n+(Math.random()<.5?-1:1)*st*(1+(Math.random()*2|0))}
     else if(n>=20&&r<.25)w=n+(Math.random()<.5?-10:10);
     else if(n>=12&&n<100&&r<.4&&n%10!==Math.floor(n/10))w=+String(n).split('').reverse().join('');
@@ -1229,10 +1229,13 @@ function numVariants(ans){
     const ws=isDec?String(w):thou||wn>=10000&&thou?fmtThou(wn):String(wn);
     out.add(before+(thou?fmtThou(wn):ws)+after)}
   out.delete(ans);return[...out]}
+/* 數值鍵：把分數、帶分數、小數都換成數值，用來擋掉「寫法不同但一樣大」的錯誤選項（6/9 和 2/3、0.9 和 9/10） */
+const mval=s=>String(s).replace(/\$/g,'').replace(/\{,\}/g,'').replace(/\s+/g,'').replace(/(\d+)?\\frac\{(\d+)\}\{(\d+)\}|\d+(?:\.\d+)?/g,(m,w,a,b)=>'#'+(a!==undefined?(+(w||0))+a/b:+m).toFixed(9));
 function fromMath(u,d){
   let it=null;for(let i=0;i<30&&!it;i++){try{it=u.gen(d)}catch(e){it=null}}if(!it)return null;
-  const ans=it.a;let wrong=shuffleArr(numVariants(ans)).slice(0,3);
-  for(let i=0;i<20&&wrong.length<3;i++){let o=null;try{o=u.gen(d)}catch(e){}if(o&&o.a!==ans&&!wrong.includes(o.a))wrong.push(o.a)}
+  const ans=it.a,ak=mval(ans),keys=new Set([ak]),ok=o=>{const k=mval(o);if(keys.has(k))return false;keys.add(k);return true};
+  let wrong=shuffleArr(numVariants(ans)).filter(ok).slice(0,3);
+  for(let i=0;i<20&&wrong.length<3;i++){let o=null;try{o=u.gen(d)}catch(e){}if(o&&ok(o.a))wrong.push(o.a)}
   if(wrong.length<3)return null;
   const opts=shuffleArr([ans,...wrong]);
   return{q:it.q,opts,ans:opts.indexOf(ans),e:'正確答案是 '+ans,fig:it.fig||'',math:true,key:it.k||(it.q+'|'+ans),
