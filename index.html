@@ -2625,7 +2625,7 @@ const twTitle=f=>{const k=Math.floor(f/10);return k<1?'':k<=10?TW_TITLE[k-1]:`�
 const TW_AR=['bowl','rock','vortex','ice','volcano'],TW_TOP=['cat','hawk','turtle','koi','tiger','dragon'],TW_A=['saw','horn','magnet','spike'],TW_D=['shield','rotor','balance','spring'];
 function towerOpp(n,loss,m){const e=n<=50?n:31+(n-51)%20,l=Math.min(1,(e-1)/49),q=e-1,kind=e%10===0?'lord':e%5===0?'guard':'';
   const B=kind==='lord'?TW_LORD[e/10-1]:kind?TW_GUARD[(e-5)/10]:null,W0=TW_WHO[q%TW_WHO.length];
-  const k=(m||(TWM[e-1]||1)+Math.min(.06,Math.max(0,n-50)*.0015))*(1-.03*Math.min(5,loss||0));
+  const k=(m||(TWM[e-1]||1)+.08*clamp((n-20)/30,0,1)+Math.min(.22,Math.max(0,n-50)*.003))*(1-.03*Math.min(10,loss||0));
   return{tower:n,kind,name:`挑戰塔第 ${n} 層`,who:B?B[0]:W0[0],ic:B?B[1]:W0[1],arena:B?B[2]:TW_AR[(q+Math.floor(q/5))%5],top:B?B[3]:TW_TOP[(q*5+Math.floor(q/6))%6],
     w:e>=16||(e>=6&&e%2===0)?TW_A[(q*3+1)%4]:null,a:e>=16||(e>=6&&e%2===1)?TW_D[(q*3+2)%4]:null,
     mul:{spin:k,sta:k,atk:k,def:k},dash:.35+.5*l,noise:.8-.65*l,sp:e<8?0:e<20?1:e<35?2:3,avoid:.5+.9*l,perf:.1+.45*l,smart:e>=25}}
@@ -3378,7 +3378,7 @@ function topResult(st){
     <b class="${zyOn()?'zyon':''}" style="line-height:2.1">${Zs(msg)}</b>
     ${stars?`<div class="bigstars">${[0,1,2].map(i=>`<span style="color:${i<stars?'var(--sun)':'var(--line)'}">★</span>`).join('')}</div>`:''}
     <span class="xp">✨ +${gain} 經驗值${stars?'・⭐ +'+stars:''}</span><span class="hint" style="margin:0">充能答對 ${ctx.right} 題・${tw?`挑戰塔最高 ${R.tw} 層`:`目前打倒${O.name} ${R.wins[k]} 次`}・記在 ${whoTag()} 的紀錄裡</span>
-    ${tw&&win?`<div class="reward"><b>🗼 第 ${tw} 層，過關！</b>${tw%10===0?`<span>🎖️ 得到稱號「${twTitle(tw)}」</span>`:''}<span>下一個：第 ${tw+1} 層 ${nx.ic} ${nx.who}</span></div>`:tw?`<div class="reward"><b>🗼 你還在第 ${tw} 層，不會掉下去</b><span>${R.twl<=5?'對手也累了，下次會弱一點點。':'先去練習一下再回來，一定會更強！'}</span></div>`:''}
+    ${tw&&win?`<div class="reward"><b>🗼 第 ${tw} 層，過關！</b>${tw%10===0?`<span>🎖️ 得到稱號「${twTitle(tw)}」</span>`:''}<span>下一個：第 ${tw+1} 層 ${nx.ic} ${nx.who}</span></div>`:tw?`<div class="reward"><b>🗼 你還在第 ${tw} 層，不會掉下去</b><span>${R.twl<=10?'對手也累了，下次會弱一點點。':'先去練習一下再回來，一定會更強！'}</span></div>`:''}
     ${fresh.map(t=>`<div class="reward"><b>🌀 解鎖新陀螺！</b><canvas class="tnew" data-t="${t.id}" width="90" height="90" style="width:90px;height:90px"></canvas><span>${t.ic} ${t.name}・${t.desc}</span></div>`).join('')}
     ${gw?`<div class="reward"><b>🗡️ 打倒${O.name}，得到攻擊零件！</b><canvas id="tGw" width="96" height="96" style="width:96px;height:96px"></canvas><span>${gw.ic} ${gw.name}・${gw.short}・${gw.tr}</span></div>`:gwStar?`<div class="reward"><b>🗡️ 打倒${O.name}！零件已經有了，改送 3 顆星</b></div>`:''}
     ${newAr.map(a=>`<div class="reward"><b>${a.ic} 解鎖新擂台：${a.name}</b><span>${a.desc}</span></div>`).join('')}
