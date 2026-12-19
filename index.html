@@ -421,14 +421,34 @@ footer a{font-weight:700;display:inline-flex;align-items:center;min-height:40px}
 .tgobar{position:sticky;bottom:0;z-index:20;margin:4px -6px 0;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 -10px 24px -14px rgba(22,50,74,.5);display:grid;gap:8px}
 .tsum{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 0}
 .tsum::-webkit-scrollbar{display:none}
-.tsum span{flex:none;font-size:12px;font-weight:900;background:var(--bg);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.tsum span.o{background:color-mix(in srgb,var(--coral) 16%,var(--paper));color:var(--coral)}
+.tsum>span{flex:none;font-size:12px;font-weight:900;background:var(--bg);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tsum>span.o{background:color-mix(in srgb,var(--coral) 16%,var(--paper));color:var(--coral)}
 .tgo{width:100%;padding:14px;min-height:60px;border-radius:18px;background:var(--g-hot);color:#fff;font-weight:900;font-size:21px;box-shadow:0 5px 0 #B8382A;text-shadow:0 2px 0 rgba(0,0,0,.18);transition:transform .12s;position:relative;overflow:hidden}
 .tgo::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);animation:shine 2.6s ease-in-out infinite}
 @keyframes shine{60%,100%{left:120%}}
 .tgo small{display:block;font-size:12px;font-weight:700;opacity:.92}
 .tgo:active{transform:translateY(3px);box-shadow:0 2px 0 #B8382A}
 .tgo:disabled{filter:grayscale(1);opacity:.6;cursor:not-allowed}
+/* 一二年級開注音：字放大、格子變寬、標籤改兩排 */
+z-w{display:inline}.ttabs z-w,.tpick z-w,.opp>z-w{display:block}
+.zyt .zp{margin-right:.5em}
+.zyt .hint,.zyt .twd,.zyt .tbox h3 small,.zyt .tpick small,.zyt .wpick small,.zyt .apick small,.zyt .lpick small,.zyt .opp small,.zyt .lmode button small,.zyt .buy,.zyt .tgo small,.zyt .trec .chip,.zyt .tsum>span,.zyt .grades button,.zyt .bonus div>span,.zyt .bctl small,.zyt .twg,.zyt .twb em,.zyt .wtag,.zyt .thead h1 small,.zyt .sbar{font-size:15px!important;line-height:1.95}
+.zyt .tpick,.zyt .wpick,.zyt .apick,.zyt .lpick,.zyt .opp,.zyt .ttabs button,.zyt .lmode button,.zyt .srcs button{font-size:17px;line-height:1.9}
+.zyt .ttabs{grid-template-columns:repeat(3,minmax(0,1fr));position:static}
+.zyt .tlist,.zyt .wlist,.zyt .alist,.zyt .srcs{grid-template-columns:repeat(auto-fill,minmax(134px,1fr))}
+.zyt .llist{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.zyt .ach>span{padding:4px 9px;max-width:100%}.zyt .ach z-w{min-width:0}
+.zyt .lmode,.zyt .opps{grid-template-columns:1fr}
+.zyt .sbar{grid-template-columns:68px 1fr 38px}
+.zyt .thead h1{flex-wrap:wrap}
+.zyt .tsum>span:not(.o){display:none}
+.zyt .twb b{padding-right:0;line-height:1.9}.zyt.tlobby .twcard,.zyt .twcard{flex-wrap:wrap}.zyt .twi{align-self:flex-start}.zyt .twg{position:static;width:100%;text-align:center}
+.zyt .bhud .side{font-size:16px}.zyt .bhud .side>span{white-space:normal;line-height:1.8}
+.zyt .bstage,.zyt .bmsg{font-size:16px;line-height:1.9;height:auto}
+.zyt .vic{font-size:30px;letter-spacing:0;line-height:1.7}
+.zyt .bonus{grid-template-columns:1fr}
+.zyt .loadout .chip,.zyt .ach>span,.zyt .reward>span,.zyt .xp{font-size:16px;line-height:1.95}.zyt .reward b,.zyt .tgo,.zyt .btn{line-height:1.9}
+@media (max-width:420px){.zyt .tsel{flex-direction:column;align-items:stretch}.zyt .tsel .stage{justify-self:center;align-self:center}}
 /* 充能 HUD */
 .tophud{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px 10px;align-items:center;border-radius:var(--r-m);padding:8px 12px;margin:-2px 0 10px;font-weight:900;font-size:14px;color:#fff;background:linear-gradient(135deg,#2A1E6E,#4B33B8);box-shadow:0 3px 0 #1C1450,var(--sh-1)}
 .tophud .bar{height:14px;background:rgba(255,255,255,.18)}.tophud .bar i{background:linear-gradient(90deg,#8FE3FF,#7A5CF0,#FFB703)}
@@ -441,12 +461,12 @@ footer a{font-weight:700;display:inline-flex;align-items:center;min-height:40px}
 .charge h2{justify-content:center}
 .cmeter{width:min(340px,100%);height:24px;border-radius:999px;background:var(--line);overflow:hidden;border:3px solid var(--paper);box-shadow:var(--sh-1)}.cmeter i{display:block;height:100%;background:linear-gradient(90deg,#7A5CF0,#1A86A8,#FFB703);border-radius:999px;transition:width 1s}
 .bonus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(440px,100%)}
-.bonus div{background:var(--paper2);border-radius:var(--r-m);padding:10px 4px;display:grid;gap:0;box-shadow:inset 0 0 0 2px var(--line)}.bonus b{font:700 24px var(--f-en);color:var(--grape)}.bonus span{font-size:12px;color:var(--muted);font-weight:700}
+.bonus div{background:var(--paper2);border-radius:var(--r-m);padding:10px 4px;display:grid;gap:0;box-shadow:inset 0 0 0 2px var(--line)}.bonus b{font:700 24px var(--f-en);color:var(--grape)}.bonus div>span{font-size:12px;color:var(--muted);font-weight:700}
 /* 對戰 */
 .arena{display:grid;gap:8px;justify-items:center;max-width:480px;margin:0 auto;touch-action:manipulation}
 .bhud{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;width:100%;background:linear-gradient(135deg,#1B2B45,#2A1E6E);color:#fff;border-radius:var(--r-m);padding:8px 12px;box-shadow:0 3px 0 #0E1424}
 .bhud .side{display:grid;gap:3px;min-width:0;font-size:13px;font-weight:900}
-.bhud .side span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bhud .side>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bhud .side.r{text-align:right}
 .bhud .hp{height:14px;margin:0;background:rgba(255,255,255,.15)}.bhud .side.r .hp{transform:scaleX(-1)}
 .bhud .hp i{transition:width .2s}
@@ -475,9 +495,9 @@ footer a{font-weight:700;display:inline-flex;align-items:center;min-height:40px}
 .loadout{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .loadout .chip{background:var(--bg);box-shadow:none}
 .ach{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.ach span{display:inline-flex;align-items:center;gap:4px;background:radial-gradient(circle at 30% 20%,#FFF6D6,#FFD166);color:#5A3B00;border:2px solid #fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:900;box-shadow:0 3px 0 #C98A00,0 6px 12px -6px rgba(0,0,0,.35);animation:pop .5s var(--ease) backwards}
-.ach span:nth-child(2){animation-delay:.12s}.ach span:nth-child(3){animation-delay:.24s}.ach span:nth-child(4){animation-delay:.36s}.ach span:nth-child(5){animation-delay:.48s}
-.ach span.tip{background:var(--paper2);color:var(--muted);box-shadow:0 2px 0 var(--line);border-color:var(--line)}
+.ach>span{display:inline-flex;align-items:center;gap:4px;background:radial-gradient(circle at 30% 20%,#FFF6D6,#FFD166);color:#5A3B00;border:2px solid #fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:900;box-shadow:0 3px 0 #C98A00,0 6px 12px -6px rgba(0,0,0,.35);animation:pop .5s var(--ease) backwards}
+.ach>span:nth-child(2){animation-delay:.12s}.ach>span:nth-child(3){animation-delay:.24s}.ach>span:nth-child(4){animation-delay:.36s}.ach>span:nth-child(5){animation-delay:.48s}
+.ach>span.tip{background:var(--paper2);color:var(--muted);box-shadow:0 2px 0 var(--line);border-color:var(--line)}
 .vic{font:900 clamp(40px,11vw,56px)/1.1 var(--f-zh);letter-spacing:.06em;background:linear-gradient(180deg,#FFE27A,#FF9F1C 60%,#F25C4B);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #9E2B1E);animation:vicin .7s var(--ease) backwards}
 .result.lose .vic{background:linear-gradient(180deg,#B7C6CF,#6B8797);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 0 #3E5A6B)}
 @keyframes vicin{0%{transform:scale(2.2);opacity:0}100%{transform:none;opacity:1}}
@@ -854,8 +874,8 @@ footer a.tch{font-weight:700;color:var(--muted)}
 .dqlist{display:grid;gap:6px;margin-top:8px}.dqi{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:2px 8px;font-size:14.5px;font-weight:700}
 .dqi .dic{font-size:18px;grid-row:span 2;text-align:center}.dqi .dv{color:var(--muted);font-size:13px}.dqi .dbar{grid-column:2/4;height:6px;border-radius:99px;background:var(--bg2);overflow:hidden}
 .dqi .dbar i{display:block;height:100%;background:var(--sun)}.dqi.ok .dt{color:var(--good)}.dqi.ok .dbar i{background:var(--good)}
-.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}.ach{display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:14px;background:var(--paper2);border:1px solid var(--line);text-align:center;opacity:.55}
-.ach span{font-size:26px;line-height:1.2}.ach small{font-size:12px;font-weight:700;line-height:1.3;color:var(--muted)}.ach.on{opacity:1;background:#FFF6DA;border-color:#F3D27A}.ach.on small{color:#7A4E00}
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}.achs .ach{display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:14px;background:var(--paper2);border:1px solid var(--line);text-align:center;opacity:.55}
+.ach>span{font-size:26px;line-height:1.2}.ach small{font-size:12px;font-weight:700;line-height:1.3;color:var(--muted)}.ach.on{opacity:1;background:#FFF6DA;border-color:#F3D27A}.ach.on small{color:#7A4E00}
 .topgo.diaggo{background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.22) 0 30px,transparent 31px),linear-gradient(135deg,#4FC3E8,#14799A);box-shadow:0 4px 0 #0F5C77,var(--sh-3)}.topgo.diaggo .ic{animation:none}
 .dres{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.dr{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;font-weight:700;padding:4px 10px;border-radius:12px;background:var(--paper2);border:1px solid var(--line)}
 .dr em{font-style:normal;font-size:12px;color:var(--muted)}.dr.ok{background:#EEF7E8;border-color:#CBE5BE}.dr.shaky{background:#FFF6DA;border-color:#F3D27A}.dr.weak{background:#FDE7E4;border-color:#F3B8B0}
@@ -923,7 +943,7 @@ footer a.tch{font-weight:700;color:var(--muted)}
 
 <!-- 首屏只載入小型索引（單元清單、題數）＋英文單字表；題庫、數學出題程式、注音表都在要用時才下載（loadJS） -->
 <script>var BANK=[];</script>
-<script src="data/index.js?v=b338efd0"></script>
+<script src="data/index.js?v=237268ae"></script>
 <script src="data/english_vocab.js?v=70aa1da9"></script>
 <script>
 /* ================= 基本設定 ================= */
@@ -1158,6 +1178,11 @@ function Z(raw,{skipQuoted=false}={}){
     if(HANRE.test(c)){const t=toks[k++];out+=(math||(skipQuoted&&quote))?esc(c):zyTok(c,t)}
     else out+=esc(c)}
   return out}
+/* 整塊畫面加注音（陀螺大對戰用）：把 root 裡的國字換成有注音的；小朋友的暱稱不標。<z-w> 包住整段，格子版面才不會被拆開 */
+const zyRuns=t=>t.replace(/[一-鿿]+|[&<>]/g,r=>HANRE.test(r)?Z(r):esc(r));
+function zyDom(root){if(!root||!zyOn()||typeof ZY_TEXT==='undefined')return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())if(HANRE.test(w.currentNode.data))L.push(w.currentNode);
+  L.forEach(n=>{if(n.parentElement.closest('.zy,.whotag,canvas'))return;const e=document.createElement('z-w');e.innerHTML=zyRuns(n.data);n.replaceWith(e)})}
 const ZYSOUND=/[ㄅ-ㄩ]/;
 /* 選項一律標注音；只有「看注音選國字」「問讀音」的題目不標，免得直接看出答案 */
 function zyPlan(it){const r=it.raw;if(!r)return null;const optsZy=(r.o||[]).some(o=>ZYSOUND.test(o));
@@ -3064,11 +3089,11 @@ function viewTop(pre){
       ${list.map(x=>wOwned(x.id)?`<button class="wpick" data-w="${x.id}" data-k="${k}" aria-pressed="${cur===x.id}"><canvas width="58" height="58" aria-hidden="true"></canvas><span>${x.ic} ${x.name}</span><small>${x.short}</small></button>`
         :`<div class="wpick lock" data-w="${x.id}" data-k="${k}"><canvas width="58" height="58" aria-hidden="true"></canvas><span>🔒 ${x.name}</span><small>${x.short}</small><small>${x.get==='draw'?'充能抽獎':x.get==='pro'?'打倒高手送':'打倒冠軍送'}</small>${buy('w',x.id,x.price)}</div>`).join('')}</div>
       <p class="hint">${on?`<b>${on.ic} ${on.name}</b>：${on.short}・${on.tr}`:k==='atk'?'攻擊零件讓陀螺<b>撞得更大力</b>，適合想把對手撞出場的「戰鬥型」。':'防守零件讓陀螺<b>更耐撞、轉更久</b>，適合想撐到最後的「防守型」。'}
-      ${on?'':'充能時<b>連對 6 題以上或全對</b>可以抽一件；打倒高手、冠軍各送一件；也可以用星星換。'}攻擊、防守各可以裝一件，一起裝就是你自己組的陀螺！</p></section>`};
+      ${zyOn()?'':(on?'':'充能時<b>連對 6 題以上或全對</b>可以抽一件；打倒高手、冠軍各送一件；也可以用星星換。')+'攻擊、防守各可以裝一件，一起裝就是你自己組的陀螺！'}</p></section>`};
   if(!TABS.some(x=>x[0]===TOPTAB))TOPTAB='top';
   const panes={
     top:`<section class="tbox"><h3>選我的陀螺<small>${R.unlocked.length} / ${TOPS.length} 已解鎖</small></h3>
-      <p class="hint">先答題<b>充能</b>（60 秒內最多 10 題），答對、連對越多，陀螺轉越久、撞越大力！<b>連對 6 題或全對</b>還能抽零件。</p>
+      <p class="hint">${zyOn()?'先答題<b>充能</b>，答對越多，陀螺越厲害！':'先答題<b>充能</b>（60 秒內最多 10 題），答對、連對越多，陀螺轉越久、撞越大力！<b>連對 6 題或全對</b>還能抽零件。'}</p>
       <div class="tlist">${TOPS.map(x=>{const on=R.unlocked.includes(x.id);return`<button class="tpick${on?'':' lock'}" data-t="${x.id}" aria-pressed="${x.id===R.sel}"${on?'':' aria-disabled="true"'} aria-label="${x.name}${on?'':'（'+needTxt(x)+'）'}"><canvas width="58" height="58" aria-hidden="true"></canvas><span>${on?'':'🔒'}${x.name}</span><small>${on?x.desc:needTxt(x)}</small></button>`}).join('')}</div>
       ${fresh.length?`<b style="color:var(--good)">🎉 解鎖新陀螺：${fresh.map(x=>x.name).join('、')}！</b>`:''}</section>`,
     wpn:partPane('atk'),arm:partPane('def'),
@@ -3080,7 +3105,7 @@ function viewTop(pre){
       <div class="lmode" role="group" aria-label="發射方式"><button data-m="easy" aria-pressed="${easy}">🐣 簡單模式<small>按「自動發射」就好</small></button><button data-m="pro" aria-pressed="${!easy}">🎯 拉繩模式<small>自己選方向、拉繩</small></button></div>
       <div class="llist">${LCH.map(l=>{const on=lchOpen(l);return on?`<button class="lpick" data-l="${l.id}" aria-pressed="${l.id===R.lsel}"><canvas width="120" height="60" aria-hidden="true"></canvas><span>${l.name}</span><small>${l.desc}</small><small>完美區 ${Math.round(l.lo*100)}～${Math.round(l.hi*100)}%・力道上限 ${Math.round(l.pmax*100)}%</small></button>`
         :`<div class="lpick lock" data-l="${l.id}"><canvas width="120" height="60" aria-hidden="true"></canvas><span>🔒 ${l.name}</span><small>${l.desc}</small><small>${l.need.price?'':needTxt(l)}</small>${l.need.price?buy('l',l.id,l.need.price):''}</div>`}).join('')}</div>
-      <p class="hint">${easy?'簡單模式：選好方向後按「🚀 自動發射」，發射器會自己拉繩。':'拉繩模式：倒數「3、2、1、發射！」後，手指按住發射器<b>往下滑</b>（或按住綠色按鈕、電腦按住空白鍵），力道表亮綠燈「完美」時放開就是「完美發射」！'}一、二年級預設簡單模式。</p></section>`,
+      <p class="hint">${easy?'簡單模式：選好方向後按「🚀 自動發射」，發射器會自己拉繩。':'拉繩模式：倒數「3、2、1、發射！」後，手指按住發射器<b>往下滑</b>（或按住綠色按鈕、電腦按住空白鍵），力道表亮綠燈「完美」時放開就是「完美發射」！'}${zyOn()?'':'一、二年級預設簡單模式。'}</p></section>`,
     opp:`<section class="tbox"><h3>選對手</h3>
       <div class="opps">${Object.entries(TOPP).map(([k,o],i)=>{const on=oppOpen(k);return`<button class="opp${on?'':' lock'}" data-o="${k}" aria-pressed="${k===R.opp}"${on?'':' aria-disabled="true"'}><span class="ic">${on?o.ic:'🔒'}</span>${o.name}<span class="lvl" aria-label="難度 ${i+1}">${'🔥'.repeat(i+1)}</span><small>${on?o.who+'・'+topById(o.top).name+oppParts(o):'先打倒'+TOPP[o.need].name}</small>${R.wins[k]?`<small>贏過 ${R.wins[k]} 次</small>`:''}</button>`}).join('')}</div></section>
       <section class="tbox"><h3>用哪一科的題目充能？</h3>
@@ -3094,7 +3119,7 @@ function viewTop(pre){
     :`<div class="twcard lock"><span class="twi" aria-hidden="true">🔒</span><span class="twb"><b>無盡挑戰塔</b><span class="twd">打倒冠軍「龍王」就會開門，裡面有 5 顆新陀螺！</span></span></div>`;
   const srcTxt=R.src==='mix'?'🎲 各科混合':SUBJ[R.src].ic+' '+R.src;
   $('#view').innerHTML=`<a class="back" href="#/">← 回首頁</a>
-  <div class="tlobby">
+  <div class="tlobby${zyOn()?' zyt':''}">
   <section class="thead"><h1>🌀 陀螺大對戰 <small>${GZH[g]}年級</small> ${whoTag()}</h1>
     <div class="tsel"><div class="stage"><canvas id="tBig" width="116" height="116" aria-hidden="true"></canvas></div>
       <div class="info"><b>${t.ic} ${t.name}${w?`<span class="wtag">＋${w.ic}${w.name}</span>`:''}${ar?`<span class="wtag">＋${ar.ic}${ar.name}</span>`:''}</b><span class="hint" style="margin:0;font-size:12.5px"><span class="btype">${bt.ic} ${bt.n}</span>必殺技「${t.sp}」</span>${sb('攻擊',ws.atk,ws.atk-t.atk)}${sb('防禦',ws.def,ws.def-t.def)}${sb('耐力',ws.sta,ws.sta-t.sta)}</div></div>
@@ -3104,8 +3129,8 @@ function viewTop(pre){
   <div class="ttabs" role="tablist" aria-label="大廳設定">${TABS.map(([k,ic,n])=>`<button role="tab" data-tab="${k}" aria-selected="${k===TOPTAB}" aria-controls="tPane"><span class="ti" aria-hidden="true">${ic}</span>${n}</button>`).join('')}</div>
   <div id="tPane" role="tabpanel" style="display:grid;gap:12px">${panes[TOPTAB]}</div>
   <div class="tgobar"><div class="tsum" aria-label="目前選擇"><span>${t.ic} ${t.name}${w?'＋'+w.name:''}${ar?'＋'+ar.name:''}・${bt.n}</span><span>${A.ic} ${A.name}</span><span>🎯 ${L.name}・${easy?'簡單':'拉繩'}</span><span class="o">${O.tower?'🗼 '+O.name:O.ic+' 對手：'+O.name}</span><span>${srcTxt}</span></div>
-    <button class="tgo" id="tGo">⚡ 開始充能<small>${O.tower?`挑戰塔第 ${O.tower} 層・`:''}60 秒・最多 10 題，答完就上場</small></button></div>
-  </div>`;
+    <button class="tgo" id="tGo">⚡ 開始充能<small>${O.tower?`挑戰塔第 ${O.tower} 層・`:''}${zyOn()?'答完就上場':'60 秒・最多 10 題，答完就上場'}</small></button></div>
+  </div>`;zyDom($('#view'));
   const big=$('#tBig');let a=0;const wid=w?w.id:null,aid=ar?ar.id:null;paintThumb(big,t,0,wid,aid);
   document.querySelectorAll('.ttabs button').forEach(b=>b.onclick=()=>{TOPTAB=b.dataset.tab;viewTop();const tb=document.querySelector('.ttabs');if(tb&&tb.getBoundingClientRect().top<0)tb.scrollIntoView({block:'start'})});
   document.querySelectorAll('.tpick').forEach(b=>{paintThumb(b.querySelector('canvas'),topById(b.dataset.t),.4);
@@ -3115,7 +3140,7 @@ function viewTop(pre){
   document.querySelectorAll('.apick').forEach(b=>{paintArenaThumb(b.querySelector('canvas'),arById(b.dataset.a));b.onclick=()=>{if(!arenaOpen(arById(b.dataset.a)))return;R.arena=b.dataset.a;save();viewTop()}});
   document.querySelectorAll('.lpick').forEach(b=>{paintLchThumb(b.querySelector('canvas'),lchById(b.dataset.l));if(b.tagName==='BUTTON')b.onclick=()=>{R.lsel=b.dataset.l;save();viewTop()}});
   document.querySelectorAll('.lmode button').forEach(b=>b.onclick=()=>{R.easy=b.dataset.m==='easy';save();viewTop()});
-  document.querySelectorAll('.buy').forEach(b=>b.onclick=e=>{e.stopPropagation();if(!b.dataset.c){b.dataset.c=1;b.textContent='再按一次確定';return}
+  document.querySelectorAll('.buy').forEach(b=>b.onclick=e=>{e.stopPropagation();if(!b.dataset.c){b.dataset.c=1;b.textContent='再按一次確定';zyDom(b);return}
     const [k,id]=b.dataset.buy.split(':'),p=+b.dataset.p;if(availStars()<p)return;R.spent=(R.spent||0)+p;
     if(k==='w'){if(!R.wpn.includes(id))R.wpn.push(id);R[SLOT[wById(id).slot].sel]=id}else{if(!R.lch.includes(id))R.lch.push(id);R.lsel=id}save();viewTop()});
   if($('#twGo'))$('#twGo').onclick=()=>{R.opp='tower';save();viewTop()};
@@ -3137,7 +3162,7 @@ function topSetFrom(pools){const items=[],seen=new Set();if(!pools.length)return
     if(u.kind==='math'){it=fromMath(u.src,1+(Math.random()*3|0));if(it)it.src=u.id}else it=makeSet(u,1)[0];
     if(!it)continue;const k=it.key||it.q;if(seen.has(k))continue;seen.add(k);items.push(it)}
   return shuffleArr(items)}
-function topCharge(){const R=topRec(),b0=$('#tGo'),tok=++route.tok;if(b0){b0.disabled=true;b0.innerHTML='⏳ 題目準備中…'}else showLoading();
+function topCharge(){const R=topRec(),b0=$('#tGo'),tok=++route.tok;if(b0){b0.disabled=true;b0.innerHTML='⏳ 題目準備中…';zyDom(b0)}else showLoading();
   topSet(R.src).then(items=>{if(tok!==route.tok)return;topChargeGo(items)},()=>{if(tok!==route.tok)return;const b=$('#tGo');if(b){b.disabled=false;b.textContent='📶 題目下載失敗，按這裡再試一次'}else showLoadErr()})}
 function topChargeGo(items){const R=topRec();
   if(!items.length){const b=$('#tGo');if(b){b.disabled=false;b.textContent='這一科題目還在準備中，換一科試試'}else location.hash='#/top';return}
@@ -3167,7 +3192,7 @@ function topChargeEnd(){playMode(false);
   TOPRUN=null;const ctx={right:Q.right,done:n,wrong:wn,B};
   const w=wById(R.wsel),ar=wById(R.asel),A=arById(o.arena||R.arena),L=lchById(R.lsel);
   $('#view').innerHTML=`<a class="back" href="#/top">← 回陀螺大廳</a>
-  <section class="card charge result"><h2 style="margin:0">⚡ 充能完成</h2>
+  <section class="card charge result${zyOn()?' zyt':''}"><h2 style="margin:0">⚡ 充能完成</h2>
     <div class="tbig"><canvas id="tBig" width="120" height="120" style="width:120px;height:120px" aria-hidden="true"></canvas></div>
     <b class="${zyOn()?'zyon':''}" style="line-height:2">${Zs(msg)}</b>
     <div class="cmeter" role="progressbar" aria-label="能量" aria-valuenow="${T.energy}"><i id="cm" style="width:0"></i></div>
@@ -3179,8 +3204,8 @@ function topChargeEnd(){playMode(false);
     <p class="hint" style="margin:0">對手：${o.ic} ${o.name}・${o.who}（${topById(o.top).name}${oppParts(o)}）</p>
     <div class="btns"><button class="btn primary" id="tFight" style="font-size:18px">⚔️ 開始對戰！</button>${wn.length?`<button class="btn" id="review">看錯題（${wn.length}）</button>`:''}</div>
   </section>`;
-  paintThumb($('#tBig'),t,0,w?w.id:null,ar?ar.id:null);setTimeout(()=>{const m=$('#cm');if(m)m.style.width=Math.min(100,T.energy*4)+'%'},50);
-  if(dr&&dr.w){paintThumb($('#tDraw'),t,.3,dr.w.id);if($('#tEquip'))$('#tEquip').onclick=()=>{R[SLOT[dr.w.slot].sel]=dr.w.id;save();const w2=wById(R.wsel),a2=wById(R.asel);paintThumb($('#tBig'),t,0,w2&&w2.id,a2&&a2.id);$('#tLoad').innerHTML=loadoutChips(t,w2,a2,A,L);$('#tEquip').replaceWith(Object.assign(document.createElement('b'),{textContent:'✅ 已裝上'}))}}
+  zyDom($('#view'));paintThumb($('#tBig'),t,0,w?w.id:null,ar?ar.id:null);setTimeout(()=>{const m=$('#cm');if(m)m.style.width=Math.min(100,T.energy*4)+'%'},50);
+  if(dr&&dr.w){paintThumb($('#tDraw'),t,.3,dr.w.id);if($('#tEquip'))$('#tEquip').onclick=()=>{R[SLOT[dr.w.slot].sel]=dr.w.id;save();const w2=wById(R.wsel),a2=wById(R.asel);paintThumb($('#tBig'),t,0,w2&&w2.id,a2&&a2.id);$('#tLoad').innerHTML=loadoutChips(t,w2,a2,A,L);$('#tEquip').replaceWith(Object.assign(document.createElement('b'),{id:'tEqOk',textContent:'✅ 已裝上'}));zyDom($('#view'))}}
   $('#tFight').onclick=()=>topBattle(ctx);
   if($('#review'))$('#review').onclick=()=>startQuiz(wn.map(x=>Object.assign({},x)),{back:'#/top',fromWrong:true});
   $('#tFight').focus({preventScroll:true});
@@ -3195,16 +3220,16 @@ function topSnd(k){if(S.mute)return;try{AC=AC||new (window.AudioContext||window.
 function topBattle(ctx){
   topStop();ttsStop();playMode(true);const R=topRec(),me=topById(R.sel),mw=wById(R.wsel),ma=wById(R.asel),ok=R.opp,O=oppOf(),et=topById(O.top),ew=wById(O.w),ea=wById(O.a),A=arById(O.arena||R.arena),L=lchById(R.lsel),easy=easyMode(),rm=RM();
   $('#view').innerHTML=`<a class="back" href="#/top">← 離開對戰</a>
-  <section class="arena">
-    <div class="bhud"><div class="side me"><span>${me.ic} 我的${me.name}</span><div class="hp"><i id="hpMe" style="width:100%"></i></div></div>
+  <section class="arena${zyOn()?' zyt':''}">
+    <div class="bhud"><div class="side me"><span>${me.ic} ${zyOn()?'我':'我的'+me.name}</span><div class="hp"><i id="hpMe" style="width:100%"></i></div></div>
       <div class="clock" id="bClock">${AR.TIME}</div>
-      <div class="side r"><span>${O.ic} ${O.who}的${et.name}</span><div class="hp"><i id="hpEn" style="width:100%"></i></div></div></div>
-    <div class="bstage">${O.tower?`🗼 第 ${O.tower} 層・`:''}${A.ic} ${A.name}・${A.desc}</div>
+      <div class="side r"><span>${O.ic} ${O.who}${zyOn()?'':'的'+et.name}</span><div class="hp"><i id="hpEn" style="width:100%"></i></div></div></div>
+    <div class="bstage">${O.tower?`🗼 第 ${O.tower} 層・`:''}${A.ic} ${A.name}${zyOn()?'':'・'+A.desc}</div>
     <canvas id="topCv" width="400" height="400" aria-label="陀螺競技場：${A.name}"></canvas>
     <div class="bmsg" id="bMsg" aria-live="polite"></div>
     <canvas id="lchCv" width="400" height="200" aria-label="發射器：${L.name}"></canvas>
     <div class="bctl" id="bCtl"></div>
-  </section>`;
+  </section>`;zyDom($('#view'));
   const cv=$('#topCv'),c=cv.getContext('2d'),lc=$('#lchCv'),lx=lc.getContext('2d');
   const W=topWorld({arena:A.id,rm,snd:topSnd,P:{t:me,w:mw,a:ma,B:ctx.B},E:{t:et,w:ew,a:ea,mul:O.mul,B:{spin:0,pow:0,sp:O.sp},ai:O}}),P=W.P,E=W.E;
   const st=TOPRUN={dead:false,phase:'aim',W,P,E,c,cv,aim:-Math.PI/2,sw:0,touched:false,pt:0,drag:null,ldrag:null,pull:null,hold:null,autoPull:null,meter:null,lres:null,raf:0,last:0,paused:false,ctx,ok,O,A,L,mw,ma,easy};
@@ -3213,7 +3238,7 @@ function topBattle(ctx){
   st.resizeObs=new ResizeObserver(()=>{if(!st.dead)resize()});st.resizeObs.observe(cv);st.resizeObs.observe(lc);
   const toW=(el,e,w)=>{const r=el.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*w,y:(e.clientY-r.top)/r.width*w}};
   const clampAim=a=>clamp(a,-Math.PI/2-1.3,-Math.PI/2+1.3);
-  function msg(s){const m=$('#bMsg');if(m)m.textContent=s}
+  function msg(s){const m=$('#bMsg');if(m){m.textContent=s;zyDom(m)}}
   const say=W.say,burst=W.burst;
   // ---- 操作按鈕（依階段換）
   function setCtl(ph){const b=$('#bCtl');if(!b)return;b.className='bctl'+(ph==='aim'?' aim':'');
@@ -3223,10 +3248,11 @@ function topBattle(ctx){
     else if(ph==='pull'){b.innerHTML=st.autoPull?`<button class="wait" disabled>🚀 自動拉繩中…</button>`:`<button class="hold" id="bHold">✊ 按住蓄力，綠燈亮就放開<small>或在發射器上往下滑・電腦按住空白鍵</small><i id="bHoldBar"></i></button>`;
       const h=$('#bHold');if(h){h.onpointerdown=e=>{e.preventDefault();startHold()};h.onpointerup=h.onpointerleave=h.onpointercancel=()=>endHold()}}
     else if(ph==='fight'){b.innerHTML=`<button class="dash" id="bDash">💨 衝刺<small>空白鍵・點競技場</small><i id="cdDash"></i></button><button class="sp" id="bSp">🔥 必殺技 ×<span id="spN">${P.sp}</span><small>Enter</small></button>`;
-      $('#bDash').onclick=()=>act('dash');$('#bSp').onclick=()=>act('sp');updCtl()}}
+      $('#bDash').onclick=()=>act('dash');$('#bSp').onclick=()=>act('sp');updCtl()}
+    zyDom(b)}
   function nudge(d){if(st.phase!=='aim')return;st.touched=true;st.aim=clampAim(st.aim+d)}
   function lock(auto){if(st.phase!=='aim')return;if(auto&&!st.touched)st.aim=-Math.PI/2+(Math.random()-.5)*.2;
-    st.phase='count';st.pt=0;st.autoPull=auto?{t:0}:null;st.cnt=-1;setCtl('count');msg(auto?'發射器會自動拉繩，看好囉！':'倒數完就拉繩！手指準備在發射器上往下滑');
+    st.phase='count';st.pt=0;st.autoPull=auto?{t:0}:null;st.cnt=-1;setCtl('count');msg(auto?'發射器會自動拉繩，看好喔！':'倒數完就拉繩！手指準備在發射器上往下滑');
     const bc=$('#bCtl');if(bc)bc.scrollIntoView({block:'end',behavior:'auto'})}
   function startHold(){if(st.phase!=='pull'||st.autoPull||st.hold||st.pull)return;st.hold={t0:performance.now()}}
   /* 力道曲線：越接近上面越平緩，完美區比較好抓（x＝拉的比例，1＝拉到底） */
@@ -3369,7 +3395,7 @@ function topResult(st){
   const tips=[];if(!win&&st.lres&&st.lres.over)tips.push('💡 下次力道停在綠色完美區');if(!win&&ctx.right<5)tips.push('💡 多答對幾題，陀螺會轉更久');
   const Zs=s=>zyOn()?Z(s):s,me=topById(R.sel),nx=tw?towerOpp(tw+1,0):null;
   $('#view').innerHTML=`<a class="back" href="#/top">← 回陀螺大廳</a>
-  <section class="card result${win?'':' lose'}">
+  <section class="card result${win?'':' lose'}${zyOn()?' zyt':''}">
     <div class="vic">${win?'勝利！':'再接再厲'}</div>
     <div class="tbig"><canvas id="tBig" width="120" height="120" style="width:120px;height:120px${win?'':';filter:grayscale(.7)'}" aria-hidden="true"></canvas></div>
     <span class="hint" style="margin:0;font-weight:700">${win?how:howL}（${Math.round(end.t)} 秒）</span>
@@ -3388,7 +3414,7 @@ function topResult(st){
     ${got?`<div class="reward"><b>🎁 打倒${tw?'塔主':'冠軍'}，得到新貼紙！</b><img src="${stkSrc(got.id)}" alt=""><span>${esc(got.name)}・${esc(got.zh)}</span></div>`:''}
     <div class="btns"><button class="btn primary" id="tAgain">⚡ ${win?tw?`充能，挑戰第 ${tw+1} 層`:'再充能挑戰':'再充能一次'}</button>${ctx.wrong.length?`<button class="btn" id="review">看錯題（${ctx.wrong.length}）</button>`:''}<a class="btn" href="#/top">換陀螺／零件／擂台</a></div>
   </section>`;
-  paintThumb($('#tBig'),me,0,st.mw?st.mw.id:null,st.ma?st.ma.id:null);document.querySelectorAll('.tnew').forEach(cv=>paintThumb(cv,topById(cv.dataset.t)));
+  zyDom($('#view'));paintThumb($('#tBig'),me,0,st.mw?st.mw.id:null,st.ma?st.ma.id:null);document.querySelectorAll('.tnew').forEach(cv=>paintThumb(cv,topById(cv.dataset.t)));
   if(gw)paintThumb($('#tGw'),me,.3,gw.id);
   if(win)confetti();else beep(false);
   $('#tAgain').onclick=topCharge;
@@ -3817,7 +3843,7 @@ window.addEventListener('hashchange',route);
 // 連到「目前同一個網址」的連結（例如陀螺充能/對戰中回大廳）不會觸發 hashchange，直接重畫
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route()}});
 $('#muteBtn').onclick=()=>{S.mute=!S.mute;save();header()};
-$('#zyBtn').onclick=()=>{S.zy=!zyOn();save();header();if(Q&&Q.i<Q.items.length&&!Q.answered&&document.querySelector('.qtext'))drawQ()};
+$('#zyBtn').onclick=()=>{S.zy=!zyOn();save();header();if(Q&&Q.i<Q.items.length&&!Q.answered&&document.querySelector('.qtext'))drawQ();else if(document.querySelector('.tlobby'))viewTop()};
 $('#whoBtn').onclick=()=>whoSheet();
 /* 作業連結 ?hw=作業碼：記下來（首頁會跳出加入作業視窗），網址上的參數拿掉 */
 let HW_PENDING=null,HW_GATE_OK=false;
