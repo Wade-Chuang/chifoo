@@ -286,6 +286,9 @@ footer a{font-weight:700;display:inline-flex;align-items:center;min-height:40px}
 .stk:not(.lock){background:radial-gradient(circle at 50% 35%,#FFF6D6,#FFE29A)}
 @media (hover:hover){.stk:not(.lock):hover{transform:rotate(-4deg) scale(1.06)}}
 .stk img{width:100%;height:100%;object-fit:cover}
+/* 閃亮版貼紙：彩色金邊＋右上角星星 */
+.stk.shn{border-color:#FFC93C;background:linear-gradient(135deg,#FFE9F6,#E3F4FF 40%,#FFF3B8 75%,#E9E1FF);box-shadow:0 0 0 2px #FFC93C,var(--shadow)}.stk.shn::before{content:"✨";position:absolute;right:3px;top:0;z-index:1;font-size:18px}
+img.shn{outline:4px solid #FFC93C;outline-offset:2px;border-radius:24px;background:linear-gradient(135deg,#FFE9F6,#E3F4FF 40%,#FFF3B8 75%,#E9E1FF)}
 .stk.lock{background:repeating-linear-gradient(45deg,var(--paper2) 0 8px,var(--paper) 8px 16px);border-color:var(--line);border-style:dashed}
 .stk.lock img{filter:grayscale(1) brightness(.2);opacity:.15}
 .stk.lock::after{content:"?";position:absolute;font:700 28px var(--f-en);color:var(--muted)}
@@ -943,7 +946,7 @@ footer a.tch{font-weight:700;color:var(--muted)}
 
 <!-- 首屏只載入小型索引（單元清單、題數）＋英文單字表；題庫、數學出題程式、注音表都在要用時才下載（loadJS） -->
 <script>var BANK=[];</script>
-<script src="data/index.js?v=237268ae"></script>
+<script src="data/index.js?v=6706a6b8"></script>
 <script src="data/english_vocab.js?v=70aa1da9"></script>
 <script>
 /* ================= 基本設定 ================= */
@@ -990,7 +993,18 @@ function setLast(o){S.last=Object.assign(o,{t:Date.now()});save()}
 const save=()=>{lsSet(pkeyOf(PR.current),JSON.stringify(S))};
 function streak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);
   for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
-const level=()=>Math.min(LEVELS.length,Math.floor(S.xp/300)+1);
+/* 等級不封頂：前 10 級每級一個稱號，之後到指定等級換稱號，50 級以後每 10 級加一顆 ★ */
+const level=()=>Math.floor((S.xp||0)/300)+1;
+const LV_MORE=[[15,'星空小學者'],[20,'銀河學霸'],[25,'宇宙探險王'],[30,'時光智者'],[40,'智慧之王'],[50,'啟賦傳奇']];
+const lvName=lv=>{if(lv<=LEVELS.length)return LEVELS[lv-1];const m=LV_MORE.filter(x=>lv>=x[0]).pop();return m?m[1]+(lv>=60?' ★'+(lv>=70?Math.floor((lv-50)/10):''):''):LEVELS[LEVELS.length-1]};
+const lvNext=lv=>{for(let n=lv+1;n<=lv+11;n++)if(lvName(n)!==lvName(lv))return`Lv${n} ${lvName(n)}`;return''};
+/* 升級提示：S.lvs＝上次看過的等級（第一次只記下來，不跳提示） */
+function lvCheck(){const lv=level();if(S.lvs==null){S.lvs=lv;return}if(lv<=S.lvs)return;const up=lvName(lv)!==lvName(S.lvs);S.lvs=lv;save();toast(up?`🎉 升到 Lv${lv}！新稱號「${lvName(lv)}」`:`🎉 升到 Lv${lv}！`)}
+/* 抽貼紙：150 張收集完以後，改抽「閃亮版」（S.stks＝已經變閃亮的貼紙）；全部閃亮就改送 2 顆星 */
+function drawStk(){const left=STICKERS.filter(s=>!S.stickers.includes(s.id));if(left.length){const g=pickR(left);S.stickers.push(g.id);return g}
+  S.stks=S.stks||[];const l2=STICKERS.filter(s=>!S.stks.includes(s.id));if(l2.length){const g=pickR(l2);S.stks.push(g.id);return Object.assign({},g,{sh:1})}
+  S.stars+=2;return null}
+const stkNew=g=>g.sh?'得到閃亮貼紙':'得到新貼紙';
 /* ---------- 每日作答紀錄、錯題間隔複習、單元精熟度（都只存在這台裝置） ----------
    S.log＝{'2026-11-22':{n:作答,r:答對,s:{國語:[n,r],…}}}，只留最近 60 天（給家長學習報告用）
    S.wrong 每題多兩個欄位：box＝已經在複習時答對幾次（0～2），due＝下次該複習的日子（日數）；答對 3 次（隔天以上）就「畢業」，S.grad 記畢業題數
@@ -1301,7 +1315,7 @@ function dailySet(){const g=S.grade,picks=[];
   return ensureUnits(picks).then(()=>{const items=[];picks.forEach(u=>{if(!u.src)return;const one=makeSet(u,1)[0];if(one)items.push(one)});return shuffleArr(items).slice(0,10)})}
 
 /* ================= 畫面 ================= */
-function header(){if(typeof achCheck==='function')setTimeout(achCheck,0);const zb=$('#zyBtn');zb.hidden=S.grade>2;zb.classList.toggle('zy-on',zyOn());zb.setAttribute('aria-pressed',zyOn());zb.innerHTML='ㄅ<span class="zl"> 注音 '+(zyOn()?'開':'關')+'</span>';
+function header(){if(typeof achCheck==='function')setTimeout(()=>{lvCheck();achCheck()},0);const zb=$('#zyBtn');zb.hidden=S.grade>2;zb.classList.toggle('zy-on',zyOn());zb.setAttribute('aria-pressed',zyOn());zb.innerHTML='ㄅ<span class="zl"> 注音 '+(zyOn()?'開':'關')+'</span>';
   const K=kid(),wb=$('#whoBtn'),many=PR.list.length>1;   // 只有一位：只顯示小頭像；兩位以上才加上暱稱
   wb.classList.toggle('named',many);document.body.classList.toggle('multi',many);wb.innerHTML=avImg(K.avatar,'av')+(many?`<span class="wn">${esc(K.name)}</span>`:'');
   wb.setAttribute('aria-label',`現在是「${K.name}」在練習，按這裡新增或切換小朋友`);
@@ -1321,7 +1335,7 @@ function viewHome(){
   $('#view').innerHTML=`${evBar()}
   <div class="caps" aria-label="我的進度">
     <div class="cl">
-      <button class="cap lv" data-stat style="--p:${Math.round(into/3)}" aria-label="等級 ${lv}：${LEVELS[lv-1]}，看詳細"><span class="ci" aria-hidden="true"><span>Lv</span></span><b>${lv}</b></button>
+      <button class="cap lv" data-stat style="--p:${Math.round(into/3)}" aria-label="等級 ${lv}：${lvName(lv)}，看詳細"><span class="ci" aria-hidden="true"><span>Lv</span></span><b>${lv}</b></button>
       <button class="cap" data-stat aria-label="連續練習 ${sk} 天，看詳細"><span class="ci" aria-hidden="true">🔥</span><b>${sk}</b></button>
       <button class="cap" data-stat aria-label="星星 ${S.stars} 顆，看詳細"><span class="ci" aria-hidden="true">⭐</span><b>${S.stars}</b></button>
       <button class="cap" data-stat aria-label="貼紙 ${S.stickers.length} 張，看詳細"><span class="ci" aria-hidden="true">🎁</span><b>${S.stickers.length}</b></button>
@@ -2008,7 +2022,7 @@ function wbCard(){const R=S.lastRes,due=dueList().length,ru=recUnit(),nm=kidName
 
 function statSheet(){const lv=level(),into=S.xp%300,sk=streak();
   const bg=openSheet('🏅 我的成就',`<div class="statbox">
-    <div class="lvcard"><div class="ring" style="--p:${Math.round(into/3)}"><small>Lv</small><b>${lv}</b></div><div class="lvtxt"><b>${LEVELS[lv-1]}</b><div class="bar" role="progressbar" aria-label="經驗值" aria-valuenow="${into}" aria-valuemax="300"><i style="width:${into/3}%"></i></div><span>${into} / 300 經驗值${lv<LEVELS.length?'・下一級：'+LEVELS[lv]:''}</span></div></div>
+    <div class="lvcard"><div class="ring" style="--p:${Math.round(into/3)}"><small>Lv</small><b>${lv}</b></div><div class="lvtxt"><b>${lvName(lv)}</b><div class="bar" role="progressbar" aria-label="經驗值" aria-valuenow="${into}" aria-valuemax="300"><i style="width:${into/3}%"></i></div><span>${into} / 300 經驗值・下一個稱號：${lvNext(lv)}</span></div></div>
     <div class="tiles"><div class="tile"><span class="ti" aria-hidden="true">🔥</span><b>${sk}</b><span>連續天數</span></div><div class="tile"><span class="ti" aria-hidden="true">⭐</span><b>${S.stars}</b><span>星星</span></div><a class="tile" href="#/stickers" data-close><span class="ti" aria-hidden="true">🎁</span><b>${S.stickers.length}</b><span>貼紙 / ${STICKERS.length}</span></a></div></div>
     <h4 style="margin:6px 0 0">🏅 徽章 <small class="hint">${(S.ach||[]).length} / ${ACH.length}</small></h4>${achGrid()}
     <p class="hint" style="margin:0">答對題目拿經驗值升級；每天練習，連續天數就會增加。拿到 2 顆星以上可以抽 3D 動物貼紙！完成每天的 3 個任務還能打開寶箱。</p>
@@ -2242,7 +2256,7 @@ function finish(){
     /* 12/09 練到金旗再送一顆蛋；每天第一次練習拿 2 顆星送一顆禮物蛋（這次沒有其他蛋才給） */
     else if(uu&&mv0<3&&mv1>=3){TRw=treDrop(uu);if(TRw&&TRw.t)TRw.gold=1}
     if(uu&&!(TRw&&TRw.t)&&stars>=2&&S.egd!==today()){const w=treDrop(uu);if(w&&w.t){TRw=w;TRw.daily=1;S.egd=today()}}}
-  let got=null;if(stars>=2){const left=STICKERS.filter(s=>!S.stickers.includes(s.id));if(left.length){got=pickR(left);S.stickers.push(got.id)}}
+  let got=null;if(stars>=2)got=drawStk();
   const hwR=Q.meta.hw?hwRecord(Q.meta.hw.c,Q.meta.hw.i,Math.round(r/n*100)):null;
   if(!Q.meta.fromWrong&&!hwR)S.lastRes={id:Q.meta.unit||null,daily:!!Q.meta.daily,stars,t:Date.now()};
   save();header();
@@ -2271,7 +2285,7 @@ function finish(){
     <span class="xp">✨ +${gain} 經驗值${newBest?'・🏅 新紀錄':''}</span>${Q.meta.planet&&mv0<2&&mv1>=2?'<span class="flagup">🚩 插旗成功！</span>':''}${BDw?`<div class="trew"><span class="bi">${badgeSVG(BDw.s,BDw.lv)}</span><b>🏅 ${BDw.s}島拿到${TLV[BDw.lv-1].n}牌！</b><span>${BDw.lv<3?'繼續插旗，可以升級成'+TLV[BDw.lv].n+'牌':'整座島都插滿旗子了！'}</span></div>`:''}${TRw&&TRw.t?`<div class="trew"><span class="ti">${treSVG(TRw.t,TRw.lv,0,TRw.sh||(S.trs||{})[TRw.t.id],1)}</span><b>${TRw.daily?'🎁 今天的禮物蛋・':TRw.gold?'🥇 金旗蛋・':''}${TRw.sh?'✨ 閃亮版！':'🥚'} ${TRw.so?'閃閃發光：':TRw.lv===1?'新夥伴：':TRw.lv===2?'進化了：':'變成傳說：'}${esc(TRw.t.n)}（${SLV[TRw.lv-1]}）</b><span>${esc(TRw.t.f)}</span><div class="btns" style="justify-content:center"><button class="btn" id="egAgain" style="min-height:40px">🥚 再看一次開蛋</button><a class="btn" href="#/planet/bag/t" style="min-height:40px">🎒 看圖鑑</a></div></div>`:''}${mv1>mv0&&mv1>=2?`<span class="mlup">${MLV[mv1].ic} 這個單元升級成「${MLV[mv1].n}」了！</span>${mv1===2?`<span class="hint" style="margin:0">${S.best[Q.meta.unit]===3?'隔天再來拿 2 顆星以上':'拿到 3 顆星、隔天再來練一次'}就會變金旗，還會再送一顆蛋 🥚</span>`:''}`:Q.meta.unit&&mv1===2&&S.best[Q.meta.unit]===3?'<span class="hint" style="margin:0">隔一天以後再來拿 2 顆星以上，就會變成「🏆 精熟」插金旗，還會再送一顆蛋 🥚</span>':''}<span class="hint" style="margin:0">記在 ${whoTag()} 的紀錄裡</span>
     ${hwR?`<a class="btn primary" href="${Q.meta.back}">📝 作業進度 ${hwR.st.done} / ${hwR.st.tot}${hwR.st.all?'・看完成碼':'・做下一項'} →</a>`:''}
     ${NX?`<div class="nextbox"><b class="nt">👉 下一步</b><p>${(s=>zyOn()?Z(s):esc(s))(NX.p)}</p>${NX.h?`<a class="btn primary" href="${NX.h}">${esc(NX.b)}</a>`:`<button class="btn primary" id="nx1">${esc(NX.b)}</button>`}</div>`:''}
-    ${got?`<div class="reward"><b>🎁 得到新貼紙！</b><img src="${stkSrc(got.id)}" alt=""><span>${esc(got.name)}・${esc(got.zh)}</span></div>`:stars<2?'<span class="hint">拿到 2 顆星以上就能抽一張新貼紙喔！</span>':''}
+    ${got?`<div class="reward"><b>🎁 ${stkNew(got)}！</b><img${got.sh?' class="shn"':''} src="${stkSrc(got.id)}" alt=""><span>${esc(got.name)}・${esc(got.zh)}</span></div>`:stars<2?'<span class="hint">拿到 2 顆星以上就能抽一張新貼紙喔！</span>':''}
     <div class="btns">${NX&&NX.id==='again'?'':`<button class="btn" id="again">${hwR?'再練一次':'🔁 再練一次'}</button>`}${Q.wrongNow.length&&!(NX&&NX.id==='review')?`<button class="btn" id="review">看這次的錯題（${Q.wrongNow.length}）</button>`:''}${cu&&!(NX&&NX.h&&NX.h.startsWith('#/s/'))?`<a class="btn" href="#/s/${encodeURIComponent(cu.s)}">📘 ${cu.s}單元</a>`:''}</div>
   </section>`;
   if(TRw&&TRw.t){setTimeout(()=>openEgg(TRw),RM()?0:700);const ea=$('#egAgain');if(ea)ea.onclick=()=>openEgg(TRw)}else if(stars===3)confetti();
@@ -2337,9 +2351,9 @@ function dqSheet(){const Q0=dqToday(),done=dqDone();if(done&&!Q0.got)return dqOp
     <div class="btns" style="justify-content:stretch"><button class="btn primary" data-close id="dqGo" style="flex:1">🎯 去每日挑戰</button><button class="btn" data-close style="flex:1">好</button></div>`);
   const g=document.getElementById('dqGo');if(g)g.onclick=()=>{location.hash='#/daily'};return bg}
 function dqOpen(){const Q0=dqToday();if(Q0.got||!dqDone())return;Q0.got=true;S.stars+=3;S.dqn=(S.dqn||0)+1;
-  let got=null;const left=STICKERS.filter(s=>!S.stickers.includes(s.id));if(left.length){got=pickR(left);S.stickers.push(got.id)}
+  const got=drawStk();
   save();header();confetti();achCheck();
-  openSheet('🎁 今日寶箱',`<div class="evgot"><b style="font-size:20px">⭐ +3 顆星</b>${got?`<img src="${stkSrc(got.id)}" alt="" style="width:120px;height:120px;object-fit:contain"><b>得到新貼紙：${esc(got.name)}・${esc(got.zh)}</b>`:''}<span class="hint" style="margin:0">總共打開了 ${S.dqn} 個寶箱。明天還有新的任務喔！</span></div>
+  openSheet('🎁 今日寶箱',`<div class="evgot"><b style="font-size:20px">⭐ +3 顆星</b>${got?`<img src="${stkSrc(got.id)}" alt="" style="width:120px;height:120px;object-fit:contain"><b>${stkNew(got)}：${esc(got.name)}・${esc(got.zh)}</b>`:''}<span class="hint" style="margin:0">總共打開了 ${S.dqn} 個寶箱。明天還有新的任務喔！</span></div>
     <div class="btns" style="justify-content:stretch"><button class="btn primary" data-close style="flex:1">好耶！</button></div>`);viewHome()}
 
 /* 成就徽章：達成就永久保留 */
@@ -2353,9 +2367,10 @@ const ACH=[
   {id:'m20',ic:'🎓',t:'精熟 20 個單元',ok:()=>achMastered()>=20},
   {id:'g1',ic:'🎓',t:'第一題錯題畢業',ok:()=>(S.grad||0)>=1},{id:'g20',ic:'🎓',t:'20 題錯題畢業',ok:()=>(S.grad||0)>=20},
   {id:'dq1',ic:'🎁',t:'打開第一個今日寶箱',ok:()=>(S.dqn||0)>=1},{id:'dq10',ic:'🎁',t:'打開 10 個今日寶箱',ok:()=>(S.dqn||0)>=10},
+  {id:'lv20',ic:'🌌',t:'升到 20 級',ok:()=>level()>=20},{id:'lv50',ic:'🪐',t:'升到 50 級',ok:()=>level()>=50},
   {id:'diag',ic:'🩺',t:'完成數學程度診斷',ok:()=>!!S.diag},
   {id:'stk10',ic:'🐼',t:'收集 10 張貼紙',ok:()=>S.stickers.length>=10},{id:'stk40',ic:'🦁',t:'收集 40 張貼紙',ok:()=>S.stickers.length>=40},
-  {id:'stk90',ic:'🐉',t:'收集全部 90 張貼紙',ok:()=>S.stickers.length>=Math.min(90,STICKERS.length)},
+  {id:'stk90',ic:'🐉',t:'收集 90 張貼紙',ok:()=>S.stickers.length>=90},{id:'stk150',ic:'🌈',t:'收集全部 '+STICKERS.length+' 張貼紙',ok:()=>S.stickers.length>=STICKERS.length},{id:'shn10',ic:'✨',t:'10 張貼紙變閃亮',ok:()=>(S.stks||[]).length>=10},
   {id:'top1',ic:'🌀',t:'陀螺第一次獲勝',ok:()=>!!(S.top&&S.top.wins&&(S.top.wins.easy+S.top.wins.pro+S.top.wins.champ)>0)},
   {id:'champ',ic:'👑',t:'打倒陀螺冠軍',ok:()=>!!(S.top&&S.top.wins&&S.top.wins.champ>0)},
   {id:'tw10',ic:'🗼',t:'挑戰塔爬到 10 層',ok:()=>!!(S.top&&S.top.tw>=10)},{id:'tw50',ic:'🦄',t:'挑戰塔爬到 50 層',ok:()=>!!(S.top&&S.top.tw>=50)}];
@@ -2498,8 +2513,8 @@ function viewReport(){
 function viewStickers(){
   $('#view').innerHTML=`<a class="back" href="#/">← 回首頁</a>
   <section class="phead" style="--g:linear-gradient(135deg,#FFB5D5,#CF3F86)"><span class="ic" aria-hidden="true">🎁</span><div><h1>貼紙收集冊 ${whoTag()}</h1><span class="meta">練習拿到 2 顆星以上就能抽一張・點貼紙聽英文</span></div><div class="num"><b>${S.stickers.length}</b><span>/ ${STICKERS.length} 張</span></div><div class="bar" aria-hidden="true"><i style="width:${S.stickers.length/STICKERS.length*100}%"></i></div></section>
-  ${evStkSection()}<h3 class="evhead">🐾 3D 動物貼紙 <small>${S.stickers.length} / ${STICKERS.length} 張</small></h3>
-  <div class="stickers" style="margin-top:8px">${STICKERS.map(s=>{const has=S.stickers.includes(s.id);return`<button class="stk${has?'':' lock'}" data-w="${has?esc(s.name):''}" aria-label="${has?esc(s.name+' '+s.zh):'還沒收集到'}"><img src="${stkSrc(s.id)}" alt="" loading="lazy"></button>`}).join('')}</div>`;
+  ${evStkSection()}<h3 class="evhead">🐾 3D 動物貼紙 <small>${S.stickers.length} / ${STICKERS.length} 張${S.stickers.length>=STICKERS.length?`・✨ 閃亮版 ${(S.stks||[]).length} / ${STICKERS.length}`:''}</small></h3>${S.stickers.length>=STICKERS.length?'<p class="hint" style="margin:4px 0 0">🏆 全部收集完成！接下來抽到的貼紙會變成「閃亮版」✨</p>':''}
+  <div class="stickers" style="margin-top:8px">${STICKERS.map(s=>{const has=S.stickers.includes(s.id);const sh=(S.stks||[]).includes(s.id);return`<button class="stk${has?'':' lock'}${sh?' shn':''}" data-w="${has?esc(s.name):''}" aria-label="${has?esc(s.name+' '+s.zh)+(sh?'，閃亮版':''):'還沒收集到'}"><img src="${stkSrc(s.id)}" alt="" loading="lazy"></button>`}).join('')}</div>`;
   document.querySelectorAll('.stk').forEach(b=>b.onclick=()=>{if(b.dataset.w)speak(b.dataset.w)});
 }
 
@@ -2591,7 +2606,7 @@ function advFinish(){dqHit('game',1);
   const rec=advRec(A.key),old=rec.b[A.id]||0;if(stars>old)rec.b[A.id]=stars;
   const gain=r*10+stars*20+(win&&A.boss?50:0);S.xp+=gain;S.stars+=stars;
   if(!S.days.includes(today()))S.days.push(today());S.days=S.days.slice(-60);
-  let got=null;if(win&&A.boss){const left=STICKERS.filter(x=>!S.stickers.includes(x.id));if(left.length){got=pickR(left);S.stickers.push(got.id)}}
+  let got=null;if(win&&A.boss)got=drawStk();
   if(win&&A.boss&&T.evBoss)evProgress('boss',1);
   save();header();
   const allDone=win&&A.last;
@@ -2609,7 +2624,7 @@ function advFinish(){dqHit('game',1);
     <b class="${zyOn()?'zyon':''}" style="line-height:2.1">${Zs(msg)}</b>
     <span class="hint">答對 ${r} / ${n} 題・剩下 ${Q.hearts} 顆愛心${A.boss?'・魔王血量 '+Q.hp:''}・獲得 ${gain} 經驗值${stars>old&&old?'・刷新最佳紀錄':''}</span><span class="hint" style="margin:0">記在 ${whoTag()} 的紀錄裡</span>
     ${win&&A.boss?`<div class="reward"><div class="badge" aria-hidden="true">${T.badge}</div><b>🏅 得到「${T.name}」徽章！</b></div>`:''}
-    ${got?`<div class="reward"><b>🎁 得到新貼紙！</b><img src="${stkSrc(got.id)}" alt=""><span>${esc(got.name)}・${esc(got.zh)}</span></div>`:''}
+    ${got?`<div class="reward"><b>🎁 ${stkNew(got)}！</b><img${got.sh?' class="shn"':''} src="${stkSrc(got.id)}" alt=""><span>${esc(got.name)}・${esc(got.zh)}</span></div>`:''}
     <div class="btns">${nextOk?`<button class="btn primary" id="advNext">下一關 →</button>`:''}<button class="btn${nextOk?'':' primary'}" id="again">${win?'再玩一次':'再試一次'}</button>${Q.wrongNow.length?`<button class="btn" id="review">看這次的錯題（${Q.wrongNow.length}）</button>`:''}<a class="btn" href="${Q.meta.back}">回地圖</a></div>
   </section>`;
   if(win&&(A.boss||stars===3))confetti();
@@ -3375,7 +3390,7 @@ function topResult(st){
   if(st.lres&&st.lres.perfect)R.ach.perfect++;if(win&&end.hz)R.ach.hazard++;
   const stars=win?tw?(O.kind?3:1):{easy:1,pro:2,champ:3}[k]:0,gain=ctx.right*5+(win?20+stars*20:10);S.stars+=stars;S.xp+=gain;
   if(!S.days.includes(today()))S.days.push(today());S.days=S.days.slice(-60);
-  let got=null;if(win&&(k==='champ'||O.kind==='lord')){const left=STICKERS.filter(x=>!S.stickers.includes(x.id));if(left.length){got=pickR(left);S.stickers.push(got.id)}}
+  let got=null;if(win&&(k==='champ'||O.kind==='lord'))got=drawStk();
   // 打倒高手／冠軍：固定送零件
   let gw=null,gwStar=false;if(first&&(k==='pro'||k==='champ')){const id=k==='pro'?'magnet':'spike';if(!R.wpn.includes(id)){R.wpn.push(id);gw=wById(id)}else{S.stars+=3;gwStar=true}}
   const fresh=topUnlockCheck();
@@ -3411,7 +3426,7 @@ function topResult(st){
     ${newL.map(l=>`<div class="reward"><b>🎯 解鎖新發射器：${l.name}</b><span>${l.desc}</span></div>`).join('')}
     ${newOpp?`<div class="reward"><b>${newOpp[1].ic} 新對手出現：${newOpp[1].name}「${newOpp[1].who}」</b></div>`:''}
     ${twNew?`<div class="reward"><b>🗼 無盡挑戰塔開門了！</b><span>一層一層往上爬，每 10 層的塔主都有寶物。回陀螺大廳就看得到。</span></div>`:''}
-    ${got?`<div class="reward"><b>🎁 打倒${tw?'塔主':'冠軍'}，得到新貼紙！</b><img src="${stkSrc(got.id)}" alt=""><span>${esc(got.name)}・${esc(got.zh)}</span></div>`:''}
+    ${got?`<div class="reward"><b>🎁 打倒${tw?'塔主':'冠軍'}，${stkNew(got)}！</b><img${got.sh?' class="shn"':''} src="${stkSrc(got.id)}" alt=""><span>${esc(got.name)}・${esc(got.zh)}</span></div>`:''}
     <div class="btns"><button class="btn primary" id="tAgain">⚡ ${win?tw?`充能，挑戰第 ${tw+1} 層`:'再充能挑戰':'再充能一次'}</button>${ctx.wrong.length?`<button class="btn" id="review">看錯題（${ctx.wrong.length}）</button>`:''}<a class="btn" href="#/top">換陀螺／零件／擂台</a></div>
   </section>`;
   zyDom($('#view'));paintThumb($('#tBig'),me,0,st.mw?st.mw.id:null,st.ma?st.ma.id:null);document.querySelectorAll('.tnew').forEach(cv=>paintThumb(cv,topById(cv.dataset.t)));
@@ -3552,8 +3567,7 @@ function toolApi(t,run,hw){
       return{stars:st,xp,capped:st<want||xp<wantX}},
     drawSticker(){if(run.dead)return null;const R=toolRec(t.id);
       if(R.dk>=TOOL_MAX.dayStk){toast('今天這個小工具的貼紙抽完了，明天再來喔！');return null}
-      const left=STICKERS.filter(s=>!S.stickers.includes(s.id));if(!left.length)return null;
-      const got=pickR(left);S.stickers.push(got.id);R.dk++;save();header();toast('🎁 得到新貼紙：'+got.name+'・'+got.zh);
+      const got=drawStk();R.dk++;save();header();if(!got){toast('🎁 貼紙全部閃亮了！改送 2 顆星');return null}toast('🎁 '+stkNew(got)+'：'+got.name+'・'+got.zh);
       return{id:got.id,name:got.name,zh:got.zh,img:stkSrc(got.id)}},
     store(key){const d=(toolRec(t.id).data)||{};return d[key]===undefined?null:JSON.parse(JSON.stringify(d[key]))},
     storeSet(key,value){const R=toolRec(t.id),d=Object.assign({},R.data||{});
