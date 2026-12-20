@@ -802,7 +802,27 @@ body.ev-on .wrap{position:relative;z-index:1}
 body.ev-halloween{background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,#7A3FB0 12%,transparent) 1px,transparent 1.5px),linear-gradient(180deg,color-mix(in srgb,#B98AE0 32%,var(--bg)),var(--bg) 360px)}
 body.ev-halloween .bnav a[aria-current="page"]{background:color-mix(in srgb,#F2711C 22%,var(--paper));box-shadow:inset 0 -3px 0 #F2711C}
 body.ev-halloween .logo{background:linear-gradient(135deg,#FFB35C,#F2711C);box-shadow:0 3px 0 #9A3F06,var(--sh-1)}
-.evtasks{display:grid;gap:10px}
+/* ===== 聖誕節裝飾（只有活動期間 body.ev-xmas 才有，12/26 過後自動恢復） ===== */
+body.ev-xmas{background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,#1E6FA8 10%,transparent) 1px,transparent 1.5px),linear-gradient(180deg,color-mix(in srgb,#8CC6EE 42%,var(--bg)),color-mix(in srgb,#DDF0FB 60%,var(--bg)) 420px)}
+body.ev-xmas .wrap{padding-top:34px}
+.xlights{position:absolute;left:0;right:0;top:0;height:34px;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' width='120' height='30' %3E%3Cpath d='M0 4Q30 18 60 4Q90 18 120 4' fill='none' stroke='%232C6B47' stroke-width='2.5'/%3E%3Cg transform='translate(15 9)'%3E%3Crect x='-3' y='-2' width='6' height='5' rx='1' fill='%232C6B47'/%3E%3Cpath d='M0 3c5 0 6 5 4 9c-1 3-3 5-4 5s-3-2-4-5c-2-4-1-9 4-9z' fill='%23E5483B'/%3E%3Cellipse cx='-1.6' cy='7' rx='1.2' ry='2.4' fill='%23fff' opacity='.7'/%3E%3C/g%3E%3Cg transform='translate(45 9)'%3E%3Crect x='-3' y='-2' width='6' height='5' rx='1' fill='%232C6B47'/%3E%3Cpath d='M0 3c5 0 6 5 4 9c-1 3-3 5-4 5s-3-2-4-5c-2-4-1-9 4-9z' fill='%23FFC22E'/%3E%3Cellipse cx='-1.6' cy='7' rx='1.2' ry='2.4' fill='%23fff' opacity='.7'/%3E%3C/g%3E%3Cg transform='translate(75 9)'%3E%3Crect x='-3' y='-2' width='6' height='5' rx='1' fill='%232C6B47'/%3E%3Cpath d='M0 3c5 0 6 5 4 9c-1 3-3 5-4 5s-3-2-4-5c-2-4-1-9 4-9z' fill='%232FA866'/%3E%3Cellipse cx='-1.6' cy='7' rx='1.2' ry='2.4' fill='%23fff' opacity='.7'/%3E%3C/g%3E%3Cg transform='translate(105 9)'%3E%3Crect x='-3' y='-2' width='6' height='5' rx='1' fill='%232C6B47'/%3E%3Cpath d='M0 3c5 0 6 5 4 9c-1 3-3 5-4 5s-3-2-4-5c-2-4-1-9 4-9z' fill='%233D9BE9'/%3E%3Cellipse cx='-1.6' cy='7' rx='1.2' ry='2.4' fill='%23fff' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 30px repeat-x}
+.xlights::before,.xlights::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34' width='120' height='34' %3E%3Ccircle cx='15' cy='18' r='11' fill='%23E5483B' opacity='.38'/%3E%3Ccircle cx='75' cy='18' r='11' fill='%232FA866' opacity='.38'/%3E%3C/svg%3E") 0 0/120px 34px repeat-x;animation:xblink 2.4s ease-in-out infinite}
+.xlights::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 34' width='120' height='34' %3E%3Ccircle cx='45' cy='18' r='11' fill='%23FFC22E' opacity='.38'/%3E%3Ccircle cx='105' cy='18' r='11' fill='%233D9BE9' opacity='.38'/%3E%3C/svg%3E");animation-delay:-1.2s}
+@keyframes xblink{0%,100%{opacity:.15}50%{opacity:1}}
+body.inplay .xlights{display:none}body.ev-xmas.inplay .wrap{padding-top:12px}
+body.ev-xmas .logo{position:relative;background:linear-gradient(135deg,#FFF3D6,#FFD56B);box-shadow:0 3px 0 #B23A2C,var(--sh-1)}
+body.ev-xmas .logo::after{content:"";position:absolute;left:-9px;top:-19px;width:42px;height:32px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 36' width='48' height='36' %3E%3Cpath d='M6 27C10 10 24 2 38 8c5 3 6 9 5 15l-5-3c0-3-2-4-4-4c2 4 3 8 3 11z' fill='%23D9362B'/%3E%3Cpath d='M24 6c6 2 9 8 10 12' fill='none' stroke='%23A8231B' stroke-width='1.5' opacity='.5'/%3E%3Crect x='2' y='24' width='38' height='10' rx='5' fill='%23fff' stroke='%23D5E3EC' stroke-width='1'/%3E%3Ccircle cx='42' cy='24' r='5.5' fill='%23fff' stroke='%23D5E3EC' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-12deg);pointer-events:none}
+body.ev-xmas .bnav a[aria-current="page"]{background:color-mix(in srgb,#2FA866 20%,var(--paper));box-shadow:inset 0 -3px 0 #D9483B}
+body.ev-xmas .bnav::before{content:"";position:absolute;left:14px;right:14px;top:-12px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20' width='160' height='20' %3E%3Cpath d='M0 20V9C10 2 22 3 32 7C44 0 60 1 70 8C84 2 98 3 108 8C122 1 136 2 146 7C152 5 156 6 160 9V20z' fill='%23fff'/%3E%3Cpath d='M0 9C10 2 22 3 32 7C44 0 60 1 70 8C84 2 98 3 108 8C122 1 136 2 146 7C152 5 156 6 160 9' fill='none' stroke='%23CFE2EE' stroke-width='1.5'/%3E%3C/svg%3E") 0 0/160px 20px repeat-x;pointer-events:none;border-radius:8px}
+body.ev-xmas .bnav a{z-index:1}
+body.ev-xmas footer{border-top:0;padding-top:140px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 130' width='360' height='130' %3E%3Cg transform='translate(34 97) scale(0.75)'%3E%3Crect x='-4' y='-8' width='8' height='10' fill='%238A5A34'/%3E%3Cpath d='M0-74L22-44H12L30-24H18L36-6H-36L-18-24H-30L-12-44H-22z' fill='%234CA676'/%3E%3Cpath d='M0-74L10-60Q0-54-10-60zM-14-44L-8-38Q4-34 14-42L12-44zM-22-24Q-2-14 22-24L18-26H-18z' fill='%23fff' opacity='.9'/%3E%3C/g%3E%3Cg transform='translate(122 96) scale(0.6)'%3E%3Crect x='-4' y='-8' width='8' height='10' fill='%238A5A34'/%3E%3Cpath d='M0-74L22-44H12L30-24H18L36-6H-36L-18-24H-30L-12-44H-22z' fill='%234CA676'/%3E%3Cpath d='M0-74L10-60Q0-54-10-60zM-14-44L-8-38Q4-34 14-42L12-44zM-22-24Q-2-14 22-24L18-26H-18z' fill='%23fff' opacity='.9'/%3E%3C/g%3E%3Cg transform='translate(318 98) scale(0.8)'%3E%3Crect x='-4' y='-8' width='8' height='10' fill='%238A5A34'/%3E%3Cpath d='M0-74L22-44H12L30-24H18L36-6H-36L-18-24H-30L-12-44H-22z' fill='%234CA676'/%3E%3Cpath d='M0-74L10-60Q0-54-10-60zM-14-44L-8-38Q4-34 14-42L12-44zM-22-24Q-2-14 22-24L18-26H-18z' fill='%23fff' opacity='.9'/%3E%3C/g%3E%3Cpath d='M2 110Q6 92 62 91T180 94T300 91Q354 92 358 110Q300 128 180 128T2 110z' fill='%23fff' stroke='%23CFE2EE' stroke-width='1.2'/%3E%3Cg transform='translate(62 102)'%3E%3Crect x='-26' y='-34' width='52' height='36' fill='%23C9744A'/%3E%3Cpath d='M-34-32L0-62L34-32z' fill='%238E3B2A'/%3E%3Cpath d='M-36-31L0-64L36-31Q30-25 24-31Q16-25 10-32Q2-26-6-32Q-14-25-20-31Q-28-25-36-31z' fill='%23fff' stroke='%23CFE2EE'/%3E%3Crect x='-18' y='-22' width='13' height='12' rx='1' fill='%23FFE08A'/%3E%3Crect x='4' y='-22' width='13' height='24' rx='1' fill='%237A3A24'/%3E%3Ccircle cx='10' cy='-14' r='4' fill='none' stroke='%232FA866' stroke-width='2'/%3E%3C/g%3E%3Cg%3E%3Cg transform='translate(176 106) scale(1.05)'%3E%3Crect x='-4' y='-8' width='8' height='10' fill='%238A5A34'/%3E%3Cpath d='M0-74L22-44H12L30-24H18L36-6H-36L-18-24H-30L-12-44H-22z' fill='%232A8A57'/%3E%3Cpath d='M0-74L10-60Q0-54-10-60zM-14-44L-8-38Q4-34 14-42L12-44zM-22-24Q-2-14 22-24L18-26H-18z' fill='%23fff' opacity='.9'/%3E%3C/g%3E%3Cg transform='translate(176 106) scale(1.05)'%3E%3Cg%3E%3Ccircle cx='-9' cy='-30' r='3' fill='%23E5483B'/%3E%3Ccircle cx='8' cy='-34' r='3' fill='%23FFC22E'/%3E%3Ccircle cx='-16' cy='-12' r='3' fill='%233D9BE9'/%3E%3Ccircle cx='14' cy='-12' r='3' fill='%23E5483B'/%3E%3Ccircle cx='0' cy='-18' r='3' fill='%23FFC22E'/%3E%3Cpath d='M0-84l3 7 7 .6-5.4 4.8 1.7 7.2L0-68l-6.3 3.6 1.7-7.2-5.4-4.8 7-.6z' fill='%23FFC22E' stroke='%23D99A00'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(250 104)'%3E%3Ccircle cy='-16' r='20' fill='%23fff' stroke='%23CFE2EE' stroke-width='1.5'/%3E%3Ccircle cy='-44' r='14' fill='%23fff' stroke='%23CFE2EE' stroke-width='1.5'/%3E%3Ccircle cx='-5' cy='-47' r='2' fill='%2316324A'/%3E%3Ccircle cx='5' cy='-47' r='2' fill='%2316324A'/%3E%3Cpath d='M0-43l13 3-13 2z' fill='%23F28A2E'/%3E%3Cpath d='M-13-34Q0-27 13-34L13-29Q0-22-13-29z' fill='%23E5483B'/%3E%3Cpath d='M7-29l5 13-6 1-4-12z' fill='%23C7362B'/%3E%3Crect x='-15' y='-59' width='30' height='4' rx='2' fill='%2316324A'/%3E%3Crect x='-10' y='-74' width='20' height='16' rx='2' fill='%2316324A'/%3E%3Crect x='-10' y='-63' width='20' height='4' fill='%23E5483B'/%3E%3Ccircle cy='-18' r='2' fill='%2316324A'/%3E%3Ccircle cy='-9' r='2' fill='%2316324A'/%3E%3C/g%3E%3Cg transform='translate(206 106)'%3E%3Crect x='-10' y='-16' width='20' height='16' rx='2' fill='%233D9BE9'/%3E%3Cpath d='M-2-16h4V0h-4z' fill='%23FFC22E'/%3E%3Cpath d='M0-16q-9-8-9-2q0 3 9 2q9 1 9-2q0-6-9 2z' fill='%23FFC22E'/%3E%3C/g%3E%3Cg transform='translate(142 106)'%3E%3Crect x='-10' y='-16' width='20' height='16' rx='2' fill='%23E5483B'/%3E%3Cpath d='M-2-16h4V0h-4z' fill='%23fff'/%3E%3Cpath d='M0-16q-9-8-9-2q0 3 9 2q9 1 9-2q0-6-9 2z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E") center top/360px 130px no-repeat}
+.evdeco .sf{position:absolute;top:-24px;width:var(--w);height:var(--w);font-size:0;border-radius:50%;opacity:.8;background:#fff;box-shadow:0 0 0 1px rgba(90,150,195,.3),0 1px 3px rgba(60,120,170,.35);animation:xfall var(--d) linear var(--dl) infinite}
+.evdeco .sf:nth-child(n){animation:xfall var(--d) linear var(--dl) infinite}
+@keyframes xfall{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(14px,27vh,0)}50%{transform:translate3d(-8px,54vh,0)}75%{transform:translate3d(12px,81vh,0)}100%{transform:translate3d(0,108vh,0)}}
+body.home.ev-xmas .evdeco{z-index:2}
+@media (prefers-reduced-motion:reduce){.evdeco .sf{display:none}}
+@media print{.xlights,.evdeco{display:none!important}body.ev-xmas .wrap{padding-top:0}}
+.evtasks{display:grid;gap:10px}.evtopc{width:64px;height:64px;flex:none}.evtopc.lock{opacity:.75}.evtask.evtop{border:3px solid #FFC93C}.evtask.evtop small b{font-size:12px}
 .evtask{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:10px 12px}
 .evtask>div{flex:1;min-width:0;display:grid;gap:4px}
 .evtask b{font-size:15px}.evtask small{font-size:12px;font-weight:700;color:var(--muted)}
@@ -946,7 +966,7 @@ footer a.tch{font-weight:700;color:var(--muted)}
 
 <!-- 首屏只載入小型索引（單元清單、題數）＋英文單字表；題庫、數學出題程式、注音表都在要用時才下載（loadJS） -->
 <script>var BANK=[];</script>
-<script src="data/index.js?v=6706a6b8"></script>
+<script src="data/index.js?v=1257a5cb"></script>
 <script src="data/english_vocab.js?v=70aa1da9"></script>
 <script>
 /* ================= 基本設定 ================= */
@@ -1322,7 +1342,7 @@ function header(){if(typeof achCheck==='function')setTimeout(()=>{lvCheck();achC
   ensureZy();
   $('#stStreak').textContent=streak();$('#stStars').textContent=S.stars;$('#stStk').textContent=S.stickers.length;$('#stStkAll').textContent=STICKERS.length;$('#muteBtn').textContent=S.mute?'🔇':'🔊'}
 function tintVars(s){const k=SUBJ[s]?SUBJ[s].k:'en';return`--tint:var(--t-${k});--col:var(--c-${k});--grad:var(--g-${k})`}
-function greet(){const h=new Date().getHours();return h<5?'夜深了，早點休息喔 🌙':h<11?'早安！☀️':h<14?'午安！🍱':h<18?'午安！放學了嗎？🎒':'晚安！今天辛苦了 🌟'}
+function greet(){const h=new Date().getHours(),E=evNow();return h<5?'夜深了，早點休息喔 🌙':E&&E.id==='xmas'?'聖誕快樂！🎅':h<11?'早安！☀️':h<14?'午安！🍱':h<18?'午安！放學了嗎？🎒':'晚安！今天辛苦了 🌟'}
 function starStr(n){return'<span class="stars">'+'★'.repeat(n)+'<span class="off">'+'★'.repeat(3-n)+'</span></span>'}
 
 function viewHome(){
@@ -2649,7 +2669,9 @@ const TOPS=[
   {id:'mantis',name:'翠刃螳',ic:'🦗',atk:9,def:4,sta:6,col:['#E2FF9E','#6DBB1A','#2C5A0B'],pat:'blade',sp:'翠刃連斬',desc:'攻擊超高，一碰就痛',need:{tw:20}},
   {id:'rhino',name:'熔岩犀',ic:'🦏',atk:8,def:8,sta:4,col:['#FFC46B','#C43D14','#4A1208'],pat:'gear',sp:'熔岩衝鋒',desc:'又硬又猛，速戰速決',need:{tw:30}},
   {id:'fox',name:'極光狐',ic:'🦊',atk:6,def:6,sta:9,col:['#FFD3F4','#D04FB8','#5A1C6E'],pat:'aurora',sp:'極光幻舞',desc:'轉最久，越打越亮',need:{tw:40}},
-  {id:'qilin',name:'天星麒麟',ic:'🦄',atk:8,def:8,sta:8,col:['#FFF6C9','#E8B21E','#7A4B00'],pat:'sun',sp:'天星降臨',desc:'塔頂的寶物，樣樣都強',need:{tw:50}}];
+  {id:'qilin',name:'天星麒麟',ic:'🦄',atk:8,def:8,sta:8,col:['#FFF6C9','#E8B21E','#7A4B00'],pat:'sun',sp:'天星降臨',desc:'塔頂的寶物，樣樣都強',need:{tw:50}},
+  /* 節日限定：活動期間答對 EVENTS.top.n 題才拿得到，拿到就永久保留 */
+  {id:'deer',name:'雪鈴鹿',ic:'🦌',atk:7,def:6,sta:7,col:['#FFFFFF','#D9483B','#0D5A32'],pat:'snow',sp:'聖誕飛雪',desc:'聖誕限定，出招會下雪',need:{ev:'xmas'}}];
 const TOPP={
   easy:{name:'新手',who:'阿星',ic:'🙂',top:'cat',w:null,mul:{spin:1.05,sta:1,atk:.8,def:.9},dash:.3,noise:.9,sp:0,avoid:.4,perf:.1,need:null},
   pro:{name:'高手',who:'小雷',ic:'😎',top:'tiger',w:'saw',mul:1,dash:.55,noise:.4,sp:1,avoid:.9,perf:.35,need:'easy'},
@@ -2717,7 +2739,7 @@ function topUnlockCheck(){const R=topRec(),fresh=[];
     if((t.need.stars&&S.stars>=t.need.stars)||(t.need.beat&&R.wins[t.need.beat]>0)||(t.need.tw&&(R.tw||0)>=t.need.tw)){R.unlocked.push(t.id);fresh.push(t)}});
   return fresh}
 const needOk=n=>!n||(n.beat&&topRec().wins[n.beat]>0)||(n.wins&&winsAll()>=n.wins)||(n.stars&&S.stars>=n.stars);
-const needTxt=x=>{const n=x.need;return n.tw?`挑戰塔第 ${n.tw} 層塔主的寶物`:n.stars?`累積 ${n.stars} 顆星解鎖`:n.beat?`打倒${TOPP[n.beat].name}解鎖`:n.wins?`勝場 ${n.wins} 場解鎖`:n.price?`用 ⭐${n.price} 兌換`:''};
+const needTxt=x=>{const n=x.need;return n.ev?evTopTxt(n.ev):n.tw?`挑戰塔第 ${n.tw} 層塔主的寶物`:n.stars?`累積 ${n.stars} 顆星解鎖`:n.beat?`打倒${TOPP[n.beat].name}解鎖`:n.wins?`勝場 ${n.wins} 場解鎖`:n.price?`用 ⭐${n.price} 兌換`:''};
 const oppOpen=k=>{if(k==='tower')return twOpen();if(!TOPP[k])return false;const n=TOPP[k].need;return !n||topRec().wins[n]>0};
 const arenaOpen=a=>needOk(a.need);
 const lchOpen=l=>!l.need||(l.need.price?topRec().lch.includes(l.id):needOk(l.need));
@@ -2773,6 +2795,9 @@ function drawTop(c,x,y,r,t,ang,o={}){const eq=o.w||o.a;
   else if(P==='blade')rep(5,()=>{c.beginPath();c.moveTo(r*.2,-r*.04);c.quadraticCurveTo(r*.58,-r*.36,r*.85,-r*.3);c.quadraticCurveTo(r*.56,-r*.1,r*.26,r*.12);c.closePath();c.fill();c.stroke()});
   else if(P==='gear'){rep(8,()=>{c.beginPath();c.moveTo(r*.46,-r*.1);c.lineTo(r*.8,-r*.15);c.lineTo(r*.8,r*.15);c.lineTo(r*.46,r*.1);c.closePath();c.fill();c.stroke()});c.beginPath();c.arc(0,0,r*.5,0,7);c.fill();c.stroke()}
   else if(P==='aurora')rep(3,()=>{for(let k=0;k<3;k++){c.beginPath();c.arc(0,0,r*(.4+k*.19),k*.35,k*.35+1.25);c.lineWidth=r*.12;c.strokeStyle=k%2?'#FFFFFF':c1;c.lineCap='round';c.stroke()}});
+  else if(P==='snow'){c.lineCap='round';const arm=()=>{c.beginPath();c.moveTo(r*.2,0);c.lineTo(r*.78,0);c.moveTo(r*.46,0);c.lineTo(r*.62,-r*.2);c.moveTo(r*.46,0);c.lineTo(r*.62,r*.2);c.stroke()};
+    rep(6,()=>{c.lineWidth=r*.15;c.strokeStyle=c3;arm();c.lineWidth=r*.085;c.strokeStyle=c1;arm()});
+    rep(6,()=>{c.rotate(Math.PI/6);c.beginPath();c.arc(r*.66,0,r*.09,0,7);c.fillStyle='#FFC93C';c.fill();c.lineWidth=Math.max(.6,r*.03);c.strokeStyle='#7A4B00';c.stroke()})}
   else if(P==='sun'){rep(8,()=>{c.beginPath();c.moveTo(r*.4,-r*.13);c.lineTo(r*.84,0);c.lineTo(r*.4,r*.13);c.closePath();c.fill();c.stroke()});c.beginPath();for(let k=0;k<8;k++){const a=k/8*Math.PI*2,rr=k%2?r*.2:r*.46;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}c.closePath();c.fillStyle='#fff';c.fill();c.stroke()}
   /* 金屬外圈＋固定方向的反光：盤面轉起來才像金屬，不是一塊平色塊 */
   c.rotate(-ang);
@@ -2986,7 +3011,7 @@ function topWorld(cfg){
       if(f.ai){const n=(Math.random()-.5)*f.ai.noise;[dx,dy]=[dx*Math.cos(n)-dy*Math.sin(n),dx*Math.sin(n)+dy*Math.cos(n)];[dx,dy]=dodge(f,dx,dy)}
       const hk=f.pt.horn?f.pt.horn.k:1;f.vx+=dx*AR.DASH*hk;f.vy+=dy*AR.DASH*hk;f.cd=2.2;f.dashT=.7;f.spin-=.3;burst(f.x,f.y,6,f.t.col[0],.6);if(f===P)snd('dash');return true}
     if(f.sp<=0)return false;f.sp--;let [dx,dy]=dirTo(f,o,.2);if(f.ai)[dx,dy]=dodge(f,dx,dy);f.vx=dx*AR.SP;f.vy=dy*AR.SP;f.spT=1.3;f.cd=Math.max(f.cd,1);
-    say((f===P?'':'對手・')+f.t.sp+'！',f===P?'#FFB703':'#FF6F61',200,f===P?250:150);burst(f.x,f.y,24,f.t.col[0],1.3);ring(f.x,f.y,6,62,f.t.col[0],6);shake(.35);snd('sp');return true};
+    say((f===P?'':'對手・')+f.t.sp+'！',f===P?'#FFB703':'#FF6F61',200,f===P?250:150);burst(f.x,f.y,24,f.t.col[0],1.3);if(f.t.pat==='snow'){burst(f.x,f.y,30,'#FFFFFF',1.9);burst(f.x,f.y,12,'#FFC93C',1.6)}ring(f.x,f.y,6,62,f.t.col[0],6);shake(.35);snd('sp');return true};
   function think(f,dt){const o=other(f),ai=f.ai;if(!ai||f.out||f.spin<=0)return;f.think-=dt;if(f.think>0)return;f.think=.25;
     const d=Math.hypot(o.x-f.x,o.y-f.y),pr=Math.hypot(o.x-AR.cx,o.y-AR.cy)/AR.R,mr=Math.hypot(f.x-AR.cx,f.y-AR.cy)/AR.R;
     if(f.sp>0&&W.t>8&&d<170&&((ai.smart&&(pr>.65||o.spin<o.s0*.3))||(!ai.smart&&Math.random()<.1)))return W.act('sp',f);
@@ -3455,7 +3480,7 @@ const EVENTS=[
           {k:'boss',n:1,t:'闖關打倒 1 隻南瓜大魔王',stk:{id:'hw-bat',ic:'🦇',name:'夜空小蝙蝠',eb:'radial-gradient(circle at 50% 35%,#D9C9FF,#5B2A86 75%)'}},
           {k:'days',n:3,t:'活動期間有 3 天來練習',stk:{id:'hw-ghost',ic:'👻',name:'害羞小幽靈',eb:'radial-gradient(circle at 50% 35%,#FFFFFF,#B9A6E8 75%)'}}]},
   {id:'xmas',name:'聖誕節',ic:'🎄',span:['12-18','12-26'],g:'linear-gradient(135deg,#0D5A32,#1E9E5B 50%,#D9483B)',sh:'#083A20',c:'#1E9E5B',deco:['❄️','⭐','🔔','🎁'],
-   msg:'收集限定貼紙・魔王變雪人了！',boss:{ic:'⛄',name:'暴風雪人'},
+   msg:'限定陀螺「雪鈴鹿」來了！',top:{id:'deer',n:50},boss:{ic:'⛄',name:'暴風雪人'},
    tasks:[{k:'r',n:30,t:'活動期間答對 30 題',stk:{id:'xm-tree',ic:'🎄',name:'閃亮聖誕樹',eb:'radial-gradient(circle at 50% 35%,#D6F5DF,#1E9E5B 75%)'}},
           {k:'boss',n:1,t:'闖關打倒 1 隻暴風雪人',stk:{id:'xm-gift',ic:'🎁',name:'驚喜禮物盒',eb:'radial-gradient(circle at 50% 35%,#FFE1DD,#D9483B 75%)'}}]},
   {id:'cny',name:'過年',ic:'🧧',dates:{2027:['01-30','02-13'],2028:['01-19','02-02']},g:'linear-gradient(135deg,#9E0F1B,#E2483A 55%,#FFB703)',sh:'#5E0810',c:'#D9483B',deco:['🧧','🏮','🎆','🍊'],
@@ -3480,11 +3505,17 @@ function evRange(E,y){const p=E.dates?E.dates[y]:E.span;if(!p)return null;const 
 function evNow(){const t=evToday(),Y=t.getFullYear();
   for(const E of EVENTS)for(const y of [Y,Y-1]){const r=evRange(E,y);if(r&&t>=r.a&&t<=r.b)return Object.assign({},E,{key:E.id+'-'+y,a:r.a,b:r.b})}
   return null}
+/* 限定陀螺：活動期間答對 E.top.n 題就送（evProgress 和回首頁時都會檢查，之前就答夠的也會補發） */
+function evTopCheck(E){E=E||evNow();if(!E||!E.top)return;const R=topRec();if(R.unlocked.includes(E.top.id)||evVal(E,'r')<E.top.n)return;
+  R.unlocked.push(E.top.id);S.evNew=(S.evNew||[]).concat('top:'+E.top.id);save();toast(`${E.ic} 得到${E.name}限定陀螺「${topById(E.top.id).name}」！`,3600)}
+const evTopHas=E=>!!(E.top&&topRec().unlocked.includes(E.top.id));
+const evTopTxt=id=>{const E=EVENTS.find(x=>x.id===id),N=evNow();return N&&N.id===id?`聖誕活動答對 ${E.top.n} 題（${Math.min(E.top.n,evVal(N,'r'))} / ${E.top.n}）`:'每年聖誕節才拿得到'};
+const evDone=E=>E.tasks.filter(t=>evHas(t.stk.id)).length+(evTopHas(E)?1:0),evAll=E=>E.tasks.length+(E.top?1:0);
 const evHas=id=>Array.isArray(S.evStk)&&S.evStk.includes(id);
 function evVal(E,k){const R=(S.ev||{})[E.key]||{};return k==='days'?(R.days||[]).length:(R[k]||0)}
 /* 記一筆活動進度（k:'r' 答對、'boss' 打倒活動魔王；n＝0 只記「今天有來」），達成任務就發限定貼紙 */
 function evProgress(k,n){const E=evNow();if(!E)return[];S.ev=S.ev||{};const R=S.ev[E.key]||(S.ev[E.key]={r:0,boss:0,days:[]});
-  R[k]=(R[k]||0)+(n||0);const d=evDay();if(!R.days.includes(d))R.days.push(d);
+  R[k]=(R[k]||0)+(n||0);const d=evDay();if(!R.days.includes(d))R.days.push(d);evTopCheck(E);
   const fresh=E.tasks.filter(tk=>!evHas(tk.stk.id)&&evVal(E,tk.k)>=tk.n).map(tk=>tk.stk);
   if(fresh.length){S.evStk=(S.evStk||[]).concat(fresh.map(x=>x.id));S.evNew=(S.evNew||[]).concat(fresh.map(x=>x.id));
     fresh.forEach(x=>toast(`${E.ic} 得到${E.name}限定貼紙「${x.name}」！`,3600))}
@@ -3494,24 +3525,30 @@ const evStkHTML=(st,E,lock)=>`<span class="estk${lock?' lock':''}" style="${st.e
 const Zt=s=>zyOn()?Z(s):esc(s);
 /* 每次換畫面套用活動主題（body.ev-on.ev-<id>＋背景飄浮裝飾） */
 function evApply(){const E=evNow(),b=document.body;b.classList.toggle('ev-on',!!E);EVENTS.forEach(x=>b.classList.toggle('ev-'+x.id,!!E&&E.id===x.id));
+  const xl=document.querySelector('.xlights');if(E&&E.id==='xmas'){if(!xl){const x=document.createElement('div');x.className='xlights';x.setAttribute('aria-hidden','true');b.insertBefore(x,b.firstChild)}}else if(xl)xl.remove();
   let dk=document.getElementById('evdeco');
   if(!E){if(dk)dk.remove();return}
   if(!dk||dk.dataset.id!==E.id){if(dk)dk.remove();dk=document.createElement('div');dk.id='evdeco';dk.className='evdeco';dk.dataset.id=E.id;dk.setAttribute('aria-hidden','true');
-    const pos=[[4,14],[88,9],[8,62],[90,48],[50,84],[70,28]];dk.innerHTML=pos.map((p,i)=>`<span style="left:${p[0]}%;top:${p[1]}%">${E.deco[i%E.deco.length]}</span>`).join('');b.insertBefore(dk,b.firstChild)}}
-function evBar(){const E=evNow();if(!E)return'';const done=E.tasks.filter(t=>evHas(t.stk.id)).length;
-  return`<button class="evbar tap" id="evBar" style="--ev-g:${E.g};--ev-sh:${E.sh};--ev-deco:'${E.deco[0]}'" aria-haspopup="dialog" aria-label="${E.name}限定活動，到 ${md(E.b)}，已得到 ${done} / ${E.tasks.length} 張限定貼紙，看任務"><span class="ei" aria-hidden="true">${E.ic}</span><span class="et"><b>${E.name}限定活動・到 ${md(E.b)}</b><small>${esc(E.msg)}</small></span><span class="ep" aria-hidden="true">🎁 ${done}/${E.tasks.length}</span></button>`}
+    const pos=[[4,14],[88,9],[8,62],[90,48],[50,84],[70,28]];dk.innerHTML=pos.map((p,i)=>`<span style="left:${p[0]}%;top:${p[1]}%">${E.deco[i%E.deco.length]}</span>`).join('');
+    if(E.id==='xmas')dk.innerHTML+=Array.from({length:12},(_,i)=>`<i class="sf" style="left:${(i*37+5)%100}%;--w:${[4,6,5,7,4][i%5]}px;--d:${11+(i*5)%9}s;--dl:-${(i*7)%19}s"></i>`).join('');b.insertBefore(dk,b.firstChild)}}
+function evBar(){const E=evNow();if(!E)return'';const done=evDone(E),all=evAll(E);
+  return`<button class="evbar tap" id="evBar" style="--ev-g:${E.g};--ev-sh:${E.sh};--ev-deco:'${E.deco[0]}'" aria-haspopup="dialog" aria-label="${E.name}限定活動，到 ${md(E.b)}，已得到 ${done} / ${all} 個限定獎品，看任務"><span class="ei" aria-hidden="true">${E.ic}</span><span class="et"><b>${E.name}限定活動・到 ${md(E.b)}</b><small>${esc(E.msg)}</small></span><span class="ep" aria-hidden="true">🎁 ${done}/${all}</span></button>`}
 function evSheet(){const E=evNow();if(!E)return;
   const rows=E.tasks.map(tk=>{const v=Math.min(tk.n,evVal(E,tk.k)),got=evHas(tk.stk.id);
     return`<div class="evtask${got?' got':''}">${evStkHTML(tk.stk,E,!got)}<div><b class="${zyOn()?'zyon':''}">${Zt(tk.t)}</b><div class="bar" role="progressbar" aria-label="${esc(tk.t)}" aria-valuemin="0" aria-valuemax="${tk.n}" aria-valuenow="${v}"><i style="width:${v/tk.n*100}%"></i></div><small>${got?`✅ 已得到「${esc(tk.stk.name)}」`:`${v} / ${tk.n}・完成就得到「${esc(tk.stk.name)}」`}</small></div></div>`}).join('');
-  openSheet(`${E.ic} ${E.name}限定活動`,`<p class="hint" style="margin:0">活動期間：${md(E.a)}～${md(E.b)}。完成任務就能得到<b>限定貼紙</b>，活動結束後也會一直留在貼紙冊裡！${E.boss?`<br>闖關的魔王也變成「${E.boss.ic} ${esc(E.boss.name)}」了！`:''}</p>
-    <div class="evtasks">${rows}</div>
+  const tp=E.top&&topById(E.top.id),tv=tp?Math.min(E.top.n,evVal(E,'r')):0,tg=evTopHas(E);
+  const tRow=tp?`<div class="evtask evtop${tg?' got':''}"><canvas class="evtopc${tg?'':' lock'}" data-t="${tp.id}" width="80" height="80" aria-hidden="true"></canvas><div><b class="${zyOn()?'zyon':''}">${Zt(`活動期間答對 ${E.top.n} 題`)}</b><div class="bar" role="progressbar" aria-label="活動期間答對 ${E.top.n} 題" aria-valuemin="0" aria-valuemax="${E.top.n}" aria-valuenow="${tv}"><i style="width:${tv/E.top.n*100}%"></i></div><small>${tg?`✅ 已得到限定陀螺「${tp.name}」`:`${tv} / ${E.top.n}・完成就得到<b>限定陀螺「${tp.name}」</b>`}</small></div></div>`:'';
+  openSheet(`${E.ic} ${E.name}限定活動`,`<p class="hint" style="margin:0">活動期間：${md(E.a)}～${md(E.b)}。完成任務就能得到<b>${tp?'限定陀螺和貼紙':'限定貼紙'}</b>，活動結束後也會一直留著！${E.boss?`<br>闖關的魔王也變成「${E.boss.ic} ${esc(E.boss.name)}」了！`:''}</p>
+    <div class="evtasks">${tRow}${rows}</div>
     <div class="btns" style="justify-content:stretch">${E.boss?`<a class="btn primary" href="#/adv" data-close style="flex:1">🗺️ 去闖關</a>`:`<button class="btn primary" data-close id="evDaily" style="flex:1">🎯 去每日挑戰</button>`}<a class="btn" href="#/stickers" data-close style="flex:1">🎁 貼紙冊</a></div>`);
+  document.querySelectorAll('.evtopc').forEach(cv=>paintThumb(cv,topById(cv.dataset.t)));
   const dd=document.getElementById('evDaily');if(dd)dd.onclick=()=>{location.hash='#/daily'}}
 /* 剛得到的限定貼紙：回首頁時用大圖再恭喜一次 */
-function evGotSheet(){const ids=(S.evNew||[]).filter(id=>evStkById(id));if(!ids.length){if(S.evNew&&S.evNew.length){S.evNew=[];save()}return false}
+function evGotSheet(){evTopCheck();const tn=(S.evNew||[]).find(id=>/^top:/.test(id)),tt=tn&&TOPS.find(t=>t.id===tn.slice(4));const ids=(S.evNew||[]).filter(id=>evStkById(id));if(!ids.length&&!tt){if(S.evNew&&S.evNew.length){S.evNew=[];save()}return false}
   S.evNew=[];save();
-  openSheet('🎉 得到限定貼紙！',`<div class="evgot">${ids.map(id=>{const x=evStkById(id);return`${evStkHTML(x.st,x.E,false)}<b>${x.E.name}限定・${esc(x.st.name)}</b>`}).join('')}<span class="hint" style="margin:0">已經貼到貼紙冊裡，活動結束也會一直保留喔！</span></div>
-    <div class="btns" style="justify-content:stretch"><a class="btn primary" href="#/stickers" data-close style="flex:1">🎁 看貼紙冊</a><button class="btn" data-close style="flex:1">好</button></div>`);
+  openSheet(tt?'🎉 得到限定陀螺！':'🎉 得到限定貼紙！',`<div class="evgot">${tt?`<canvas class="evtopc" data-t="${tt.id}" width="240" height="240" style="width:130px;height:130px" aria-hidden="true"></canvas><b>${tt.ic} ${tt.name}・必殺技「${tt.sp}」</b>`:''}${ids.map(id=>{const x=evStkById(id);return`${evStkHTML(x.st,x.E,false)}<b>${x.E.name}限定・${esc(x.st.name)}</b>`}).join('')}<span class="hint" style="margin:0">${tt?(ids.length?'陀螺和貼紙都':'陀螺已經')+'幫你收好了':'已經貼到貼紙冊裡'}，活動結束也會一直保留喔！</span></div>
+    <div class="btns" style="justify-content:stretch">${tt?`<a class="btn primary" href="#/top" data-close id="evTopGo" style="flex:1">🌀 去玩</a>`:`<a class="btn primary" href="#/stickers" data-close style="flex:1">🎁 看貼紙冊</a>`}<button class="btn" data-close style="flex:1">好</button></div>`);
+  document.querySelectorAll('.evgot .evtopc').forEach(cv=>paintThumb(cv,tt));const tg=document.getElementById('evTopGo');if(tg)tg.addEventListener('click',()=>{topRec().sel=tt.id;save()});
   confetti();return true}
 /* 貼紙冊裡的「節日限定貼紙」區：已得到的彩色；活動中顯示進度；沒拿到的灰色（已經過了＝明年再來） */
 function evStkSection(){const t=evToday(),Y=t.getFullYear(),cur=evNow();
@@ -3867,7 +3904,7 @@ if(PR.shared)whoSheet({gate:true});   // 共用平板模式：重新打開網站
 
 /* ---------- 全對撒彩紙 ---------- */
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('#confetti'),x=c.getContext('2d');c.hidden=false;c.width=innerWidth;c.height=innerHeight;
-  const cols=['#FFB703','#F25C4B','#1A86A8','#2E9E5B','#7A5CF0'],ps=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:4+Math.random()*5,c:pickR(cols),a:Math.random()*6}));
+  const cols=document.body.classList.contains('ev-xmas')?['#D9362B','#2FA866','#FFC22E','#FFFFFF','#9ED0F0']:['#FFB703','#F25C4B','#1A86A8','#2E9E5B','#7A5CF0'],ps=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:4+Math.random()*5,c:pickR(cols),a:Math.random()*6}));
   let t=0;(function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});
     if(++t<150)requestAnimationFrame(f);else{c.hidden=true}})()}
 </script>
