@@ -822,7 +822,7 @@ body.ev-xmas footer{border-top:0;padding-top:140px;background:url("data:image/sv
 body.home.ev-xmas .evdeco{z-index:2}
 @media (prefers-reduced-motion:reduce){.evdeco .sf{display:none}}
 @media print{.xlights,.evdeco{display:none!important}body.ev-xmas .wrap{padding-top:0}}
-.evtasks{display:grid;gap:10px}.evtopc{width:64px;height:64px;flex:none}.evtopc.lock{opacity:.75}.evtask.evtop{border:3px solid #FFC93C}.evtask.evtop small b{font-size:12px}
+.zyev .hint,.zyev small,.zyev .evgot,.zyev .btn,.zyev .sh b{line-height:2.1}.evtasks{display:grid;gap:10px}.evtopc{width:64px;height:64px;flex:none}.evtopc.lock{opacity:.75}.evtask.evtop{border:3px solid #FFC93C}.evtask.evtop small b{font-size:12px}
 .evtask{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:10px 12px}
 .evtask>div{flex:1;min-width:0;display:grid;gap:4px}
 .evtask b{font-size:15px}.evtask small{font-size:12px;font-weight:700;color:var(--muted)}
@@ -966,7 +966,7 @@ footer a.tch{font-weight:700;color:var(--muted)}
 
 <!-- 首屏只載入小型索引（單元清單、題數）＋英文單字表；題庫、數學出題程式、注音表都在要用時才下載（loadJS） -->
 <script>var BANK=[];</script>
-<script src="data/index.js?v=1257a5cb"></script>
+<script src="data/index.js?v=d4fcd859"></script>
 <script src="data/english_vocab.js?v=70aa1da9"></script>
 <script>
 /* ================= 基本設定 ================= */
@@ -2050,11 +2050,13 @@ function statSheet(){const lv=level(),into=S.xp%300,sk=streak();
   return bg}
 
 /* ---------- 注音表只在一、二年級開注音時才下載：共用的 zhuyin.js＋已經下載的題庫各自的 zy_ 檔 ---------- */
+/* 注音檔載好後重畫畫面，但不關掉孩子正在看的視窗（例如「得到限定陀螺」） */
+function routeKeep(){const k=document.querySelector('.sheet-bg');if(k)k.remove();route();if(k&&!document.querySelector('.sheet-bg')){document.body.appendChild(k);const g=k.querySelector('.evgot,.evtasks');if(g){const h=g.closest('.sheet');h.classList.add('zyev');zyDom(h)}}}
 function ensureZy(){if(!zyOn()||ensureZy.p)return;
   const need=['zhuyin.js'].concat(zyBankFiles()).filter(f=>!JSP[f]);if(!need.length)return;
   ensureZy.p=Promise.all(need.map(f=>loadJS(f))).then(()=>{ensureZy.p=null;
     if(Q&&!Q.answered&&document.querySelector('.qtext'))return drawQ();          // 題目畫面：重畫這一題（加上注音）
-    if(!/^#\/(q\/|daily|tools\/|hwq\/|hwt\/)|^#\/adv\/[^/]+\/\d/.test(location.hash)&&!document.body.classList.contains('inplay')&&!document.querySelector('.result'))route()
+    if(!/^#\/(q\/|daily|tools\/|hwq\/|hwt\/)|^#\/adv\/[^/]+\/\d/.test(location.hash)&&!document.body.classList.contains('inplay')&&!document.querySelector('.result'))routeKeep()
   },()=>{ensureZy.p=null})}
 
 /* ---------- 切換小朋友 ---------- */
@@ -3509,7 +3511,7 @@ function evNow(){const t=evToday(),Y=t.getFullYear();
 function evTopCheck(E){E=E||evNow();if(!E||!E.top)return;const R=topRec();if(R.unlocked.includes(E.top.id)||evVal(E,'r')<E.top.n)return;
   R.unlocked.push(E.top.id);S.evNew=(S.evNew||[]).concat('top:'+E.top.id);save();toast(`${E.ic} 得到${E.name}限定陀螺「${topById(E.top.id).name}」！`,3600)}
 const evTopHas=E=>!!(E.top&&topRec().unlocked.includes(E.top.id));
-const evTopTxt=id=>{const E=EVENTS.find(x=>x.id===id),N=evNow();return N&&N.id===id?`聖誕活動答對 ${E.top.n} 題（${Math.min(E.top.n,evVal(N,'r'))} / ${E.top.n}）`:'每年聖誕節才拿得到'};
+const evTopTxt=id=>{const E=EVENTS.find(x=>x.id===id),N=evNow();return N&&N.id===id?`聖誕活動答對 ${E.top.n} 題（${Math.min(E.top.n,evVal(N,'r'))} / ${E.top.n}）`:'每年聖誕節才有'};
 const evDone=E=>E.tasks.filter(t=>evHas(t.stk.id)).length+(evTopHas(E)?1:0),evAll=E=>E.tasks.length+(E.top?1:0);
 const evHas=id=>Array.isArray(S.evStk)&&S.evStk.includes(id);
 function evVal(E,k){const R=(S.ev||{})[E.key]||{};return k==='days'?(R.days||[]).length:(R[k]||0)}
@@ -3538,17 +3540,17 @@ function evSheet(){const E=evNow();if(!E)return;
     return`<div class="evtask${got?' got':''}">${evStkHTML(tk.stk,E,!got)}<div><b class="${zyOn()?'zyon':''}">${Zt(tk.t)}</b><div class="bar" role="progressbar" aria-label="${esc(tk.t)}" aria-valuemin="0" aria-valuemax="${tk.n}" aria-valuenow="${v}"><i style="width:${v/tk.n*100}%"></i></div><small>${got?`✅ 已得到「${esc(tk.stk.name)}」`:`${v} / ${tk.n}・完成就得到「${esc(tk.stk.name)}」`}</small></div></div>`}).join('');
   const tp=E.top&&topById(E.top.id),tv=tp?Math.min(E.top.n,evVal(E,'r')):0,tg=evTopHas(E);
   const tRow=tp?`<div class="evtask evtop${tg?' got':''}"><canvas class="evtopc${tg?'':' lock'}" data-t="${tp.id}" width="80" height="80" aria-hidden="true"></canvas><div><b class="${zyOn()?'zyon':''}">${Zt(`活動期間答對 ${E.top.n} 題`)}</b><div class="bar" role="progressbar" aria-label="活動期間答對 ${E.top.n} 題" aria-valuemin="0" aria-valuemax="${E.top.n}" aria-valuenow="${tv}"><i style="width:${tv/E.top.n*100}%"></i></div><small>${tg?`✅ 已得到限定陀螺「${tp.name}」`:`${tv} / ${E.top.n}・完成就得到<b>限定陀螺「${tp.name}」</b>`}</small></div></div>`:'';
-  openSheet(`${E.ic} ${E.name}限定活動`,`<p class="hint" style="margin:0">活動期間：${md(E.a)}～${md(E.b)}。完成任務就能得到<b>${tp?'限定陀螺和貼紙':'限定貼紙'}</b>，活動結束後也會一直留著！${E.boss?`<br>闖關的魔王也變成「${E.boss.ic} ${esc(E.boss.name)}」了！`:''}</p>
-    <div class="evtasks">${tRow}${rows}</div>
+  const bgE=openSheet(`${E.ic} ${E.name}限定活動`,zyOn()?`<p class="hint" style="margin:0">做完任務，就能得到獎品！</p>`:`<p class="hint" style="margin:0">活動期間：${md(E.a)}～${md(E.b)}。完成任務就能得到<b>${tp?'限定陀螺和貼紙':'限定貼紙'}</b>，活動結束後也會一直留著！${E.boss?`<br>闖關的魔王也變成「${E.boss.ic} ${esc(E.boss.name)}」了！`:''}</p>`)
+    ;bgE.querySelector('.sheet').insertAdjacentHTML('beforeend',`<div class="evtasks">${tRow}${rows}</div>
     <div class="btns" style="justify-content:stretch">${E.boss?`<a class="btn primary" href="#/adv" data-close style="flex:1">🗺️ 去闖關</a>`:`<button class="btn primary" data-close id="evDaily" style="flex:1">🎯 去每日挑戰</button>`}<a class="btn" href="#/stickers" data-close style="flex:1">🎁 貼紙冊</a></div>`);
-  document.querySelectorAll('.evtopc').forEach(cv=>paintThumb(cv,topById(cv.dataset.t)));
+  bgE.querySelector('.sheet').classList.toggle('zyev',zyOn());zyDom(bgE.querySelector('.sheet'));document.querySelectorAll('.evtopc').forEach(cv=>paintThumb(cv,topById(cv.dataset.t)));
   const dd=document.getElementById('evDaily');if(dd)dd.onclick=()=>{location.hash='#/daily'}}
 /* 剛得到的限定貼紙：回首頁時用大圖再恭喜一次 */
 function evGotSheet(){evTopCheck();const tn=(S.evNew||[]).find(id=>/^top:/.test(id)),tt=tn&&TOPS.find(t=>t.id===tn.slice(4));const ids=(S.evNew||[]).filter(id=>evStkById(id));if(!ids.length&&!tt){if(S.evNew&&S.evNew.length){S.evNew=[];save()}return false}
   S.evNew=[];save();
   openSheet(tt?'🎉 得到限定陀螺！':'🎉 得到限定貼紙！',`<div class="evgot">${tt?`<canvas class="evtopc" data-t="${tt.id}" width="240" height="240" style="width:130px;height:130px" aria-hidden="true"></canvas><b>${tt.ic} ${tt.name}・必殺技「${tt.sp}」</b>`:''}${ids.map(id=>{const x=evStkById(id);return`${evStkHTML(x.st,x.E,false)}<b>${x.E.name}限定・${esc(x.st.name)}</b>`}).join('')}<span class="hint" style="margin:0">${tt?(ids.length?'陀螺和貼紙都':'陀螺已經')+'幫你收好了':'已經貼到貼紙冊裡'}，活動結束也會一直保留喔！</span></div>
     <div class="btns" style="justify-content:stretch">${tt?`<a class="btn primary" href="#/top" data-close id="evTopGo" style="flex:1">🌀 去玩</a>`:`<a class="btn primary" href="#/stickers" data-close style="flex:1">🎁 看貼紙冊</a>`}<button class="btn" data-close style="flex:1">好</button></div>`);
-  document.querySelectorAll('.evgot .evtopc').forEach(cv=>paintThumb(cv,tt));const tg=document.getElementById('evTopGo');if(tg)tg.addEventListener('click',()=>{topRec().sel=tt.id;save()});
+  {const sh=document.querySelector('.evgot').closest('.sheet');sh.classList.toggle('zyev',zyOn());zyDom(sh)}document.querySelectorAll('.evgot .evtopc').forEach(cv=>paintThumb(cv,tt));const tg=document.getElementById('evTopGo');if(tg)tg.addEventListener('click',()=>{topRec().sel=tt.id;save()});
   confetti();return true}
 /* 貼紙冊裡的「節日限定貼紙」區：已得到的彩色；活動中顯示進度；沒拿到的灰色（已經過了＝明年再來） */
 function evStkSection(){const t=evToday(),Y=t.getFullYear(),cur=evNow();
