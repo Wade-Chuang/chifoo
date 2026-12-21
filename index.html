@@ -1025,6 +1025,9 @@ function loadS(key){let s={grade:3,xp:0,stars:0,best:{},stickers:[],wrong:[],day
   try{const v=JSON.parse(lsGet(key)||'null');if(v&&typeof v==='object'){s=Object.assign(s,v);
     // 舊存檔相容：以前沒有 gradeSet 欄位，只要玩過（有經驗值、練習天數或星星紀錄）就當作已選過年級
     if(s.gradeSet==null&&(s.xp>0||(s.days&&s.days.length)||Object.keys(s.best||{}).length||s.adv||s.top))s.gradeSet=true}}catch(e){}
+  // 存檔有欄位壞掉時只重設那一欄，其他進度留著（不然整個網站會打不開）
+  ['stickers','wrong','days'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});s.wrong=s.wrong.filter(w=>w&&Array.isArray(w.opts));
+  if(!s.best||typeof s.best!=='object')s.best={};['xp','stars'].forEach(k=>{s[k]=Number.isFinite(+s[k])?+s[k]:0});if(!(s.grade>=1&&s.grade<=6))s.grade=3;
   return s}
 let PR=null;try{PR=JSON.parse(lsGet(PKEY)||'null')}catch(e){}
 if(!PR||!Array.isArray(PR.list)||!PR.list.length){   // 第一次用（或舊存檔）：既有的 chifoo.v1 就是「小朋友1」，進度完全保留
@@ -1036,7 +1039,7 @@ let S=loadS(pkeyOf(PR.current));
 /* S.gradeSet＝選過年級（首頁只顯示「三年級 ▾」小按鈕）；S.last＝最後一次的活動 {k:'unit'|'adv'|'top'|'daily',id?,s?,t}（給「繼續上次」用）
    S.tts＝{auto:自動唸題(null＝依年級),rate:'slow'|'normal'|null} */
 function setLast(o){S.last=Object.assign(o,{t:Date.now()});save()}
-const save=()=>{lsSet(pkeyOf(PR.current),JSON.stringify(S))};
+const save=()=>{if(!lsSet(pkeyOf(PR.current),JSON.stringify(S))&&!save.w){save.w=1;setTimeout(()=>toast('⚠️ 這個瀏覽器沒辦法存紀錄，關掉網頁後星星和進度會不見。請大人幫忙換一般（不是無痕）視窗，或清出空間。',9000),300)}};
 function streak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);
   for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
 /* 等級不封頂：前 10 級每級一個稱號，之後到指定等級換稱號，50 級以後每 10 級加一顆 ★ */
@@ -2254,6 +2257,8 @@ function drawQ(){playMode(true);
     if(TTS.unlocked)Q.tts=setTimeout(go,350);else TTS.pending=go}
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
 }
+/* 是不是同一題：看圖題、認時鐘的題目文字都一樣，要連答案、圖、聲音一起比，不然錯題本會漏收 */
+const sameQ=(a,b)=>a===b||a.q===b.q&&String(a.opts&&a.opts[a.ans])===String(b.opts&&b.opts[b.ans])&&['fig','pic','say'].every(k=>String(a[k]||'')===String(b[k]||''));
 function answer(k){
   const it0=Q.items[Q.i],bs0=document.querySelectorAll('.opt');
   // 答錯第一次：先把錯的選項劃掉，給提示再想一次（闖關、陀螺、診斷、兩個選項的題目不用）
@@ -2267,10 +2272,10 @@ function answer(k){
   beep(k===it.ans);
   let grad=false,boxNow=0;
   if(ok){Q.right++;Q.combo++;
-    if(Q.meta.fromWrong){const w=S.wrong.find(x=>x.q===it.q);if(w){w.box=(w.box||0)+1;boxNow=w.box;
+    if(Q.meta.fromWrong){const w=S.wrong.find(x=>sameQ(x,it));if(w){w.box=(w.box||0)+1;boxNow=w.box;
       if(w.box>=REVIEW_GAP.length){S.wrong=S.wrong.filter(x=>x!==w);S.grad=(S.grad||0)+1;grad=true}else w.due=dayNo()+REVIEW_GAP[w.box]}}
     evProgress('r',1)}
-  else{Q.combo=0;Q.wrongNow.push(it);const w=S.wrong.find(x=>x.q===it.q);
+  else{Q.combo=0;Q.wrongNow.push(it);const w=S.wrong.find(x=>sameQ(x,it));
     if(w){w.box=0;w.due=dayNo()}else S.wrong.unshift(Object.assign({},it,{box:0,due:dayNo()}));S.wrong=S.wrong.slice(0,120)}
   logAns(it,ok);if(ok){S.tr=(S.tr||0)+1;dqHit('r',1)}
   if(Q.meta.diag){diagHit(ok);if(Q.i+1>=Q.items.length){const nx=diagPick(Q.meta.diag);if(nx)Q.items.push(nx)}}
